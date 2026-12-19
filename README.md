@@ -62,6 +62,22 @@ uv run python -m collector.galleries                 # 本番（各カテゴリ�
 
 終わったら `excellent.csv` を push し、Actions の **measure** で `collector/lists/galleries/excellent.csv` を指定して実行する。
 
+## 普通のサイトの収集とMVP用リスト（手元のPCで実行）
+
+普通のサイトは、Common Crawl（公開されているWebの巡回データ）のURL索引から無作為に選ぶ。検索APIは、Googleが新規受付を終了し、Braveも無料プランを廃止したため使わない。
+
+```bash
+uv run python -m collector.ordinary      # 目標：corporate 100 / lp_service 40 / lp_store 50 / lp_event 10（--quota で変更）
+uv run python -m collector.build_mvp     # 優れたサイトから同じ目標数を選び、collector/lists/mvp.csv を作る
+```
+
+- コーポレートは `*.co.jp` のトップページ、LPは `/lp/` `/campaign/` などを含むページ、店舗はホスト名に cafe / hotel / salon などを含むトップページ、イベントはURLに fes / event などを含むページから候補を取り、ページのタイトルで確かめる
+- 日本語でないページ、売り出し中のドメイン、ポータル・SNS・官公庁・学校、ギャラリーに載っているサイトは除く
+- 候補ページは1回だけ取得し、robots.txt に従う。乱数の種（`--seed`）を固定しているので、同じ条件で選び直せる
+- 店舗とイベントはURLの語で候補を絞っているため、名前に業種を含むサイトに少し偏る
+
+`mvp.csv` を push し、Actions の **measure** で `collector/lists/mvp.csv` を指定して実行する。
+
 ## 使い方（手元で動かす場合）
 
 ### 1. 掲載リストを取り込む
