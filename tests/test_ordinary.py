@@ -224,3 +224,29 @@ def test_index_falls_back_and_raises_when_unreachable(tmp_path, monkeypatch):
         raise AssertionError("例外が出るはず")
     except o.IndexUnavailable:
         pass
+
+
+def test_rules_from_first_real_run():
+    """2026-12-20 の試験実行で混じったものを除けるか。"""
+    from collector.ordinary import registrable
+
+    corp = re.compile(POOLS["corporate"][1])
+    assert corp.match("https://www.create-sd.co.jp/") and corp.match("https://ashimori.co.jp/")
+    for sub in ["https://store.create-sd.co.jp/", "https://newgrad.terrasky.co.jp/", "https://maison.kose.co.jp/"]:
+        assert not corp.match(sub), sub
+    assert registrable("store.create-sd.co.jp") == registrable("www.create-sd.co.jp") == "create-sd.co.jp"
+    assert registrable("shop.epinard.jp") == "epinard.jp"
+
+    # イベント：一覧・ブログ・カテゴリーのページや、「イベント」だけのタイトルは除く
+    ev = lambda url, title: classify(Candidate(url, "lp_event"), title)
+    assert ev("https://monobrain.jp/news/category/event", "イベント | お知らせ | THE NEXT COMPANY") is None
+    assert ev("https://otani-kenso.co.jp/blog/blog_tax/event/", "イベント・キャンペーン｜現場ブログ") is None
+    assert ev("https://www.harmonics.co.jp/category/event-producing/", "イベント制作に関する記事一覧") is None
+    assert ev("https://info.snapmart.jp/reportevent/embed/", "テーブルフォトイベント2026") is None
+    assert ev("https://naha-fes.jp/", "那覇フェス2026 公式サイト") == "lp_event"
+    assert ev("https://a.jp/event/2026/", "秋のイベント2026｜ご案内") == "lp_event"
+
+    # LP：ブログ記事やコラムは除く
+    lp = lambda url: classify(Candidate(url, "lp_service"), "タイトル")
+    assert lp("https://222progettie.jp/blog/lp-structure-inquiry/") is None
+    assert lp("https://kiku-design.jp/lp/zero-to-one-branding/") == "lp_service"

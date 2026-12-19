@@ -46,7 +46,8 @@ SOURCE_NAME = "Common Crawl"
 
 # 候補の取り方：カテゴリ → (索引に投げるURLパターン, URLの絞り込み正規表現)
 POOLS = {
-    "corporate": ("*.co.jp", r"^https?://[^/]+/$"),
+    # サブドメイン（store. / newgrad. / maison. など）は会社のトップページではないので除く
+    "corporate": ("*.co.jp", r"^https?://(?:www\.)?[^./]+\.co\.jp/$"),
     "lp_service": ("*.jp", r"^https?://[^/]+/(?:[^?#]*/)?(?:lp|campaign|cp|special|feature)(?:[0-9_-][^/?#]*)?/"),
     # 店舗・イベントは無作為な .jp だと出現率が低すぎるので、URLの語で候補を絞り、タイトルで確かめる
     "lp_store": (
@@ -56,6 +57,10 @@ POOLS = {
     ),
     "lp_event": ("*.jp", r"^https?://[^?#]*(fes|festival|event|matsuri|expo|summit|conference)"),
 }
+# 記事の一覧・ブログ・カテゴリーなど、LPやイベントのページではないもの
+LISTING_PATH = re.compile(r"/(category|categories|tag|tags|archives?|news|blog|blogs|column|columns|topics|info|information|page)/|/embed/?$", re.I)
+# イベントのタイトル：「イベント」だけでは一覧ページも拾うので、具体的な催しを表す語か年号を求める
+EVENT_TITLE = re.compile(r"フェス|フェスティバル|祭り|まつり|祭|展覧会|展示会|博覧会|EXPO|エキスポ|カンファレンス|サミット|フォーラム|マルシェ|花火|コンサート|ライブ|20[0-9]{2}", re.I)
 STORE_WORDS = re.compile(
     r"カフェ|喫茶|レストラン|食堂|居酒屋|酒場|ビストロ|ラーメン|そば|うどん|寿司|焼肉|焼き鳥|ベーカリー|パン屋|ケーキ|洋菓子|和菓子|"
     r"ホテル|旅館|民宿|ゲストハウス|宿|美容室|ヘアサロン|美容院|理容|サロン|ネイル|エステ|まつげ|花屋|フラワー|雑貨|古着|セレクトショップ",
@@ -72,6 +77,16 @@ REJECT_HOST = re.compile(
     r"(^|\.)(go|lg|ac|ed|gr)\.jp$",
     re.I,
 )
+
+
+SECOND_LEVEL = {"co", "or", "ne", "ac", "go", "ed", "lg", "gr", "ad"}
+
+
+def registrable(host: str) -> str:
+    """登録ドメイン。store.create-sd.co.jp → create-sd.co.jp、shop.epinard.jp → epinard.jp"""
+    labels = host.lower().removeprefix("www.").split(".")
+    n = 3 if len(labels) >= 3 and labels[-1] == "jp" and labels[-2] in SECOND_LEVEL else 2
+    return ".".join(labels[-n:])
 
 
 @dataclass
@@ -223,9 +238,9 @@ def sample_candidates(index: Index, pool: str, rng: random.Random, pages_to_try:
                 break
             u = normalize_url(u)
             host = urlsplit(u).netloc.removeprefix("www.")
-            if host in hosts or REJECT_HOST.search(host):
+            if registrable(host) in hosts or REJECT_HOST.search(host):
                 continue
-            hosts.add(host)
+            hosts.add(registrable(host))
             out.append(Candidate(u, pool))
             taken += 1
     return out
@@ -279,11 +294,15 @@ def classify(c: Candidate, title: str) -> str | None:
     if not title or not JAPANESE.search(title) or REJECT_TITLE.search(title):
         return None
     if c.pool == "lp_event":
-        return "lp_event" if EVENT_WORDS.search(title) else None
+        if LISTING_PATH.search(urlsplit(c.url).path):
+            return None
+        return "lp_event" if EVENT_WORDS.search(title) and EVENT_TITLE.search(title) else None
     if c.pool == "lp_store":
         return "lp_store" if STORE_WORDS.search(title) else None
     if c.pool == "lp_service":
-        return "lp_service" if not is_top_page(c.url) else None
+        if is_top_page(c.url) or LISTING_PATH.search(urlsplit(c.url).path):
+            return None
+        return "lp_service"
     if c.pool == "corporate":
         # 店舗やイベントのサイトは、それぞれのカテゴリに回す
         if EVENT_WORDS.search(title):
@@ -301,7 +320,7 @@ def load_gallery_keys(path: Path) -> tuple[set[str], set[str]]:
         with path.open(encoding="utf-8") as f:
             for row in csv.DictReader(f):
                 keys.add(match_key(row["url"]))
-                hosts.add(urlsplit(row["url"]).netloc.removeprefix("www."))
+                hosts.add(registrable(urlsplit(row["url"]).netloc))
     return keys, hosts
 
 
@@ -313,7 +332,7 @@ def parse_quota(s: str) -> dict[str, int]:
     return out
 
 
-def collect(index: Index, checker: PageChecker, quota: dict[str, int], rng: random.Random, gallery: tuple[set, set], pages_per_round: int = 10, max_rounds: int = 40, out: list[dict] | None = None) -> list[dict]:
+def collect(index: Index, checker: PageChecker, quota: dict[str, int], rng: random.Random, gallery: tuple[set, set], pages_per_round: int = 10, max_rounds: int = 120, out: list[dict] | None = None) -> list[dict]:
     got: dict[str, list[dict]] = {k: [] for k in quota}
     out = out if out is not None else []
     seen_hosts: set[str] = set()
@@ -330,10 +349,10 @@ def collect(index: Index, checker: PageChecker, quota: dict[str, int], rng: rand
                 print(f"  {pool}: 索引サーバーから候補を取れませんでした（{e}）。次のラウンドで再挑戦します", file=sys.stderr)
                 continue
             for c in candidates:
-                host = urlsplit(c.url).netloc.removeprefix("www.")
-                if host in seen_hosts or host in ghosts or match_key(c.url) in keys:
+                domain = registrable(urlsplit(c.url).netloc)
+                if domain in seen_hosts or domain in ghosts or match_key(c.url) in keys:
                     continue
-                seen_hosts.add(host)
+                seen_hosts.add(domain)
                 title = checker.title(c.url)
                 cat = classify(c, title or "")
                 if cat and cat in got and len(got[cat]) < quota[cat]:
