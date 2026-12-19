@@ -76,7 +76,7 @@ def test_crawl_stops_at_end_and_skips_gallery_links():
     class FakeFetcher:
         calls = []
 
-        def get(self, url):
+        def get(self, url, first_page=False):
             self.calls.append(url)
             return pages.get(url)  # それ以外は404扱い
 
@@ -85,3 +85,24 @@ def test_crawl_stops_at_end_and_skips_gallery_links():
     assert [g.url for g in got] == ["https://www.jafco.co.jp/", "https://www.second.co.jp/"]
     assert len(f.calls) == 3
     assert all(g.gallery == "I/O 3000" and g.listing_url.startswith("https://io3000.com/") for g in got)
+
+
+def test_failed_pages_are_reported_and_not_cached(tmp_path, monkeypatch):
+    """403 などで取れなかったページは理由を残し、キャッシュしない（SANKOU! が0件だった問題）。"""
+    import collector.galleries as g
+
+    monkeypatch.setattr(g, "CACHE_DIR", tmp_path)
+
+    class Resp:
+        def __init__(self, code, text=""):
+            self.status_code, self.text, self.ok = code, text, code == 200
+
+    f = g.Fetcher(delay=0)
+    f.allowed = lambda url: True
+    f.session.get = lambda url, timeout=0: Resp(403)
+    assert f.get("https://sankoudesign.com/category/lp/", first_page=True) is None
+    assert f.failed == [("https://sankoudesign.com/category/lp/", 403)]
+    assert not list(tmp_path.iterdir())  # 失敗はキャッシュしない
+
+    f.session.get = lambda url, timeout=0: Resp(200, "<ul></ul>")
+    assert f.get("https://sankoudesign.com/category/lp/", first_page=True) == "<ul></ul>"  # 次の実行で取り直せる

@@ -125,6 +125,8 @@ class Gallery:
     # (一覧のパス, そのページの掲載に付けるカテゴリのヒント, 日本語サイトの一覧か)
     sections: list[tuple[str, str | None, bool]] = field(default_factory=list)
     page_path: Callable[[str, int], str] = lambda path, n: path if n == 1 else f"{path.rstrip('/')}/page/{n}/"
+    # --max-pages に掛ける倍率。1ページの掲載数が少ないギャラリー（I/O 3000 は12件）で件数をそろえるため
+    page_factor: int = 1
 
 
 GALLERIES = {
@@ -150,6 +152,7 @@ GALLERIES = {
     "io3000": Gallery(
         "io3000", "I/O 3000", "https://io3000.com", parse_io3000,
         [("/", None, False)],
+        page_factor=8,
     ),
     "sankou": Gallery(
         "sankou", "SANKOU!", "https://sankoudesign.com", parse_sankou,
@@ -178,6 +181,7 @@ class Fetcher:
         self.session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "ja,en;q=0.8"})
         self.robots: dict[str, urllib.robotparser.RobotFileParser] = {}
         self._last = 0.0
+        self.failed: list[tuple[str, int]] = []
 
     def _wait(self):
         dt = time.monotonic() - self._last
@@ -199,13 +203,14 @@ class Fetcher:
             self.robots[origin] = rp
         return rp.can_fetch(USER_AGENT, url)
 
-    def get(self, url: str) -> str | None:
+    def get(self, url: str, first_page: bool = False) -> str | None:
         """HTMLを返す。404などで一覧の終わりに達したら None。"""
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         cache = CACHE_DIR / (hashlib.sha1(url.encode()).hexdigest() + ".html")
         if cache.exists() and not self.refresh:
             text = cache.read_text(encoding="utf-8")
-            return text or None
+            if text or not first_page:
+                return text or None
         if not self.allowed(url):
             print(f"  robots.txt で禁止されているため取得しません: {url}", file=sys.stderr)
             return None
@@ -213,19 +218,27 @@ class Fetcher:
         try:
             r = self.session.get(url, timeout=30)
         except requests.RequestException as e:
-            print(f"  取得失敗: {url} ({e})", file=sys.stderr)
+            print(f"  取得できませんでした（{type(e).__name__}）: {url}", file=sys.stderr)
+            self.failed.append((url, 0))
             return None
-        text = r.text if r.status_code == 200 else ""
-        cache.write_text(text, encoding="utf-8")
-        return text or None
+        if r.status_code == 200:
+            cache.write_text(r.text, encoding="utf-8")
+            return r.text
+        if r.status_code == 404:  # 一覧の終わり。次回も読み直さない
+            cache.write_text("", encoding="utf-8")
+            return None
+        # 403/429/5xx などは理由を表示し、キャッシュしない（次回の実行で取り直す）
+        print(f"  取得できませんでした（HTTP {r.status_code}）: {url}", file=sys.stderr)
+        self.failed.append((url, r.status_code))
+        return None
 
 
 def crawl(g: Gallery, fetcher: Fetcher, max_pages: int) -> Iterable[Listing]:
     for path, hint, japanese in g.sections:
         seen: set[str] = set()
-        for n in range(1, max_pages + 1):
+        for n in range(1, max_pages * g.page_factor + 1):
             url = urljoin(g.base, g.page_path(path, n))
-            html = fetcher.get(url)
+            html = fetcher.get(url, first_page=(n == 1))
             if not html:
                 break
             items = g.parse(html, g.base)
@@ -352,6 +365,10 @@ def main(argv=None) -> int:
     print(f"  優れた（2か所以上）: {len(excellent)} 件  {dict(by_cat)}")
     print(f"  中間（1か所のみ）  : {len(intermediate)} 件")
     print(f"出力: {args.out}/")
+    if fetcher.failed:
+        print(f"\n取得できなかったページ: {len(fetcher.failed)} 件（次回の実行で取り直します）")
+        for url, status in fetcher.failed[:10]:
+            print(f"  HTTP {status or '接続エラー'}: {url}")
     return 0
 
 
