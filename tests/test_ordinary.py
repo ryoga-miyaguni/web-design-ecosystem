@@ -136,39 +136,89 @@ def test_index_outage_does_not_stop_collection(capsys):
     assert "再挑戦" in capsys.readouterr().err
 
 
-def test_index_retries_then_raises_and_caches_page_counts(monkeypatch):
+def _fake_commoncrawl():
+    """data.commoncrawl.org を模した偽のサーバー。cluster.idx と、gzip 圧縮した区画を返す。"""
+    import gzip
+    import json
+
+    def block(lines):
+        return gzip.compress(("\n".join(lines) + "\n").encode())
+
+    def rec(surt, url, status="200", mime="text/html"):
+        return f"{surt} 20261201000000 " + json.dumps({"url": url, "status": status, "mime": mime})
+
+    b0 = block([rec("com,example)/", "https://example.com/")])
+    b1 = block([
+        rec("jp,co,alpha)/", "https://alpha.co.jp/"),
+        rec("jp,co,alpha)/about", "https://alpha.co.jp/about/"),
+        rec("jp,co,beta)/", "https://beta.co.jp/", status="404"),
+        rec("jp,co,gamma)/", "https://gamma.co.jp/", mime="application/pdf"),
+    ])
+    b2 = block([rec("jp,naha-fes)/", "https://naha-fes.jp/")])
+    data = b0 + b1 + b2
+    cluster = "\n".join([
+        f"com,example)/ 20261201000000\tcdx-00000.gz\t0\t{len(b0)}\t1",
+        f"jp,co,alpha)/ 20261201000000\tcdx-00001.gz\t{len(b0)}\t{len(b1)}\t2",
+        f"jp,naha-fes)/ 20261201000000\tcdx-00001.gz\t{len(b0) + len(b1)}\t{len(b2)}\t3",
+    ])
+    return cluster, data
+
+
+class _Resp:
+    def __init__(self, code, content=b"", text=""):
+        self.status_code, self.content, self.text = code, content, text
+
+    def iter_lines(self, decode_unicode=False):
+        yield from self.text.splitlines()
+
+
+class _Session:
+    def __init__(self, fail_first=0):
+        self.cluster, self.data = _fake_commoncrawl()
+        self.fail_first = fail_first
+        self.calls = []
+
+    def get(self, url, headers=None, timeout=0, stream=False):
+        self.calls.append(url)
+        if self.fail_first:
+            self.fail_first -= 1
+            return _Resp(503)
+        if url.endswith("collections/index.html"):
+            return _Resp(200, text="CC-MAIN-2026-47 CC-MAIN-2026-51 CC-MAIN-2026-49")
+        if url.endswith("cluster.idx"):
+            return _Resp(200, text=self.cluster)
+        if "cdx-" in url:
+            a, b = map(int, headers["Range"].removeprefix("bytes=").split("-"))
+            return _Resp(206, content=self.data[a : b + 1])
+        return _Resp(404)
+
+
+def test_index_reads_static_files(tmp_path, monkeypatch):
     import collector.ordinary as o
 
     monkeypatch.setattr(o.time, "sleep", lambda s: None)
+    s = _Session(fail_first=2)  # 最初の2回は503（混雑）でも、再試行で通る
+    idx = o.Index(s, retries=4, backoff=0, cache_dir=tmp_path)
+    assert idx.crawl == "CC-MAIN-2026-51"  # 一覧の中で最新
+    assert idx.num_pages("*.co.jp") == 1 and idx.num_pages("*.jp") == 2  # .com の区画は持たない
+    # トップページ・200・HTML だけが残る
+    assert idx.page("*.co.jp", o.POOLS["corporate"][1], 0) == ["https://alpha.co.jp/"]
+    assert idx.page("*.jp", o.POOLS["lp_event"][1], 1) == ["https://naha-fes.jp/"]
+    assert idx.page("*.jp", "", 99) == []  # 範囲外
+    # 目次は手元に保存され、2回目以降はダウンロードしない
+    n = sum(u.endswith("cluster.idx") for u in s.calls)
+    o.Index(s, crawl="CC-MAIN-2026-51", cache_dir=tmp_path).num_pages("*.jp")
+    assert sum(u.endswith("cluster.idx") for u in s.calls) == n == 1
 
-    class Resp:
-        def __init__(self, code, payload=None):
-            self.status_code, self._p = code, payload
 
-        def json(self):
-            return self._p
+def test_index_falls_back_and_raises_when_unreachable(tmp_path, monkeypatch):
+    import collector.ordinary as o
 
-        def raise_for_status(self):
-            pass
-
-    class Session:
-        def __init__(self, codes):
-            self.codes, self.calls = list(codes), 0
-
-        def get(self, url, params=None, timeout=0):
-            self.calls += 1
-            code = self.codes.pop(0) if self.codes else 200
-            return Resp(code, {"pages": 7})
-
-    s = Session([504, 503, 200])
-    idx = o.Index(s, crawl="CC-MAIN-TEST", retries=4, backoff=0)
-    assert idx.num_pages("*.jp", "regex-a") == 7
-    assert idx.num_pages("*.jp", "regex-b") == 7  # 同じパターンは数え直さない
-    assert s.calls == 3
-
-    bad = o.Index(Session([504] * 10), crawl="CC-MAIN-TEST", retries=3, backoff=0)
+    monkeypatch.setattr(o.time, "sleep", lambda s: None)
+    idx = o.Index(_Session(fail_first=100), retries=2, backoff=0, cache_dir=tmp_path)
+    assert idx.crawl == o.FALLBACK_CRAWL  # 最新が調べられなくても止まらない
     try:
-        bad.num_pages("*.co.jp")
+        idx.num_pages("*.jp")
         raise AssertionError("例外が出るはず")
     except o.IndexUnavailable:
         pass

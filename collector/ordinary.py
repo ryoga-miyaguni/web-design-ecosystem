@@ -6,6 +6,7 @@
 
 流れ:
     1. Common Crawl の最新クロールの索引から、候補のURLを無作為に取る
+       （索引ファイルを data.commoncrawl.org から直接読む。初回だけ目次のダウンロードに数分かかる）
          - corporate  : *.co.jp のトップページ
          - lp_service : *.jp のうち、パスに /lp/ /campaign/ などを含むページ
          - lp_store   : *.jp のトップページのうち、ホスト名に cafe / hotel / salon などを含むもの
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import random
 import re
@@ -40,7 +42,6 @@ from bs4 import BeautifulSoup
 from collector.galleries import EVENT_WORDS, JAPANESE, USER_AGENT
 from extractor.urls import is_top_page, match_key, normalize_url
 
-INDEX_SERVER = "https://index.commoncrawl.org"
 SOURCE_NAME = "Common Crawl"
 
 # 候補の取り方：カテゴリ → (索引に投げるURLパターン, URLの絞り込み正規表現)
@@ -80,69 +81,127 @@ class Candidate:
 
 
 # ---------------------------------------------------------------- Common Crawl の索引
+# 検索用サーバー（index.commoncrawl.org）は混雑で504や切断が多いため使わない。
+# 同じ索引が静的ファイルとして data.commoncrawl.org で公開されているので、それを直接読む。
+#   cluster.idx : 索引の目次。約3,000件ごとの区画の「先頭のキー・ファイル名・位置・長さ」が並ぶ
+#   cdx-NNNNN.gz: 区画ごとに gzip で圧縮された索引本体。目次の位置と長さで、その区画だけを取得できる
+# キーは SURT 形式（example.co.jp → "jp,co,example)/"）なので、.jp の区画は "jp," で始まる。
+DATA_SERVER = "https://data.commoncrawl.org"
+FALLBACK_CRAWL = "CC-MAIN-2026-51"  # 最新のクロールが調べられないときに使う
+INDEX_CACHE = Path(".cache/commoncrawl")
+
+
 class IndexUnavailable(RuntimeError):
-    """索引サーバーが混雑などで応答しなかった。"""
+    """Common Crawl のファイルを取得できなかった。"""
+
+
+def surt_prefix(pattern: str) -> str:
+    """'*.co.jp' → 'jp,co,'、'*.jp' → 'jp,'"""
+    labels = pattern.removeprefix("*.").split(".")
+    return ",".join(reversed(labels)) + ","
 
 
 class Index:
-    def __init__(self, session: requests.Session, crawl: str | None = None, retries: int = 6, backoff: float = 15.0):
+    def __init__(self, session: requests.Session, crawl: str | None = None, retries: int = 6, backoff: float = 15.0, cache_dir: Path = INDEX_CACHE):
         self.s = session
         self.retries = retries
         self.backoff = backoff
-        self._pages: dict[str, int] = {}
+        self.cache_dir = cache_dir
+        self._blocks: list[tuple[str, str, int, int]] | None = None  # (先頭キー, ファイル名, 位置, 長さ)
         self.crawl = crawl or self.latest_crawl()
 
-    def _get(self, url: str, params: dict) -> requests.Response:
+    # -- 取得（再試行つき）
+    def _get(self, url: str, headers: dict | None = None, stream: bool = False) -> requests.Response:
         last = "応答なし"
         for i in range(self.retries):
             try:
-                r = self.s.get(url, params=params, timeout=180)
+                r = self.s.get(url, headers=headers or {}, timeout=180, stream=stream)
             except requests.RequestException as e:
                 last = type(e).__name__
             else:
-                if r.status_code not in (429, 500, 502, 503, 504):
+                if r.status_code in (200, 206):
                     return r
+                if r.status_code not in (429, 500, 502, 503, 504):
+                    raise IndexUnavailable(f"HTTP {r.status_code}: {url}")
                 last = f"HTTP {r.status_code}"
-            # 索引サーバーは混みやすいので、間隔を広げながら待って再試行する
             wait = self.backoff * (i + 1)
-            print(f"  索引サーバーが混雑しています（{last}）。{wait:.0f}秒待って再試行します", file=sys.stderr)
+            print(f"  Common Crawl に接続できません（{last}）。{wait:.0f}秒待って再試行します", file=sys.stderr)
             time.sleep(wait)
         raise IndexUnavailable(last)
 
     def latest_crawl(self) -> str:
-        r = self.s.get(f"{INDEX_SERVER}/collinfo.json", timeout=60)
-        r.raise_for_status()
-        return r.json()[0]["id"]  # 先頭が最新
+        try:
+            r = self._get(f"{DATA_SERVER}/cc-index/collections/index.html")
+            ids = sorted(set(re.findall(r"CC-MAIN-\d{4}-\d{2}", r.text)))
+            if ids:
+                return ids[-1]
+        except IndexUnavailable:
+            pass
+        print(f"  最新のクロールを調べられなかったので {FALLBACK_CRAWL} を使います", file=sys.stderr)
+        return FALLBACK_CRAWL
+
+    # -- 目次（.jp の区画だけを手元に残す）
+    def blocks(self) -> list[tuple[str, str, int, int]]:
+        if self._blocks is not None:
+            return self._blocks
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        cache = self.cache_dir / f"{self.crawl}-jp-blocks.tsv"
+        if not cache.exists():
+            print(f"  索引の目次（cluster.idx）を取得しています。初回だけ数分かかります", file=sys.stderr)
+            r = self._get(f"{DATA_SERVER}/cc-index/collections/{self.crawl}/indexes/cluster.idx", stream=True)
+            tmp = cache.with_suffix(".part")
+            with tmp.open("w", encoding="utf-8") as f:
+                for raw in r.iter_lines(decode_unicode=True):
+                    if raw and raw.startswith("jp,"):
+                        f.write(raw + "\n")
+            tmp.rename(cache)
+        out = []
+        for line in cache.read_text(encoding="utf-8").splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 4:
+                key = parts[0].split(" ")[0]
+                out.append((key, parts[1], int(parts[2]), int(parts[3])))
+        self._blocks = out
+        return out
+
+    def _matching(self, pattern: str) -> list[tuple[str, str, int, int]]:
+        prefix = surt_prefix(pattern)
+        return [b for b in self.blocks() if b[0].startswith(prefix)]
 
     def num_pages(self, pattern: str, url_regex: str = "") -> int:
-        if pattern not in self._pages:
-            r = self._get(f"{INDEX_SERVER}/{self.crawl}-index", {"url": pattern, "showNumPages": "true", "output": "json"})
-            r.raise_for_status()
-            self._pages[pattern] = int(r.json()["pages"])
-        return self._pages[pattern]
+        return len(self._matching(pattern))
 
     def page(self, pattern: str, url_regex: str, page: int) -> list[str]:
-        r = self._get(f"{INDEX_SERVER}/{self.crawl}-index", self._params(pattern, url_regex, page=str(page)))
-        if r.status_code in (400, 404):  # 範囲外のページ、または条件に合う行が無いページ
+        """区画を1つ取得し、条件（200・HTML・URLの正規表現）に合うURLを返す。"""
+        blocks = self._matching(pattern)
+        if not 0 <= page < len(blocks):
             return []
-        r.raise_for_status()
+        _, name, offset, length = blocks[page]
+        r = self._get(
+            f"{DATA_SERVER}/cc-index/collections/{self.crawl}/indexes/{name}",
+            headers={"Range": f"bytes={offset}-{offset + length - 1}"},
+        )
+        try:
+            text = gzip.decompress(r.content).decode("utf-8", "replace")
+        except OSError:
+            return []
+        rx = re.compile(url_regex) if url_regex else None
         urls = []
-        for line in r.text.splitlines():
-            try:
-                urls.append(json.loads(line)["url"])
-            except (ValueError, KeyError):
+        for line in text.splitlines():
+            parts = line.split(" ", 2)
+            if len(parts) < 3:
                 continue
+            try:
+                rec = json.loads(parts[2])
+            except ValueError:
+                continue
+            url = rec.get("url", "")
+            if str(rec.get("status")) != "200" or "html" not in rec.get("mime", ""):
+                continue
+            if rx and not rx.match(url):
+                continue
+            urls.append(url)
         return urls
-
-    @staticmethod
-    def _params(pattern: str, url_regex: str, **extra) -> dict:
-        return {
-            "url": pattern,
-            "output": "json",
-            "fl": "url",
-            "filter": ["status:200", "mime:text/html", f"~url:{url_regex}"],
-            **extra,
-        }
 
 
 PER_PAGE = 3  # 索引はドメイン名の順に並ぶため、1ページから多く取ると似た名前のサイトに偏る
@@ -312,7 +371,7 @@ def main(argv=None) -> int:
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "ja,en;q=0.8"})
     index = Index(session, args.crawl)
-    print(f"Common Crawl {index.crawl} の索引を使います", file=sys.stderr)
+    print(f"Common Crawl {index.crawl} の索引を使います（data.commoncrawl.org から直接読む）", file=sys.stderr)
     quota = parse_quota(args.quota)
     rows: list[dict] = []
     try:

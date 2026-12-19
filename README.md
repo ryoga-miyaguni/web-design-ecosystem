@@ -73,6 +73,7 @@ uv run python -m collector.build_mvp     # 優れたサイトから同じ目標�
 
 - コーポレートは `*.co.jp` のトップページ、LPは `/lp/` `/campaign/` などを含むページ、店舗はホスト名に cafe / hotel / salon などを含むトップページ、イベントはURLに fes / event などを含むページから候補を取り、ページのタイトルで確かめる
 - 日本語でないページ、売り出し中のドメイン、ポータル・SNS・官公庁・学校、ギャラリーに載っているサイトは除く
+- 索引は Common Crawl の配布用サーバー（data.commoncrawl.org）から直接読む。検索用サーバー（index.commoncrawl.org）は混雑で止まりやすいため使わない。初回だけ索引の目次（cluster.idx、100MB前後）を読み、`.jp` の部分を `.cache/commoncrawl/` に残す
 - 候補ページは1回だけ取得し、robots.txt に従う。乱数の種（`--seed`）を固定しているので、同じ条件で選び直せる
 - 店舗とイベントはURLの語で候補を絞っているため、名前に業種を含むサイトに少し偏る
 
