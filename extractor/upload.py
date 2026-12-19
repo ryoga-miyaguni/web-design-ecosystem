@@ -2,7 +2,7 @@
 
 環境変数:
     SUPABASE_URL                 プロジェクトのURL
-    SUPABASE_SERVICE_ROLE_KEY    service_role キー（RLS を通過するため。絶対に公開しないこと）
+    SUPABASE_SERVICE_ROLE_KEY    Secret key（sb_secret_...）か旧 service_role キー。RLS を通過する。絶対に公開しないこと
 """
 
 from __future__ import annotations

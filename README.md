@@ -37,7 +37,7 @@ Supabase 側は、ダッシュボードの SQL Editor で `supabase/migrations/2
 
 手元に環境を作らなくても、GitHub Actions で取り込みから計測・保存まで実行できる。
 
-1. Settings > Secrets and variables > Actions に `SUPABASE_SERVICE_ROLE_KEY` を登録する
+1. Settings > Secrets and variables > Actions に `SUPABASE_SERVICE_ROLE_KEY` を登録する。値は Supabase の Settings > API Keys >「Publishable and secret API keys」タブの Secret key（`sb_secret_...`）。変数名は互換のため service_role のまま
 2. Actions タブ > **measure** > Run workflow で、掲載リストのCSV（既定は `collector/lists/pilot.csv`）を指定して実行する
 3. 結果は Supabase の `measurements` テーブルと `screenshots` バケットに入る。実行ごとの `out/` も成果物として14日間残る
 
