@@ -1,0 +1,112 @@
+# Web Design Ecosystem
+
+優れた日本語Webサイト（LP・コーポレート）のトップページを計測し、デザインの特徴をデータで体系化して、Webデザインを出力するスキルを生成・評価するためのリポジトリ。
+
+```
+① 収集 → ② 特徴抽出 → ③ 分析・体系化 → ④ スキル生成 → ⑤ 評価
+   ↑                                                   │
+   └──────────── 定期的に再収集・スキルを更新 ←──────────┘
+```
+
+## フォルダ構成
+
+| フォルダ | 役割 | 状態 |
+| --- | --- | --- |
+| `supabase/migrations/` | データベース定義 | 作成済み |
+| `collector/` | 出典ごとの掲載リスト（CSV）を取り込む | 作成済み（CSV取り込み） |
+| `extractor/` | トップページを開いて20特徴量を計測する | 作成済み |
+| `analysis/` | Jupyter で群間差・要因分析をする | 未着手 |
+| `skill-builder/` | 分析結果から `skill/references/` を生成する | 未着手 |
+| `eval/` | スキルの出力を評価する | 未着手 |
+| `skill/` | 生成されるスキル本体。**他のフォルダを参照しない**（後で別リポジトリに切り出せるように） | 未着手 |
+| `tests/` | テスト用ページと計測のテスト | 作成済み |
+
+スクリーンショットと計測データは git に入れず、Supabase に置く。
+
+## セットアップ
+
+```bash
+uv sync                          # 依存関係をインストール
+uv run playwright install chromium   # Chrome が手元にあれば不要（CHROME_PATH で指定）
+cp .env.example .env             # Supabase の URL と service_role キーを書く
+```
+
+Supabase 側は、ダッシュボードの SQL Editor で `supabase/migrations/20261219000000_init.sql` を実行するか、Supabase CLI で `supabase db push` する。
+
+## 使い方
+
+### 1. 掲載リストを取り込む
+
+`collector/templates/listings_template.csv` と同じ列でCSVを作り、取り込む。
+
+```bash
+uv run python -m collector.import_listings data/listings.csv --dry-run   # 検証だけ
+uv run python -m collector.import_listings data/listings.csv
+```
+
+- `source_name` は `sources` テーブルの名前と同じ表記にする。検索で見つけたサイトは `ジャンル検索`
+- `category` は `lp_event` / `lp_store` / `lp_service` / `corporate`
+- URLはトップページに正規化される（パスやクエリは落とす）
+
+### 2. 計測する
+
+```bash
+uv run python -m extractor.measure --csv data/listings.csv --out out/            # 手元に保存
+uv run python -m extractor.measure --csv data/listings.csv --out out/ --upload   # Supabase にも保存
+```
+
+- 幅1440px（desktop）と390px（mobile）でトップページを開き、最後までスクロールしてから計測する
+- ページを開く間隔は既定で3秒（`--delay`）
+- 出力：`out/json/<ドメイン>_<viewport>.json` と `out/screenshots/<ドメイン>_<viewport>.png`（ページ全体、高さ上限20000px）
+
+### 3. ラベルを見る
+
+`site_scores` ビューが出典からスコアとラベルを都度計算する。
+
+| スコア | ラベル | 意味 |
+| --- | --- | --- |
+| 3以上 | `excellent` | 審査型アワード受賞、またはギャラリー3つ以上に掲載 |
+| 1〜2 | `intermediate` | ギャラリー1〜2つに掲載。MVPの分析からは外す |
+| 0 | `ordinary` | 検索でのみ見つかったサイト |
+
+## 計測する特徴量
+
+| # | キー | 内容 | 計測元 |
+| --- | --- | --- | --- |
+| 1 | `body_font_size_px` | 本文の文字サイズ（文字数で重み付けした最頻値） | DOM |
+| 2 | `body_line_height_ratio` | 本文の行間（line-height ÷ font-size。`normal` は1.2とみなす） | DOM |
+| 3 | `body_letter_spacing_em` | 本文の字間（em） | DOM |
+| 4 | `heading_to_body_ratio` | 最大の文字サイズ ÷ 本文の文字サイズ | DOM |
+| 5 | `font_size_levels` | 文字サイズの段階数（全文字の1%以上を占めるもの） | DOM |
+| 6 | `font_family_count` | フォントファミリー数（指定の先頭。全文字の1%以上） | DOM |
+| 7 | `body_chars_per_line` | 本文1行の文字数（2行以上ある本文要素の内容幅 ÷ 文字サイズ） | DOM |
+| 8 | `color_count_95` | 面積の95%を占めるのに必要な色の数（RGB各16段階に量子化） | 画像 |
+| 9 | `bg_lightness` | 最大面積の色の明度（HSLのL、0〜1） | 画像 |
+| 10 | `mean_saturation` | 主要色の彩度の面積加重平均（HSVのS、0〜1） | 画像 |
+| 11 | `accent_area_ratio` | 鮮やかな画素（S>0.5 かつ V>0.35）の面積比 | 画像 |
+| 12 | `body_contrast_ratio` | 本文の文字色と背景色のコントラスト比（WCAG。背景が画像の要素は除外） | DOM |
+| 13 | `fv_whitespace_ratio` | 最初の画面で、文字にも画像にも覆われていない面積の割合 | DOM |
+| 14 | `content_max_width_px` | 文字要素の幅の90パーセンタイル | DOM |
+| 15 | `section_count` | セクション数 | DOM |
+| 16 | `section_space_mean_px` / `section_space_std_px` | セクション内の上下余白の平均と標準偏差 | DOM |
+| 17 | `center_align_ratio` | 中央揃えの文字の割合 | DOM |
+| 18 | `image_area_ratio` | 画像・動画・背景画像・大きめのSVGの面積比 | DOM |
+| 19 | `radius_distinct_count` / `radius_mode_px` | 角丸の種類数と最頻値（丸ボタン型は9999） | DOM |
+| 20 | `motion_element_count` | transition か animation が設定された要素の数 | DOM |
+
+`_meta` にはページの高さ、文字数、要素数など、品質確認用の補助情報が入る。
+
+### 計測の限界（分析時に注意）
+
+- フォントは CSS 指定の先頭を見ている。実際に描画されたフォント（Webフォントの読み込み失敗など）とはずれることがある
+- セクションは「ラッパーを下りて最初に枝分かれした階層の、高さ80px以上の子」と推定している。セクションの区切りが無い平坦なページでは1になり、余白の値が `null` になる
+- 色の特徴は写真の多いページで値が大きくなる。`image_area_ratio` と合わせて解釈する
+- 計測後に表示が変わるページ（カルーセルなど）は、計測した瞬間の状態になる
+
+## テスト
+
+```bash
+CHROME_PATH=/usr/bin/google-chrome uv run pytest
+```
+
+`tests/fixtures/` の「整ったページ」と「雑然としたページ」を file:// で開き、特徴量が期待どおりの向きに出るかを確かめる。ネットワークは使わない。

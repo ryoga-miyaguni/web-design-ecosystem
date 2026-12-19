@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雑然としたテストページ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "MS PGothic", sans-serif; font-size: 13px; line-height: normal; color: #777; background: #ffffff; }
+  .bar { background: #ff0000; color: #ffff00; font-family: serif; font-size: 22px; text-align: center; padding: 6px; }
+  .box { border: 2px solid #00aa00; border-radius: 3px; margin: 4px; padding: 6px; }
+  .box2 { background: #ffeeaa; border-radius: 14px; margin: 4px; padding: 6px; }
+  .big { font-size: 36px; color: #0000ff; font-family: fantasy; text-align: center; }
+  .blink { animation: blink 1s infinite; color: #ff00ff; font-size: 18px; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .grid { display: flex; flex-wrap: wrap; }
+  .grid div { width: 24%; margin: 0.5%; background: #66ccff; border-radius: 20px; padding: 4px; font-size: 11px; text-align: center; }
+  .photo { width: 100%; height: 160px; background: linear-gradient(90deg, #f00, #0f0, #00f); }
+</style>
+</head>
+<body>
+<div class="bar">★★★ 今だけ！期間限定キャンペーン実施中 ★★★</div>
+<div class="big">驚きの価格で大放出！！</div>
+<p class="blink">今すぐクリック</p>
+<div class="photo"></div>
+<div class="box"><p>当社は創業以来お客様第一をモットーに様々な商品やサービスを提供しております。品質には自信があります。ぜひ一度お試しください。詳しくは下記をご覧ください。お問い合わせはお電話またはメールにて受け付けております。</p></div>
+<div class="box2"><p style="font-size:15px">お得な情報満載のメールマガジン登録はこちら。登録者限定のクーポンも配布中です。</p></div>
+<div class="grid">
+  <div>商品A 1,980円</div><div>商品B 2,480円</div><div>商品C 980円</div><div>商品D 3,980円</div>
+  <div>商品E 1,480円</div><div>商品F 5,980円</div><div>商品G 780円</div><div>商品H 2,980円</div>
+</div>
+<div class="box"><p style="font-size:12px; color:#aaa">※ 表示価格はすべて税込です。在庫状況により予告なく販売を終了する場合がございます。あらかじめご了承ください。</p></div>
+<div class="bar" style="font-size:14px">会社概要｜プライバシーポリシー｜特定商取引法に基づく表記｜お問い合わせ</div>
+</body>
+</html>

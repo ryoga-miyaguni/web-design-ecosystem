@@ -1,0 +1,80 @@
+"""テスト用の2ページを計測し、整ったページと雑然としたページで特徴量が期待どおりの向きに出るかを確かめる。
+
+ネットワークを使わず file:// で開く。Chrome の場所は CHROME_PATH で指定できる。
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from extractor.measure import main
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+@pytest.fixture(scope="module")
+def results(tmp_path_factory):
+    out = tmp_path_factory.mktemp("out")
+    urls = [(FIXTURES / name).resolve().as_uri() for name in ("tidy.html", "cluttered.html")]
+    args = ["--allow-local", "--out", str(out), "--delay", "0"]
+    for u in urls:
+        args += ["--url", u]
+    assert main(args) == 0
+    data = {}
+    for p in (out / "json").glob("*.json"):
+        r = json.loads(p.read_text(encoding="utf-8"))
+        data[(Path(r["url"]).stem, r["viewport"])] = r["features"]
+    return data
+
+
+def test_all_features_present(results):
+    expected = {
+        "body_font_size_px", "body_line_height_ratio", "body_letter_spacing_em", "heading_to_body_ratio",
+        "font_size_levels", "font_family_count", "body_chars_per_line",
+        "color_count_95", "bg_lightness", "mean_saturation", "accent_area_ratio", "body_contrast_ratio",
+        "fv_whitespace_ratio", "content_max_width_px", "section_count", "section_space_mean_px",
+        "section_space_std_px", "center_align_ratio", "image_area_ratio",
+        "radius_distinct_count", "radius_mode_px", "motion_element_count",
+    }
+    for key, feats in results.items():
+        missing = expected - feats.keys()
+        assert not missing, f"{key}: {missing}"
+
+
+def test_typography(results):
+    tidy, messy = results[("tidy", "desktop")], results[("cluttered", "desktop")]
+    assert tidy["body_font_size_px"] == 16
+    assert tidy["body_line_height_ratio"] == pytest.approx(1.8, abs=0.01)
+    assert tidy["body_letter_spacing_em"] == pytest.approx(0.04, abs=0.005)
+    assert tidy["heading_to_body_ratio"] == pytest.approx(3.0, abs=0.01)
+    assert messy["font_family_count"] > tidy["font_family_count"]
+    assert messy["font_size_levels"] > tidy["font_size_levels"]
+    # 本文の幅 720-48=672px ÷ 16px ≒ 42字
+    assert 38 <= tidy["body_chars_per_line"] <= 44
+
+
+def test_color_and_contrast(results):
+    tidy, messy = results[("tidy", "desktop")], results[("cluttered", "desktop")]
+    assert tidy["body_contrast_ratio"] > messy["body_contrast_ratio"]
+    assert tidy["accent_area_ratio"] < messy["accent_area_ratio"]
+    assert tidy["mean_saturation"] < messy["mean_saturation"]
+    assert tidy["bg_lightness"] > 0.9
+
+
+def test_layout_and_decoration(results):
+    tidy, messy = results[("tidy", "desktop")], results[("cluttered", "desktop")]
+    assert tidy["section_count"] == 3
+    assert tidy["section_space_mean_px"] >= 100
+    assert tidy["content_max_width_px"] <= 680
+    assert messy["center_align_ratio"] > tidy["center_align_ratio"]
+    assert messy["radius_distinct_count"] > tidy["radius_distinct_count"]
+    assert tidy["radius_mode_px"] == 8
+    assert messy["motion_element_count"] >= 1
+    assert tidy["fv_whitespace_ratio"] > messy["fv_whitespace_ratio"]
+
+
+def test_mobile_viewport(results):
+    tidy_m = results[("tidy", "mobile")]
+    assert tidy_m["_meta"]["viewport_width"] == 390
+    assert tidy_m["content_max_width_px"] <= 390

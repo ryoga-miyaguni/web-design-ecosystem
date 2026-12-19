@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+# 計測結果・スクリーンショット・収集データは Supabase に置く
+out/
+data/
