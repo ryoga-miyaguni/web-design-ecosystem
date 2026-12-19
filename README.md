@@ -15,7 +15,7 @@
 | `supabase/migrations/` | データベース定義 | 作成済み |
 | `collector/` | 出典ごとの掲載リスト（CSV）を取り込む | 作成済み（CSV取り込み） |
 | `extractor/` | トップページを開いて20特徴量を計測する | 作成済み |
-| `analysis/` | Jupyter で群間差・要因分析をする | 未着手 |
+| `analysis/` | 群間差の検定と要因分析（`mvp_analysis.py`） | 作成済み |
 | `skill-builder/` | 分析結果から `skill/references/` を生成する | 未着手 |
 | `eval/` | スキルの出力を評価する | 未着手 |
 | `skill/` | 生成されるスキル本体。**他のフォルダを参照しない**（後で別リポジトリに切り出せるように） | 未着手 |
@@ -110,3 +110,12 @@ CHROME_PATH=/usr/bin/google-chrome uv run pytest
 ```
 
 `tests/fixtures/` の「整ったページ」と「雑然としたページ」を file:// で開き、特徴量が期待どおりの向きに出るかを確かめる。ネットワークは使わない。
+
+## MVPの分析
+
+```bash
+uv run --group analysis python -m analysis.mvp_analysis --from-supabase
+uv run --group analysis python -m analysis.mvp_analysis --json-dir out/json --labels data/labels.csv
+```
+
+画面幅ごとに、特徴量ごとの Mann-Whitney の U 検定と効果量（Cliff's delta、q値はBenjamini-Hochberg補正）、ロジスティック回帰の交差検証AUCを出す。効果量が中程度以上（|delta| ≥ 0.33）の特徴が5個以上あれば「体系化へ進む」と判定する。結果は `out/analysis/report.md` に出る。
