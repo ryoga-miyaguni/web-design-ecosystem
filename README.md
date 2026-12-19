@@ -77,8 +77,8 @@ uv run python -m extractor.measure --csv data/listings.csv --out out/ --upload  
 
 | スコア | ラベル | 意味 |
 | --- | --- | --- |
-| 3以上 | `excellent` | 審査型アワード受賞、またはギャラリー3つ以上に掲載 |
-| 1〜2 | `intermediate` | ギャラリー1〜2つに掲載。MVPの分析からは外す |
+| 2以上 | `excellent` | 審査型アワード受賞、またはギャラリー2つ以上に掲載 |
+| 1 | `intermediate` | ギャラリー1つだけに掲載。MVPの分析からは外す |
 | 0 | `ordinary` | 検索でのみ見つかったサイト |
 
 ## 計測する特徴量
