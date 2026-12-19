@@ -5,7 +5,7 @@
     uv run python -m collector.import_listings data/listings.csv --dry-run   # 検証だけ
 
 CSV の列（templates/listings_template.csv を参照）:
-    url            トップページのURL（必須）
+    url            計測するページのURL（必須）。クエリとフラグメントは落とし、パスは残す
     category       lp_event / lp_store / lp_service / corporate（必須）
     source_name    sources.name と同じ表記（必須）。検索で見つけたサイトは「ジャンル検索」
     title          サイト名（任意）
@@ -24,7 +24,7 @@ import os
 import sys
 from urllib.parse import urlsplit
 
-from extractor.measure import normalize_url
+from extractor.urls import normalize_url
 
 CATEGORIES = {"lp_event", "lp_store", "lp_service", "corporate"}
 REQUIRED = ["url", "category", "source_name"]

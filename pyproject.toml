@@ -9,6 +9,8 @@ dependencies = [
     "numpy>=1.26",
     "supabase>=2.4",
     "python-dotenv>=1.0",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
 ]
 
 [dependency-groups]

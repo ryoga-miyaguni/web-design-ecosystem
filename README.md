@@ -45,6 +45,23 @@ Supabase プロジェクト：`web-design-ecosystem`（`https://cynsbfeherniqllh
 
 テストは push のたびに **test** ワークフローで自動実行される。
 
+## 優れたサイトの収集（手元のPCで実行）
+
+4つのギャラリー（MUUUUU.ORG、S5-Style、I/O 3000、SANKOU!）から掲載サイトを集め、2か所以上に載ったサイトを「優れた」候補として書き出す。データセンターからだとブロックされやすいので、手元のPCで実行する。
+
+```bash
+uv sync
+uv run python -m collector.galleries --max-pages 5   # まずお試し（数分）
+uv run python -m collector.galleries                 # 本番（各カテゴリ最大30ページ。1〜2時間）
+```
+
+- 出力は `collector/lists/galleries/` に `excellent.csv`（2か所以上）、`intermediate.csv`（1か所のみ）、`listings_raw.csv`（確認用）
+- 各ギャラリーの robots.txt に従い、リクエストの間隔は3秒（`--delay`）。取得したHTMLは `.cache/galleries/` に残り、途中で止めても続きから再開できる
+- 計測するのはギャラリーが紹介したページそのもの。コーポレートならトップページ、LPならそのページ（URLのパスは残し、クエリは落とす）
+- カテゴリはギャラリー側の分類から決め、無ければURL（トップページならコーポレート）とタイトル（イベント系の語）から推定する。根拠は `category_basis` 列に入る（`gallery` / `title` / `url`）
+
+終わったら `excellent.csv` を push し、Actions の **measure** で `collector/lists/galleries/excellent.csv` を指定して実行する。
+
 ## 使い方（手元で動かす場合）
 
 ### 1. 掲載リストを取り込む

@@ -1,4 +1,4 @@
-"""トップページを開いて20特徴量を計測し、サイトごとのJSONとスクリーンショットを出力する。
+"""ギャラリーが紹介したページ（コーポレートならトップページ、LPならそのページ）を開いて20特徴量を計測し、サイトごとのJSONとスクリーンショットを出力する。
 
 使い方:
     uv run python -m extractor.measure --url https://example.com/
@@ -26,6 +26,7 @@ from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Page, sync_playwright
 
 from extractor.image_features import color_features
+from extractor.urls import normalize_url, slug_for
 
 EXTRACTOR_VERSION = "0.2.1"
 PAGE_JS = (Path(__file__).parent / "page_features.js").read_text(encoding="utf-8")
@@ -55,18 +56,6 @@ def is_challenge(page: Page) -> bool:
         return False
 
 
-def normalize_url(url: str) -> str:
-    """トップページのURLに正規化する（クエリ・パスは落とす）。"""
-    parts = urlsplit(url.strip())
-    scheme = parts.scheme or "https"
-    host = (parts.netloc or parts.path).lower()
-    return f"{scheme}://{host}/"
-
-
-def slug_for(url: str) -> str:
-    parts = urlsplit(url)
-    base = parts.netloc or Path(parts.path).stem  # file:// のテスト用ページはファイル名を使う
-    return re.sub(r"[^a-z0-9.-]+", "-", base.lower()).strip("-") or "page"
 
 
 @dataclass

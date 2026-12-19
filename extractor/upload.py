@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from supabase import Client, create_client
+
+from extractor.urls import slug_for
 
 
 class Uploader:
@@ -40,9 +41,8 @@ class Uploader:
         sid = self.site_id(result["url"])
         storage_path = None
         if result.get("screenshot"):
-            host = urlsplit(result["url"]).netloc
             stamp = result["measured_at"][:10]
-            storage_path = f"{host}/{stamp}_{result['viewport']}.png"
+            storage_path = f"{slug_for(result['url'])}/{stamp}_{result['viewport']}.png"
             data = Path(result["screenshot"]).read_bytes()
             bucket = self.db.storage.from_("screenshots")
             try:  # 新しいクライアント（キーワード引数）
