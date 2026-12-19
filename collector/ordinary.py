@@ -80,31 +80,46 @@ class Candidate:
 
 
 # ---------------------------------------------------------------- Common Crawl の索引
+class IndexUnavailable(RuntimeError):
+    """索引サーバーが混雑などで応答しなかった。"""
+
+
 class Index:
-    def __init__(self, session: requests.Session, crawl: str | None = None, retries: int = 4):
+    def __init__(self, session: requests.Session, crawl: str | None = None, retries: int = 6, backoff: float = 15.0):
         self.s = session
         self.retries = retries
+        self.backoff = backoff
+        self._pages: dict[str, int] = {}
         self.crawl = crawl or self.latest_crawl()
 
     def _get(self, url: str, params: dict) -> requests.Response:
+        last = "応答なし"
         for i in range(self.retries):
-            r = self.s.get(url, params=params, timeout=120)
-            if r.status_code in (429, 500, 502, 503, 504):  # 索引サーバーは混みやすいので待って再試行
-                time.sleep(10 * (i + 1))
-                continue
-            return r
-        r.raise_for_status()
-        return r
+            try:
+                r = self.s.get(url, params=params, timeout=180)
+            except requests.RequestException as e:
+                last = type(e).__name__
+            else:
+                if r.status_code not in (429, 500, 502, 503, 504):
+                    return r
+                last = f"HTTP {r.status_code}"
+            # 索引サーバーは混みやすいので、間隔を広げながら待って再試行する
+            wait = self.backoff * (i + 1)
+            print(f"  索引サーバーが混雑しています（{last}）。{wait:.0f}秒待って再試行します", file=sys.stderr)
+            time.sleep(wait)
+        raise IndexUnavailable(last)
 
     def latest_crawl(self) -> str:
         r = self.s.get(f"{INDEX_SERVER}/collinfo.json", timeout=60)
         r.raise_for_status()
         return r.json()[0]["id"]  # 先頭が最新
 
-    def num_pages(self, pattern: str, url_regex: str) -> int:
-        r = self._get(f"{INDEX_SERVER}/{self.crawl}-index", self._params(pattern, url_regex, showNumPages="true"))
-        r.raise_for_status()
-        return int(r.json()["pages"])
+    def num_pages(self, pattern: str, url_regex: str = "") -> int:
+        if pattern not in self._pages:
+            r = self._get(f"{INDEX_SERVER}/{self.crawl}-index", {"url": pattern, "showNumPages": "true", "output": "json"})
+            r.raise_for_status()
+            self._pages[pattern] = int(r.json()["pages"])
+        return self._pages[pattern]
 
     def page(self, pattern: str, url_regex: str, page: int) -> list[str]:
         r = self._get(f"{INDEX_SERVER}/{self.crawl}-index", self._params(pattern, url_regex, page=str(page)))
@@ -130,21 +145,28 @@ class Index:
         }
 
 
+PER_PAGE = 3  # 索引はドメイン名の順に並ぶため、1ページから多く取ると似た名前のサイトに偏る
+
+
 def sample_candidates(index: Index, pool: str, rng: random.Random, pages_to_try: int) -> list[Candidate]:
-    """索引の無作為なページから候補を取る。同じホストは1件にまとめる。"""
+    """索引の無作為なページから候補を取る。1ページから最大 PER_PAGE 件、同じホストは1件にまとめる。"""
     pattern, rx = POOLS[pool]
     total = index.num_pages(pattern, rx)
     out, hosts = [], set()
     for p in rng.sample(range(total), min(pages_to_try, total)):
         urls = index.page(pattern, rx, p)
         rng.shuffle(urls)
+        taken = 0
         for u in urls:
+            if taken >= PER_PAGE:
+                break
             u = normalize_url(u)
             host = urlsplit(u).netloc.removeprefix("www.")
             if host in hosts or REJECT_HOST.search(host):
                 continue
             hosts.add(host)
             out.append(Candidate(u, pool))
+            taken += 1
     return out
 
 
@@ -230,8 +252,9 @@ def parse_quota(s: str) -> dict[str, int]:
     return out
 
 
-def collect(index: Index, checker: PageChecker, quota: dict[str, int], rng: random.Random, gallery: tuple[set, set], pages_per_round: int = 3, max_rounds: int = 30) -> list[dict]:
+def collect(index: Index, checker: PageChecker, quota: dict[str, int], rng: random.Random, gallery: tuple[set, set], pages_per_round: int = 10, max_rounds: int = 40, out: list[dict] | None = None) -> list[dict]:
     got: dict[str, list[dict]] = {k: [] for k in quota}
+    out = out if out is not None else []
     seen_hosts: set[str] = set()
     keys, ghosts = gallery
     for round_ in range(max_rounds):
@@ -240,7 +263,12 @@ def collect(index: Index, checker: PageChecker, quota: dict[str, int], rng: rand
             break
         # 店舗・イベントは全体の .jp から引き当てるので、必要なカテゴリの候補を順に取る
         for pool in need:
-            for c in sample_candidates(index, pool, rng, pages_per_round):
+            try:
+                candidates = sample_candidates(index, pool, rng, pages_per_round)
+            except (IndexUnavailable, requests.RequestException) as e:
+                print(f"  {pool}: 索引サーバーから候補を取れませんでした（{e}）。次のラウンドで再挑戦します", file=sys.stderr)
+                continue
+            for c in candidates:
                 host = urlsplit(c.url).netloc.removeprefix("www.")
                 if host in seen_hosts or host in ghosts or match_key(c.url) in keys:
                     continue
@@ -248,12 +276,14 @@ def collect(index: Index, checker: PageChecker, quota: dict[str, int], rng: rand
                 title = checker.title(c.url)
                 cat = classify(c, title or "")
                 if cat and cat in got and len(got[cat]) < quota[cat]:
-                    got[cat].append({"url": c.url, "category": cat, "title": title})
+                    row = {"url": c.url, "category": cat, "title": title}
+                    got[cat].append(row)
+                    out.append(row)  # 途中で止めても残るよう、呼び出し元のリストにも入れる
                     print(f"  [{cat}] {len(got[cat])}/{quota[cat]} {c.url}  {title[:40]}", file=sys.stderr)
                 if len(got[pool]) >= quota[pool]:
                     break
         print(f"ラウンド{round_ + 1}: " + ", ".join(f"{k} {len(v)}/{quota[k]}" for k, v in got.items()), file=sys.stderr)
-    return [row for rows in got.values() for row in rows]
+    return out
 
 
 FIELDS = ["url", "category", "source_name", "title", "listed_on", "award_name", "listing_url", "search_query", "search_rank", "category_basis"]
@@ -284,7 +314,11 @@ def main(argv=None) -> int:
     index = Index(session, args.crawl)
     print(f"Common Crawl {index.crawl} の索引を使います", file=sys.stderr)
     quota = parse_quota(args.quota)
-    rows = collect(index, PageChecker(session, args.delay), quota, random.Random(args.seed), load_gallery_keys(args.galleries))
+    rows: list[dict] = []
+    try:
+        rows = collect(index, PageChecker(session, args.delay), quota, random.Random(args.seed), load_gallery_keys(args.galleries), out=rows)
+    except KeyboardInterrupt:
+        print("\n中断しました。ここまでに集まった分を保存します", file=sys.stderr)
     write_csv(args.out, rows, index.crawl)
     counts = {k: sum(r["category"] == k for r in rows) for k in quota}
     print(f"\n普通のサイト {len(rows)} 件 {counts}\n出力: {args.out}")

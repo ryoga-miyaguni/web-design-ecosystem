@@ -91,3 +91,84 @@ def test_build_mvp_picks_quota_and_prefers_gallery_basis(tmp_path):
     assert len(ex_urls) == 4 and all(u.startswith("https://g") for u in ex_urls)  # ギャラリー分類を優先
     assert sum(r["source_name"] == "Common Crawl" for r in rows) == 3  # 普通のサイトは足りない分そのまま
     assert len([r for r in rows if r["url"] == next(iter(ex_urls))]) == 2  # 出典ごとの行は残る
+
+
+def test_sampling_takes_few_per_page_to_avoid_alphabetical_clusters():
+    from collector.ordinary import PER_PAGE, sample_candidates
+
+    class FakeIndex:
+        def num_pages(self, pattern, rx=""):
+            return 50
+
+        def page(self, pattern, rx, page):  # 1ページに似た名前のドメインが20件並ぶ
+            return [f"https://crea{page:02d}{i:02d}.co.jp/" for i in range(20)]
+
+    cands = sample_candidates(FakeIndex(), "corporate", random.Random(1), pages_to_try=10)
+    assert len(cands) == 10 * PER_PAGE
+    pages = {c.url[12:14] for c in cands}
+    assert len(pages) == 10  # 10ページに散らばる
+
+
+def test_index_outage_does_not_stop_collection(capsys):
+    from collector.ordinary import IndexUnavailable
+
+    class FlakyIndex:
+        crawl = "CC-MAIN-TEST"
+
+        def __init__(self):
+            self.calls = 0
+
+        def num_pages(self, pattern, rx=""):
+            self.calls += 1
+            if self.calls == 1:
+                raise IndexUnavailable("HTTP 504")  # 最初の1回だけ落ちる
+            return 3
+
+        def page(self, pattern, rx, page):
+            return [f"https://ok{page}{i}.co.jp/" for i in range(3)]
+
+    class Checker:
+        def title(self, url):
+            return "株式会社テスト"
+
+    rows = collect(FlakyIndex(), Checker(), {"corporate": 3}, random.Random(0), (set(), set()), pages_per_round=3, max_rounds=3)
+    assert len(rows) == 3
+    assert "再挑戦" in capsys.readouterr().err
+
+
+def test_index_retries_then_raises_and_caches_page_counts(monkeypatch):
+    import collector.ordinary as o
+
+    monkeypatch.setattr(o.time, "sleep", lambda s: None)
+
+    class Resp:
+        def __init__(self, code, payload=None):
+            self.status_code, self._p = code, payload
+
+        def json(self):
+            return self._p
+
+        def raise_for_status(self):
+            pass
+
+    class Session:
+        def __init__(self, codes):
+            self.codes, self.calls = list(codes), 0
+
+        def get(self, url, params=None, timeout=0):
+            self.calls += 1
+            code = self.codes.pop(0) if self.codes else 200
+            return Resp(code, {"pages": 7})
+
+    s = Session([504, 503, 200])
+    idx = o.Index(s, crawl="CC-MAIN-TEST", retries=4, backoff=0)
+    assert idx.num_pages("*.jp", "regex-a") == 7
+    assert idx.num_pages("*.jp", "regex-b") == 7  # 同じパターンは数え直さない
+    assert s.calls == 3
+
+    bad = o.Index(Session([504] * 10), crawl="CC-MAIN-TEST", retries=3, backoff=0)
+    try:
+        bad.num_pages("*.co.jp")
+        raise AssertionError("例外が出るはず")
+    except o.IndexUnavailable:
+        pass
