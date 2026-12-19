@@ -44,9 +44,11 @@ class Uploader:
             stamp = result["measured_at"][:10]
             storage_path = f"{host}/{stamp}_{result['viewport']}.png"
             data = Path(result["screenshot"]).read_bytes()
-            self.db.storage.from_("screenshots").upload(
-                storage_path, data, {"content-type": "image/png", "upsert": "true"}
-            )
+            bucket = self.db.storage.from_("screenshots")
+            try:  # 新しいクライアント（キーワード引数）
+                bucket.upload(storage_path, data, content_type="image/png", upsert=True)
+            except TypeError:  # uv.lock で固定している 2.34 系（file_options の辞書）
+                bucket.upload(storage_path, data, {"content-type": "image/png", "upsert": "true"})
         self.db.table("measurements").insert(
             {
                 "site_id": sid,

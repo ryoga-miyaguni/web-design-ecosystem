@@ -33,11 +33,23 @@ cp .env.example .env             # Supabase の URL と service_role キーを�
 
 Supabase 側は、ダッシュボードの SQL Editor で `supabase/migrations/20261219000000_init.sql` を実行するか、Supabase CLI で `supabase db push` する。
 
-## 使い方
+## GitHub Actions で計測する（おすすめ）
+
+手元に環境を作らなくても、GitHub Actions で取り込みから計測・保存まで実行できる。
+
+1. Settings > Secrets and variables > Actions に `SUPABASE_SERVICE_ROLE_KEY` を登録する
+2. Actions タブ > **measure** > Run workflow で、掲載リストのCSV（既定は `collector/lists/pilot.csv`）を指定して実行する
+3. 結果は Supabase の `measurements` テーブルと `screenshots` バケットに入る。実行ごとの `out/` も成果物として14日間残る
+
+Supabase プロジェクト：`web-design-ecosystem`（`https://cynsbfeherniqllhnuko.supabase.co`、東京リージョン）
+
+テストは push のたびに **test** ワークフローで自動実行される。
+
+## 使い方（手元で動かす場合）
 
 ### 1. 掲載リストを取り込む
 
-`collector/templates/listings_template.csv` と同じ列でCSVを作り、取り込む。
+`collector/templates/listings_template.csv` と同じ列でCSVを作り、取り込む。リポジトリに置くリストは `collector/lists/` に入れる（`pilot.csv` は試験用の5サイト）。
 
 ```bash
 uv run python -m collector.import_listings data/listings.csv --dry-run   # 検証だけ

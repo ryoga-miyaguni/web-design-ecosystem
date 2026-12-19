@@ -1,0 +1,26 @@
+# push と pull request でテストを実行する（ネットワーク・Supabase は使わない）
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - run: uv sync --group dev --group analysis
+      - name: 日本語フォントとブラウザのインストール
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk
+          uv run playwright install --with-deps chromium
+      - run: uv run pytest -q
