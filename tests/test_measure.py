@@ -78,3 +78,16 @@ def test_mobile_viewport(results):
     tidy_m = results[("tidy", "mobile")]
     assert tidy_m["_meta"]["viewport_width"] == 390
     assert tidy_m["content_max_width_px"] <= 390
+
+
+def test_split_text_and_vertical_titles(tmp_path):
+    """1文字ずつ span で包んだ段落と、大量の短い縦書き見出しがあっても、本文を正しく拾う（nob-sakuma.com で見つかった問題）。"""
+    url = (FIXTURES / "split_vertical.html").resolve().as_uri()
+    assert main(["--allow-local", "--out", str(tmp_path), "--delay", "0", "--viewports", "desktop", "--url", url]) == 0
+    f = json.loads((tmp_path / "json" / "split-vertical_desktop.json").read_text(encoding="utf-8"))["features"]
+    assert f["body_font_size_px"] == 16  # 見出しの22pxではなく本文の16px
+    assert f["body_line_height_ratio"] == pytest.approx(1.8, abs=0.01)
+    assert 36 <= f["body_chars_per_line"] <= 42  # 640px ÷ 16px = 40字（1文字ではない）
+    assert f["motion_element_count"] == 0  # transition だけなので、キーフレームの動きは無し
+    assert 0 < f["transition_element_ratio"] < 0.1  # 70文字分の span はブロック1つとして数える
+    assert f["radius_mode_px"] == 8  # 6pxの点は数えない

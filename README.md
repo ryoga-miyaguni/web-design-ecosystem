@@ -104,7 +104,8 @@ uv run python -m extractor.measure --csv data/listings.csv --out out/ --upload  
 | 17 | `center_align_ratio` | 中央揃えの文字の割合 | DOM |
 | 18 | `image_area_ratio` | 画像・動画・背景画像・大きめのSVGの面積比 | DOM |
 | 19 | `radius_distinct_count` / `radius_mode_px` | 角丸の種類数と最頻値（丸ボタン型は9999） | DOM |
-| 20 | `motion_element_count` | transition か animation が設定された要素の数 | DOM |
+| 20 | `motion_element_count` | キーフレームアニメーションが設定されたまとまりの数 | DOM |
+| 補助 | `transition_element_ratio` | transition が設定されたブロックの割合（制作ツールが既定で付けることがあるので参考値） | DOM |
 
 `_meta` にはページの高さ、文字数、要素数など、品質確認用の補助情報が入る。
 
@@ -114,6 +115,9 @@ uv run python -m extractor.measure --csv data/listings.csv --out out/ --upload  
 - セクションは「ラッパーを下りて最初に枝分かれした階層の、高さ80px以上の子」と推定している。セクションの区切りが無い平坦なページでは1になり、余白の値が `null` になる
 - 色の特徴は写真の多いページで値が大きくなる。`image_area_ratio` と合わせて解釈する
 - 計測後に表示が変わるページ（カルーセルなど）は、計測した瞬間の状態になる
+- 文字は「最も近いブロック要素」ごとにまとめて数える。1文字ずつ span で包むアニメーションでも段落として扱える
+- 本文は「20文字以上のまとまり」の中で最も多い文字サイズ。短い見出しやラベルが大量にあるページでも文章を拾う。縦書きは高さを行の長さとして扱う
+- 角丸は短辺12px未満の点や飾りを数えない
 
 ## テスト
 

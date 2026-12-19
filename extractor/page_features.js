@@ -86,27 +86,69 @@
     return { r: 255, g: 255, b: 255, a: 1 };
   };
 
-  // ---------- 文字を持つ要素の収集 ----------
-  // 直下にテキストノードを持ち、見えている要素。重みは直下の文字数。
-  const textEls = [];
+  // ---------- 文字のまとまり（ブロック）の収集 ----------
+  // テキストノードを、最も近いブロック要素（display が inline 系・contents 以外）ごとにまとめる。
+  // 1文字ずつ span で包むアニメーション（split text）でも、段落を1つのまとまりとして扱える。
+  // 各ブロックの文字の見た目は、そのブロック内で最も文字数の多いスタイル（親要素の computed style）で代表させる。
   const all = document.body ? document.body.querySelectorAll('*') : [];
-  for (const el of all) {
-    if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'SVG', 'svg'].includes(el.tagName)) continue;
-    let chars = 0;
-    for (const n of el.childNodes) {
-      if (n.nodeType === 3) chars += n.textContent.replace(/\s+/g, '').length;
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'svg', 'SVG']);
+  const csCache = new Map();
+  const style = (el) => {
+    let cs = csCache.get(el);
+    if (!cs) { cs = getComputedStyle(el); csCache.set(el, cs); }
+    return cs;
+  };
+  const isInline = (cs) => cs.display.startsWith('inline') || cs.display === 'contents' || cs.display.startsWith('ruby');
+  const blockOf = (el) => {
+    let node = el;
+    while (node && node !== document.body && isInline(style(node))) node = node.parentElement;
+    return node || document.body;
+  };
+
+  const blocks = new Map(); // block要素 → { chars, styles: Map(親要素 → 文字数) }
+  const styleRuns = []; // [computed style, 文字数]：文字サイズの段階数やフォント数に使う
+  const textRects = []; // 文字が描画された行の矩形：余白率やセクション内の余白に使う
+  if (document.body) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const chars = n.textContent.replace(/\s+/g, '').length;
+      if (!chars) continue;
+      const parent = n.parentElement;
+      if (!parent || parent.closest('script,style,noscript,template,svg')) continue;
+      const pcs = style(parent);
+      if (!isVisible(parent, pcs)) continue;
+      const block = blockOf(parent);
+      if (SKIP.has(block.tagName)) continue;
+      let b = blocks.get(block);
+      if (!b) { b = { chars: 0, styles: new Map() }; blocks.set(block, b); }
+      b.chars += chars;
+      b.styles.set(parent, (b.styles.get(parent) || 0) + chars);
+      styleRuns.push([pcs, chars]);
+      // 実際に描画された行の矩形（ブロック全体ではなく、文字のある部分だけ）
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) {
+        if (r.width > 0 && r.height > 0) textRects.push({ r: { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }, el: parent });
+      }
     }
-    if (!chars) continue;
-    const cs = getComputedStyle(el);
-    if (!isVisible(el, cs)) continue;
-    textEls.push({ el, cs, chars, fs: px(cs.fontSize), rect: pageRect(el) });
+  }
+  const textEls = [];
+  for (const [el, b] of blocks) {
+    const [dominant] = [...b.styles.entries()].sort((x, y) => y[1] - x[1])[0];
+    const cs = style(dominant);
+    const bcs = style(el);
+    textEls.push({ el, cs, bcs, chars: b.chars, fs: px(cs.fontSize), rect: pageRect(el), vertical: bcs.writingMode.startsWith('vertical') });
   }
   const totalChars = textEls.reduce((s, t) => s + t.chars, 0);
 
   // ---------- 文字（#1〜#7） ----------
-  const bodyFs = weightedMode(textEls.map((t) => [t.fs, t.chars]), 1);
+  // 本文 = 20文字以上の文章のまとまり。見出しや短いラベルが多いページでも、文章の文字サイズを拾うため
+  const BODY_MIN_CHARS = 20;
+  const prose = textEls.filter((t) => t.chars >= BODY_MIN_CHARS);
+  const bodyBase = prose.length ? prose : textEls;
+  const bodyFs = weightedMode(bodyBase.map((t) => [t.fs, t.chars]), 1);
   const isBody = (t) => bodyFs != null && Math.abs(t.fs - bodyFs) <= 1;
-  const bodyEls = textEls.filter(isBody);
+  const bodyEls = bodyBase.filter(isBody);
 
   const lineHeightRatio = (t) => {
     const lh = t.cs.lineHeight;
@@ -119,27 +161,29 @@
 
   // 全文字数の1%以上を占める文字サイズだけを段階として数える（ノイズ除去）
   const sizeShare = new Map();
-  for (const t of textEls) {
-    const k = Math.round(t.fs);
-    sizeShare.set(k, (sizeShare.get(k) || 0) + t.chars);
+  for (const [cs, c] of styleRuns) {
+    const k = Math.round(px(cs.fontSize));
+    sizeShare.set(k, (sizeShare.get(k) || 0) + c);
   }
   const fontSizeLevels = [...sizeShare.values()].filter((c) => c >= totalChars * 0.01).length;
 
   // font-family は指定の先頭を使う（実際に描画されたフォントはブラウザから取れないため）
   const famShare = new Map();
-  for (const t of textEls) {
-    const fam = t.cs.fontFamily.split(',')[0].trim().replace(/["']/g, '').toLowerCase();
-    famShare.set(fam, (famShare.get(fam) || 0) + t.chars);
+  for (const [cs, c] of styleRuns) {
+    const fam = cs.fontFamily.split(',')[0].trim().replace(/["']/g, '').toLowerCase();
+    famShare.set(fam, (famShare.get(fam) || 0) + c);
   }
   const fontFamilyCount = [...famShare.values()].filter((c) => c >= totalChars * 0.01).length;
 
-  // 1行の文字数：本文要素の内容幅 ÷ 文字サイズ（和文は1文字 ≒ 1em）。2行以上ある要素だけを見る
+  // 1行の文字数：本文ブロックの内容幅 ÷ 文字サイズ（和文は1文字 ≒ 1em）。2行以上あるブロックだけを見る。
+  // 縦書きは高さが行の長さ、幅が行の積み重なりになる
   const cpl = [];
   for (const t of bodyEls) {
-    const lines = t.rect.h / (lineHeightRatio(t) * t.fs);
+    const along = t.vertical ? t.rect.h - px(t.bcs.paddingTop) - px(t.bcs.paddingBottom) : t.rect.w - px(t.bcs.paddingLeft) - px(t.bcs.paddingRight);
+    const across = t.vertical ? t.rect.w : t.rect.h;
+    const lines = across / (lineHeightRatio(t) * t.fs);
     if (lines < 1.8) continue;
-    const contentW = t.rect.w - px(t.cs.paddingLeft) - px(t.cs.paddingRight);
-    cpl.push([contentW / t.fs, t.chars]);
+    cpl.push([along / t.fs, t.chars]);
   }
 
   // 本文のコントラスト比（背景が画像の要素は除外）
@@ -185,7 +229,19 @@
   // ---------- レイアウト（#13〜#18） ----------
   // #13 ファーストビューの余白率：最初の画面で、文字にも画像にも覆われていない面積の割合
   const fv = makeGrid(vw, vh);
-  for (const t of textEls) if (t.rect.y < vh) paint(fv, t.rect);
+  for (const { r } of textRects) if (r.y < vh) paint(fv, r);
+  // 塗りのある箱（ページの地の色と違う背景色、グラデーションなどの背景）も「埋まっている」とみなす。
+  // ただし最初の画面の6割以上を覆う箱は、全体の背景なので数えない
+  const pageBg = parseColor(style(document.body).backgroundColor);
+  const baseBg = pageBg && pageBg.a > 0.5 ? pageBg : parseColor(style(document.documentElement).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+  const differs = (c) => c && c.a > 0.5 && Math.abs(c.r - baseBg.r) + Math.abs(c.g - baseBg.g) + Math.abs(c.b - baseBg.b) > 24;
+  for (const el of all) {
+    const r = el.getBoundingClientRect();
+    if (r.top >= vh || r.bottom <= 0 || r.width * r.height >= vw * vh * 0.6) continue;
+    const cs = style(el);
+    if (!isVisible(el, cs)) continue;
+    if ((cs.backgroundImage && cs.backgroundImage !== 'none') || differs(parseColor(cs.backgroundColor))) paint(fv, pageRect(el));
+  }
   for (const r of mediaRects) if (r.y < vh) paint(fv, r);
   const fvWhitespace = 1 - coverage(fv);
 
@@ -212,7 +268,7 @@
     : [];
 
   // #16 セクション内の上下の余白：セクションの上端から最初の内容まで、最後の内容から下端まで
-  const contentRects = [...textEls.map((t) => ({ r: t.rect, el: t.el })), ...mediaRects.map((r) => ({ r, el: null }))];
+  const contentRects = [...textRects, ...mediaRects.map((r) => ({ r, el: null }))];
   const gaps = [];
   for (const sec of sections) {
     const sr = pageRect(sec);
@@ -229,7 +285,7 @@
   };
 
   // #17 中央揃えの比率（文字数ベース）
-  const centerChars = textEls.filter((t) => t.cs.textAlign === 'center').reduce((s, t) => s + t.chars, 0);
+  const centerChars = textEls.filter((t) => t.bcs.textAlign === 'center').reduce((s, t) => s + t.chars, 0);
 
   // #18 画像の面積比（ページ全体に対して、重なりは1回だけ数える）
   const whole = makeGrid(vw, docH);
@@ -239,23 +295,31 @@
   // ---------- 装飾（#19, #20） ----------
   // #19 角丸：背景か枠線を持つ要素の border-radius
   const radii = [];
-  let motionCount = 0;
+  const motionUnits = new Set(); // キーフレームアニメーションのあるまとまり
+  const transitionUnits = new Set(); // transition が設定されたまとまり
+  let boxCount = 0; // 見えているブロック要素の数（transition の割合の分母）
   for (const el of all) {
-    const cs = getComputedStyle(el);
+    const cs = style(el);
     if (!isVisible(el, cs)) continue;
+    const inline = isInline(cs);
+    if (!inline) boxCount++;
     const hasBox =
       (parseColor(cs.backgroundColor) || { a: 0 }).a > 0 || px(cs.borderTopWidth) > 0 || el.tagName === 'IMG';
     const rad = px(cs.borderTopLeftRadius);
     if (hasBox && rad > 0) {
       const r = el.getBoundingClientRect();
-      // 円（高さの半分以上の角丸）は「pill」として 9999 にまとめる
-      radii.push(rad >= Math.min(r.width, r.height) / 2 ? 9999 : Math.round(rad));
+      const short = Math.min(r.width, r.height);
+      // 12px未満の点や飾りは数えない。円（短辺の半分以上の角丸）は「pill」として 9999 にまとめる
+      if (short >= 12) radii.push(rad >= short / 2 ? 9999 : Math.round(rad));
     }
-    // #20 動き：transition か animation が設定された要素
-    const hasTransition = cs.transitionDuration.split(',').some((d) => px(d) > 0);
-    const hasAnimation = cs.animationName && cs.animationName !== 'none';
-    if (hasTransition || hasAnimation) motionCount++;
+    // #20 動き：キーフレームアニメーション（animation-name）が設定された要素。
+    // transition はサイト制作ツールが全要素に既定で付けることがある（Studio など）ため、別の補助指標にする。
+    // 1文字ずつの span などインライン要素は、属するブロック1つとして数える
+    const unit = inline ? blockOf(el) : el;
+    if (cs.animationName && cs.animationName !== 'none') motionUnits.add(unit);
+    if (cs.transitionDuration.split(',').some((d) => px(d) > 0)) transitionUnits.add(unit);
   }
+  const motionCount = motionUnits.size;
   const radiusCounts = new Map();
   for (const r of radii) radiusCounts.set(r, (radiusCounts.get(r) || 0) + 1);
   const radiusMode = radii.length ? [...radiusCounts.entries()].sort((a, b) => b[1] - a[1])[0][0] : 0;
@@ -283,6 +347,7 @@
     radius_distinct_count: radiusCounts.size,
     radius_mode_px: radiusMode,
     motion_element_count: motionCount,
+    transition_element_ratio: round(boxCount ? transitionUnits.size / boxCount : null, 3),
     // 補助情報（特徴量ではないが、品質確認に使う）
     _meta: {
       viewport_width: vw,

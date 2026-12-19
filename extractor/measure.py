@@ -27,7 +27,7 @@ from playwright.sync_api import Page, sync_playwright
 
 from extractor.image_features import color_features
 
-EXTRACTOR_VERSION = "0.1.0"
+EXTRACTOR_VERSION = "0.2.0"
 PAGE_JS = (Path(__file__).parent / "page_features.js").read_text(encoding="utf-8")
 
 VIEWPORTS = {

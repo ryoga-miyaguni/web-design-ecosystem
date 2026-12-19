@@ -35,7 +35,7 @@ FEATURES = [
     "color_count_95", "bg_lightness", "mean_saturation", "accent_area_ratio", "body_contrast_ratio",
     "fv_whitespace_ratio", "content_max_width_px", "section_count", "section_space_mean_px",
     "section_space_std_px", "center_align_ratio", "image_area_ratio",
-    "radius_distinct_count", "radius_mode_px", "motion_element_count",
+    "radius_distinct_count", "radius_mode_px", "motion_element_count", "transition_element_ratio",
 ]
 # 角丸の最頻値は「丸ボタン型 = 9999」を含むカテゴリ寄りの値なので、検定では丸ボタン型かどうかに置き換える
 DERIVED = {"radius_mode_px": ("radius_mode_is_pill", lambda s: (s == 9999).astype(float))}
