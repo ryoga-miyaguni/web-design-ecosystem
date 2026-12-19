@@ -137,6 +137,12 @@ GALLERIES = {
             ("/category/sitetype/co", "corporate", False),
             ("/category/sitetype/service", "lp_service", False),
             ("/category/sitetype/brand", "lp_service", False),
+            # 業種別の一覧から店舗系のヒントを取る（SANKOU! のカテゴリ別ページが403で読めないため）
+            ("/category/industry/restaurant", "lp_store", False),
+            ("/category/industry/food", "lp_store", False),
+            ("/category/industry/beauty", "lp_store", False),
+            ("/category/industry/trip", "lp_store", False),
+            ("/category/industry/shopping", "lp_store", False),
         ],
     ),
     "s5": Gallery(
@@ -156,6 +162,8 @@ GALLERIES = {
     ),
     "sankou": Gallery(
         "sankou", "SANKOU!", "https://sankoudesign.com", parse_sankou,
+        # カテゴリ別のページは自動取得に403を返すことがある（2026-12-20確認）。その場合は表示して飛ばし、
+        # 全サイトの一覧（/category/web/）だけで掲載の有無を数える。拒否を回避する工夫はしない
         [
             ("/category/corporatesite/", "corporate", False),
             ("/category/lp/", "lp_service", False),
