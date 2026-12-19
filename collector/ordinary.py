@@ -151,9 +151,11 @@ class Index:
             r = self._get(f"{DATA_SERVER}/cc-index/collections/{self.crawl}/indexes/cluster.idx", stream=True)
             tmp = cache.with_suffix(".part")
             with tmp.open("w", encoding="utf-8") as f:
-                for raw in r.iter_lines(decode_unicode=True):
-                    if raw and raw.startswith("jp,"):
-                        f.write(raw + "\n")
+                # cluster.idx は文字コードの指定なしで配信されるため、行はバイト列で届く。自分でデコードする
+                for raw in r.iter_lines():
+                    line = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+                    if line.startswith("jp,"):
+                        f.write(line + "\n")
             tmp.rename(cache)
         out = []
         for line in cache.read_text(encoding="utf-8").splitlines():

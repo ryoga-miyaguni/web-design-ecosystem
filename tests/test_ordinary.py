@@ -169,7 +169,9 @@ class _Resp:
         self.status_code, self.content, self.text = code, content, text
 
     def iter_lines(self, decode_unicode=False):
-        yield from self.text.splitlines()
+        # 本物と同じく、文字コードの指定が無い配信ではバイト列が返る
+        for line in self.text.splitlines():
+            yield line.encode()
 
 
 class _Session:
