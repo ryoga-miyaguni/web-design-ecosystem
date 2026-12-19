@@ -27,7 +27,7 @@ from playwright.sync_api import Page, sync_playwright
 
 from extractor.image_features import color_features
 
-EXTRACTOR_VERSION = "0.2.0"
+EXTRACTOR_VERSION = "0.2.1"
 PAGE_JS = (Path(__file__).parent / "page_features.js").read_text(encoding="utf-8")
 
 VIEWPORTS = {
@@ -38,6 +38,21 @@ VIEWPORTS = {
 MAX_SCREENSHOT_HEIGHT = 20000
 # Cookie バナーなどを閉じるボタンの文言（完全一致）
 DISMISS_TEXTS = ["同意する", "同意して閉じる", "すべて同意", "OK", "閉じる", "Accept", "Accept all", "I agree", "Agree"]
+# ボット確認ページ（Cloudflare などの待機画面）の目印。突破はせず、自然に抜けなければ計測エラーにする
+CHALLENGE_TITLES = re.compile(r"しばらくお待ちください|Just a moment|Attention Required|Checking your browser|Access denied|アクセスが拒否", re.I)
+CHALLENGE_SELECTOR = "#challenge-form, #challenge-running, iframe[src*='challenges.cloudflare.com'], #cf-wrapper"
+CHALLENGE_WAIT_MS = 10000
+
+
+class BotChallengeError(RuntimeError):
+    """ボット確認ページが表示され、実際のページを計測できなかった。"""
+
+
+def is_challenge(page: Page) -> bool:
+    try:
+        return bool(CHALLENGE_TITLES.search(page.title() or "")) or page.locator(CHALLENGE_SELECTOR).count() > 0
+    except PlaywrightError:
+        return False
 
 
 def normalize_url(url: str) -> str:
@@ -124,6 +139,11 @@ def measure_one(browser, url: str, viewport: str, out_dir: Path) -> Result:
             page.wait_for_load_state("networkidle", timeout=10000)
         except PlaywrightError:
             pass  # 常に通信し続けるページもあるので、待ちきれなくても続ける
+        if is_challenge(page):
+            # 自動で抜ける待機画面もあるので一度だけ待つ。抜けなければ計測しない
+            page.wait_for_timeout(CHALLENGE_WAIT_MS)
+            if is_challenge(page):
+                raise BotChallengeError(f"ボット確認ページが表示されたため計測できません（title: {page.title()[:60]}）")
         dismiss_overlays(page)
         scroll_through(page)
 
@@ -210,7 +230,8 @@ def main(argv: list[str] | None = None) -> int:
         browser.close()
 
     print(f"done: ok={ok} error={err}")
-    return 0 if err == 0 else 1
+    # 一部のサイトの失敗（ボット確認ページなど）では全体を失敗にしない。全滅のときだけ失敗にする
+    return 0 if ok > 0 else 1
 
 
 if __name__ == "__main__":

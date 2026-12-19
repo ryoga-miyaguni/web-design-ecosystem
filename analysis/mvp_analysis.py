@@ -66,16 +66,16 @@ def load_from_supabase() -> pd.DataFrame:
     scores = pd.DataFrame(db.table("site_scores").select("site_id,url,label").execute().data)
     meas = pd.DataFrame(
         db.table("measurements")
-        .select("site_id,viewport,features,measured_at")
-        .eq("status", "ok")
+        .select("site_id,viewport,status,features,measured_at")
         .order("measured_at", desc=True)
         .execute()
         .data
     )
     if meas.empty:
         raise SystemExit("measurements に計測結果がありません")
-    # サイト×画面幅ごとに最新の計測だけを使う
+    # サイト×画面幅ごとに最新の計測だけを使う。最新が失敗（ボット確認ページなど）なら、古い成功結果には戻らず除外する
     meas = meas.drop_duplicates(["site_id", "viewport"], keep="first")
+    meas = meas[meas["status"] == "ok"].reset_index(drop=True)
     feats = pd.json_normalize(meas["features"].tolist())
     feats = feats[[c for c in feats.columns if not c.startswith("_")]]
     meas = pd.concat([meas[["site_id", "viewport"]].reset_index(drop=True), feats], axis=1)

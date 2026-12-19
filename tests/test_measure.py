@@ -91,3 +91,15 @@ def test_split_text_and_vertical_titles(tmp_path):
     assert f["motion_element_count"] == 0  # transition だけなので、キーフレームの動きは無し
     assert 0 < f["transition_element_ratio"] < 0.1  # 70文字分の span はブロック1つとして数える
     assert f["radius_mode_px"] == 8  # 6pxの点は数えない
+
+
+def test_bot_challenge_page_is_an_error(tmp_path, monkeypatch):
+    """ボット確認ページは計測せず、エラーとして記録する（www.issoh.co.jp で見つかった問題）。"""
+    import extractor.measure as m
+
+    monkeypatch.setattr(m, "CHALLENGE_WAIT_MS", 200)
+    url = (FIXTURES / "challenge.html").resolve().as_uri()
+    assert main(["--allow-local", "--out", str(tmp_path), "--delay", "0", "--viewports", "desktop", "--url", url]) == 1
+    r = json.loads((tmp_path / "json" / "challenge_desktop.json").read_text(encoding="utf-8"))
+    assert r["status"] == "error" and r["features"] is None
+    assert "ボット確認ページ" in r["error"]
