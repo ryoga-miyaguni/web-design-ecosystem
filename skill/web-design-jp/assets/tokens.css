@@ -13,7 +13,7 @@
   --body-size: 16px;          /* 優れたサイトの中央値 15px、範囲 14〜16px */
   --body-leading: 1.8;        /* 範囲 1.6〜1.9 */
   --body-tracking: 0.04em;    /* 範囲 0〜0.05em */
-  --measure: 35em;            /* 本文1行は最大35字（中央値28字） */
+  --measure: 30em;            /* 本文1行は30字前後まで（中央値28字、75%点35字） */
 
   /* ---- 色：テイストで上書き ---- */
   --bg: #ffffff;
@@ -73,8 +73,8 @@
   --h1-ratio: 7;
   --h2-ratio: 2.6;
   --h1: clamp(calc(var(--body-size) * 3), 9vw, calc(var(--body-size) * var(--h1-ratio)));
-  --space-m: 112px;
-  --space-l: 192px;
+  --space-m: 96px;
+  --space-l: 160px;
   --heading-leading: 1.15;
   --bg-alt: #111111;
 }
@@ -94,8 +94,8 @@
   --h1-ratio: 6;
   --h2-ratio: 2.4;
   --h1: clamp(calc(var(--body-size) * 3), 8.5vw, calc(var(--body-size) * var(--h1-ratio)));
-  --space-m: 96px;
-  --space-l: 168px;
+  --space-m: 80px;
+  --space-l: 128px;
   --heading-leading: 1.2;
   --accent: #2f5bea;
   --bg-alt: #eef2ff;
@@ -104,9 +104,9 @@
 
 @media (max-width: 767px) {
   [data-taste="quiet-mono"] { --h1-ratio: 2.6; --space-m: 48px; --space-l: 80px; }
-  [data-taste="bold-mono"] { --h1-ratio: 4; --space-m: 72px; --space-l: 120px; }
+  [data-taste="bold-mono"] { --h1-ratio: 4; --space-m: 56px; --space-l: 96px; }
   [data-taste="quiet-color"] { --h1-ratio: 2.75; --space-m: 52px; --space-l: 88px; }
-  [data-taste="bold-color"] { --h1-ratio: 3.75; --space-m: 64px; --space-l: 112px; }
+  [data-taste="bold-color"] { --h1-ratio: 3.75; --space-m: 48px; --space-l: 88px; }
 }
 
 /* ---- 土台のスタイル ---- */
@@ -123,14 +123,28 @@ body {
   font-feature-settings: "palt" 0;
   text-align: left;               /* 本文は左揃え。中央揃えは .center を付けた見出し・キャッチ・ボタンだけ */
 }
-h1, h2, h3 { line-height: var(--heading-leading); font-weight: var(--heading-weight); letter-spacing: 0.02em; margin: 0; }
+h1, h2, h3 {
+  line-height: var(--heading-leading); font-weight: var(--heading-weight); letter-spacing: 0.02em; margin: 0;
+  word-break: auto-phrase;        /* 日本語の見出しを文節で折り返す（「給与 / も、」のような泣き別れを防ぐ） */
+  text-wrap: balance;
+}
 h1 { font-size: var(--h1); }
 h2 { font-size: var(--h2); }
 h3 { font-size: var(--h3); }
 p { margin: 0; max-width: var(--measure); }
 p + p { margin-top: 1em; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
+/* ファーストビュー：全面の写真に見出しを重ねる型。優れたサイトは最初の画面を写真・映像で埋めている */
+.hero-cover { position: relative; min-height: min(100svh, 860px); display: grid; align-items: end; color: #fff; isolation: isolate; }
+.hero-cover > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+.hero-cover .eyebrow { color: rgba(255,255,255,.85); }
+/* 写真の枠。src を実際の写真に差し替える。写真が無いうちは単色のSVGを入れておく */
+.ph { width: 100%; height: 100%; object-fit: cover; background: var(--bg-alt); }
+a { color: inherit; transition: color 0.3s var(--ease), opacity 0.3s var(--ease); }
+a:hover { opacity: 0.7; }
+/* 押せるもの・カードには小さな動きを付ける（優れたサイトはトランジション付きの要素が約2倍） */
+.card, .button, details, summary { transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.3s var(--ease), opacity 0.3s var(--ease); }
 
 .section { padding-block: var(--space-m); }
 .section--lead, .section--chapter { padding-block: var(--space-l); }

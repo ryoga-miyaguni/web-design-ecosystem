@@ -1,12 +1,12 @@
 {
  "viewport": "desktop",
- "n": 161,
+ "n": 159,
  "k": 3,
  "silhouette": {
-  "3": 0.11362413567222499,
-  "4": 0.10392556189936066,
-  "5": 0.11271586188403779,
-  "6": 0.1112617307697333
+  "3": 0.11082439726726867,
+  "4": 0.10106418140042281,
+  "5": 0.10825274184603648,
+  "6": 0.10649990481798706
  },
  "features": [
   "bg_lightness",
@@ -24,144 +24,144 @@
  ],
  "clusters": [
   {
-   "id": 1,
-   "name": "モノトーン",
-   "size": 74,
+   "id": 0,
+   "name": "モノトーン・文字主体",
+   "size": 60,
    "z": {
-    "bg_lightness": -0.02,
-    "mean_saturation": -0.85,
-    "color_count_95": -0.66,
-    "accent_area_ratio": -0.81,
-    "image_area_ratio": -0.39,
-    "heading_to_body_ratio": -0.07,
-    "fv_whitespace_ratio": 0.12,
-    "content_max_width_px": 0.02,
-    "section_space_mean_px": -0.07,
-    "center_align_ratio": -0.09,
-    "font_family_count": -0.22,
-    "motion_element_count": -0.32
+    "bg_lightness": 0.17,
+    "mean_saturation": -0.94,
+    "color_count_95": -0.72,
+    "accent_area_ratio": -0.78,
+    "image_area_ratio": -0.59,
+    "heading_to_body_ratio": -0.29,
+    "fv_whitespace_ratio": 0.45,
+    "content_max_width_px": 0.15,
+    "section_space_mean_px": 0.18,
+    "center_align_ratio": -0.11,
+    "font_family_count": -0.37,
+    "motion_element_count": -0.33
    },
    "medians": {
-    "bg_lightness": 0.987,
-    "mean_saturation": 0.044,
-    "color_count_95": 40.5,
-    "accent_area_ratio": 0.0095,
-    "image_area_ratio": 0.333,
-    "heading_to_body_ratio": 4.085,
-    "fv_whitespace_ratio": 0.047,
-    "content_max_width_px": 711.5,
-    "section_space_mean_px": 59.7,
-    "center_align_ratio": 0.0865,
+    "bg_lightness": 0.995,
+    "mean_saturation": 0.035500000000000004,
+    "color_count_95": 37.0,
+    "accent_area_ratio": 0.009,
+    "image_area_ratio": 0.2935,
+    "heading_to_body_ratio": 3.38,
+    "fv_whitespace_ratio": 0.236,
+    "content_max_width_px": 538.0,
+    "section_space_mean_px": 83.3,
+    "center_align_ratio": 0.0875,
     "font_family_count": 2.0,
     "motion_element_count": 0.0
    },
    "categories": {
-    "corporate": 42,
-    "lp_store": 16,
-    "lp_service": 13,
-    "lp_event": 3
+    "corporate": 33,
+    "lp_store": 13,
+    "lp_service": 12,
+    "lp_event": 2
    },
    "representatives": [
     "http://www.je-laime.com/",
-    "https://tojiro.net/",
     "https://www.opera-net.jp/",
     "https://hoegaarden.jp/",
-    "https://www.lebel.co.jp/products/mens/theo/theoperm/",
-    "https://recruit.haruka.co.jp/"
+    "https://www.eizo-system.co.jp/",
+    "https://lexus.jp/",
+    "https://tojiro.net/"
+   ]
+  },
+  {
+   "id": 1,
+   "name": "鮮やか・写真主体・詰め気味",
+   "size": 54,
+   "z": {
+    "bg_lightness": 0.29,
+    "mean_saturation": 0.62,
+    "color_count_95": 0.94,
+    "accent_area_ratio": 0.69,
+    "image_area_ratio": 0.59,
+    "heading_to_body_ratio": -0.4,
+    "fv_whitespace_ratio": -0.05,
+    "content_max_width_px": -0.0,
+    "section_space_mean_px": -0.55,
+    "center_align_ratio": -0.06,
+    "font_family_count": -0.1,
+    "motion_element_count": 0.07
+   },
+   "medians": {
+    "bg_lightness": 0.996,
+    "mean_saturation": 0.1455,
+    "color_count_95": 194.0,
+    "accent_area_ratio": 0.0915,
+    "image_area_ratio": 0.4895,
+    "heading_to_body_ratio": 2.965,
+    "fv_whitespace_ratio": 0.056999999999999995,
+    "content_max_width_px": 529.0,
+    "section_space_mean_px": 49.75,
+    "center_align_ratio": 0.07200000000000001,
+    "font_family_count": 2.0,
+    "motion_element_count": 1.0
+   },
+   "categories": {
+    "corporate": 28,
+    "lp_store": 17,
+    "lp_service": 7,
+    "lp_event": 2
+   },
+   "representatives": [
+    "http://www.fujikogyo.com/",
+    "http://www.toei-eigamura.com/edosakaba/",
+    "http://www.daihatsu.co.jp/",
+    "https://www.gokokumai.co.jp/",
+    "https://www.yamazaki-sangyo.jp/home-use/",
+    "http://www.ellebrand.jp/"
    ]
   },
   {
    "id": 2,
-   "name": "鮮やか・大見出し・動き多め",
-   "size": 56,
+   "name": "鮮やか・大見出し",
+   "size": 45,
    "z": {
-    "bg_lightness": -0.09,
-    "mean_saturation": 0.73,
-    "color_count_95": 0.49,
-    "accent_area_ratio": 0.67,
-    "image_area_ratio": 0.28,
-    "heading_to_body_ratio": 0.55,
-    "fv_whitespace_ratio": -0.22,
-    "content_max_width_px": -0.22,
-    "section_space_mean_px": 0.2,
-    "center_align_ratio": -0.07,
-    "font_family_count": 0.63,
-    "motion_element_count": 0.83
+    "bg_lightness": -0.57,
+    "mean_saturation": 0.51,
+    "color_count_95": -0.17,
+    "accent_area_ratio": 0.21,
+    "image_area_ratio": 0.08,
+    "heading_to_body_ratio": 0.88,
+    "fv_whitespace_ratio": -0.54,
+    "content_max_width_px": -0.19,
+    "section_space_mean_px": 0.41,
+    "center_align_ratio": 0.23,
+    "font_family_count": 0.61,
+    "motion_element_count": 0.35
    },
    "medians": {
-    "bg_lightness": 0.991,
-    "mean_saturation": 0.1575,
-    "color_count_95": 141.5,
-    "accent_area_ratio": 0.1,
-    "image_area_ratio": 0.44,
-    "heading_to_body_ratio": 6.43,
-    "fv_whitespace_ratio": 0.0075,
-    "content_max_width_px": 640.0,
-    "section_space_mean_px": 83.3,
-    "center_align_ratio": 0.0815,
+    "bg_lightness": 0.958,
+    "mean_saturation": 0.142,
+    "color_count_95": 81.0,
+    "accent_area_ratio": 0.06,
+    "image_area_ratio": 0.4,
+    "heading_to_body_ratio": 8.12,
+    "fv_whitespace_ratio": 0.0,
+    "content_max_width_px": 500.0,
+    "section_space_mean_px": 89.8,
+    "center_align_ratio": 0.114,
     "font_family_count": 3.0,
-    "motion_element_count": 6.0
+    "motion_element_count": 2.0
    },
    "categories": {
-    "corporate": 28,
-    "lp_store": 14,
-    "lp_service": 9,
+    "corporate": 23,
+    "lp_store": 11,
+    "lp_service": 6,
     "lp_event": 5
    },
    "representatives": [
-    "https://www.eizo-system.co.jp/",
-    "https://cybozu.co.jp/sodelab/",
+    "https://www.choco-ne.com/",
+    "http://tamagaway.jp/",
     "https://digthetea.com/",
-    "https://kingram-liquor.jp/",
-    "https://www.tsuklio.com/",
+    "https://www.global-sports.co.jp/",
+    "https://www.asiankung-fu.com/s/n80/page/25th",
     "https://www.music.ac.jp/dance/"
-   ]
-  },
-  {
-   "id": 0,
-   "name": "鮮やか",
-   "size": 31,
-   "z": {
-    "bg_lightness": 0.21,
-    "mean_saturation": 0.69,
-    "color_count_95": 0.7,
-    "accent_area_ratio": 0.74,
-    "image_area_ratio": 0.44,
-    "heading_to_body_ratio": -0.83,
-    "fv_whitespace_ratio": 0.11,
-    "content_max_width_px": 0.35,
-    "section_space_mean_px": -0.18,
-    "center_align_ratio": 0.34,
-    "font_family_count": -0.61,
-    "motion_element_count": -0.74
-   },
-   "medians": {
-    "bg_lightness": 0.993,
-    "mean_saturation": 0.164,
-    "color_count_95": 164.0,
-    "accent_area_ratio": 0.107,
-    "image_area_ratio": 0.515,
-    "heading_to_body_ratio": 2.43,
-    "fv_whitespace_ratio": 0.093,
-    "content_max_width_px": 920.0,
-    "section_space_mean_px": 54.4,
-    "center_align_ratio": 0.16,
-    "font_family_count": 2.0,
-    "motion_element_count": 0.0
-   },
-   "categories": {
-    "corporate": 16,
-    "lp_store": 11,
-    "lp_service": 3,
-    "lp_event": 1
-   },
-   "representatives": [
-    "http://www.daihatsu.co.jp/",
-    "http://vioro.jp/",
-    "http://www.ohayo-milk.co.jp/",
-    "https://www.hankyu.co.jp/",
-    "http://www.hunterboots.jp/hunter/",
-    "http://www.ellebrand.jp/"
    ]
   }
  ]

@@ -9,7 +9,8 @@
   .header { position: fixed; inset: 0 0 auto; z-index: 10; mix-blend-mode: difference; color: #fff; }
   .header .container { display: flex; justify-content: space-between; align-items: center; height: 72px; }
   .logo { font-family: var(--font-latin); font-weight: 700; letter-spacing: .08em; }
-  .hero { min-height: 100svh; display: flex; align-items: flex-end; }
+  .hero { padding-top: calc(var(--space-l) + 40px); }
+  .hero-screen { aspect-ratio: 16 / 7; border-radius: var(--radius-card); margin-top: var(--space-s); }
   .hero h1 { letter-spacing: -0.01em; }
   .hero .lead { margin-top: 40px; color: var(--text-muted); }
   .hero .actions { margin-top: 48px; display: flex; gap: 16px; flex-wrap: wrap; }
@@ -43,10 +44,13 @@
 <main>
   <section class="section section--lead hero">
     <div class="container">
+      <div>
       <p class="eyebrow">For small teams in Japan</p>
       <h1>勤怠も給与も、<br>月末に慌てない。</h1>
       <p class="lead">従業員30人までの会社のための労務ソフト。打刻から給与明細の配布まで、ひとつの画面で終わります。</p>
       <div class="actions"><a class="button" href="#cta">30日間無料で試す</a><a class="button button--ghost" href="#features">機能を見る</a></div>
+      </div>
+      <img class="ph hero-screen" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20viewBox%3D'0%200%2016%207'%3E%3Crect%20width%3D'16'%20height%3D'7'%20fill%3D'%23d4d4d4'/%3E%3C/svg%3E" alt="スマホとパソコンに表示した勤怠の画面（差し替え用の写真）">
     </div>
   </section>
 
@@ -64,9 +68,9 @@
   <section class="section section--chapter" id="features">
     <div class="container">
       <h2 class="reveal" style="margin-bottom:var(--space-s)">クモ労務なら、<br>3つの手間がなくなります。</h2>
-      <div class="feature"><div class="no">01</div><div><h3>スマホで打刻</h3><p style="margin-top:12px">出勤も退勤も、スマホのボタンひとつ。位置情報で、直行直帰も記録できます。</p></div><div class="screen" role="img" aria-label="スマホの打刻画面"></div></div>
-      <div class="feature"><div class="no">02</div><div><h3>給与を自動で計算</h3><p style="margin-top:12px">勤怠の記録から、残業代や深夜手当まで自動で計算。法改正にも自動で対応します。</p></div><div class="screen" role="img" aria-label="給与計算の一覧画面"></div></div>
-      <div class="feature"><div class="no">03</div><div><h3>明細をオンラインで配布</h3><p style="margin-top:12px">給与明細は従業員のスマホに届きます。印刷も封筒も、もういりません。</p></div><div class="screen" role="img" aria-label="スマホで見る給与明細"></div></div>
+      <div class="feature"><div class="no">01</div><div><h3>スマホで打刻</h3><p style="margin-top:12px">出勤も退勤も、スマホのボタンひとつ。位置情報で、直行直帰も記録できます。</p></div><img class="ph screen" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23cfc9bf'/%3E%3C/svg%3E" alt="スマホの打刻画面（差し替え用の写真）"></div>
+      <div class="feature"><div class="no">02</div><div><h3>給与を自動で計算</h3><p style="margin-top:12px">勤怠の記録から、残業代や深夜手当まで自動で計算。法改正にも自動で対応します。</p></div><img class="ph screen" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23cfc9bf'/%3E%3C/svg%3E" alt="給与計算の一覧画面（差し替え用の写真）"></div>
+      <div class="feature"><div class="no">03</div><div><h3>明細をオンラインで配布</h3><p style="margin-top:12px">給与明細は従業員のスマホに届きます。印刷も封筒も、もういりません。</p></div><img class="ph screen" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23cfc9bf'/%3E%3C/svg%3E" alt="スマホで見る給与明細（差し替え用の写真）"></div>
     </div>
   </section>
 

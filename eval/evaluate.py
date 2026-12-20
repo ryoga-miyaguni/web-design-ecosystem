@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -28,6 +29,12 @@ sys.path.insert(0, str(ROOT))
 
 from analysis.mvp_analysis import prepare  # noqa: E402
 from analysis.systematize import LABELS_JA, feature_cols, fmt, guidelines, load  # noqa: E402
+
+# スキルの「必ず守ること」「推奨」に対応する特徴。差の大きさに関係なく、すべて採点する
+RULES = [
+    "heading_to_body_ratio", "section_space_mean_px", "section_space_std_px", "body_chars_per_line",
+    "center_align_ratio", "content_max_width_px", "fv_whitespace_ratio",
+]
 
 FLOORS = {  # 最低線（差は出なかったが、どのサイトも満たしている）
     "body_font_size_px": (14, 18),
@@ -75,22 +82,27 @@ def train(ref: pd.DataFrame, cols: list[str]) -> dict:
     for vp, d in ref.groupby("viewport"):
         usable = [c for c in cols if d[c].notna().mean() >= 0.5]
         m = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(C=1.0, max_iter=2000))
-        m.fit(d[usable].to_numpy(dtype=float), (d["label"] == "excellent").astype(int))
-        models[vp] = (m, usable)
+        X, y = d[usable].to_numpy(dtype=float), (d["label"] == "excellent").astype(int)
+        # 目盛り：計測データのサイト自身の確率（交差検証で、学習に使っていない分割で出す）
+        cv = cross_val_predict(m, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=0), method="predict_proba")[:, 1]
+        scale = {lab: float(np.median(cv[(y == (lab == "excellent")).to_numpy()])) for lab in ["excellent", "ordinary"]}
+        m.fit(X, y)
+        models[vp] = (m, usable, scale)
     return models
 
 
 def report(samples: pd.DataFrame, g: dict, models: dict) -> tuple[str, list[dict]]:
     lines = ["# スキル出力の評価", "",
-             "◎ 優れたサイトの25〜75%点に入る／○ 範囲外だが普通のサイトより優れた側／× 普通のサイト側。",
+             "採点する特徴はスキルの指示に対応するもの。◎ 優れたサイトの25〜75%点に入る／○ 範囲外だが普通のサイトより優れた側／× 普通のサイト側。",
              "確率は「優れたサイトである確率」（MVPの優れた／普通のサイトで学習したロジスティック回帰）。", ""]
     summary = []
     for vp, d in samples.groupby("viewport"):
         feats = g["viewports"][vp]["features"]
-        key = [c for c, e in feats.items() if e["key"]]
-        m, usable = models[vp]
+        key = [c for c in RULES if c in feats]
+        m, usable, scale = models[vp]
         probs = m.predict_proba(d[usable].to_numpy(dtype=float))[:, 1]
-        lines += [f"## {vp}", "", "| ページ | " + " | ".join(LABELS_JA[c] for c in key) + " | 最低線 | 優れたサイトらしさ |",
+        lines += [f"## {vp}", "",
+                  f"目盛り：計測データの優れたサイトの確率は中央値 {scale['excellent']:.0%}、普通のサイトは {scale['ordinary']:.0%}。", "", "| ページ | " + " | ".join(LABELS_JA[c] for c in key) + " | 最低線 | 優れたサイトらしさ |",
                   "| --- |" + " --- |" * (len(key) + 2)]
         for (_, row), prob in zip(d.iterrows(), probs):
             cells = []

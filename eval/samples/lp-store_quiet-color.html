@@ -23,8 +23,8 @@
   .item .price { font-family: var(--font-latin); color: var(--accent); }
   .item p { color: var(--text-muted); margin-top: 8px; font-size: 15px; }
   .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
-  .gallery div { aspect-ratio: 1; border-radius: var(--radius-card); }
-  .gallery div:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .gallery img { aspect-ratio: 1; border-radius: var(--radius-card); }
+  .gallery img:first-child { grid-row: span 2; aspect-ratio: auto; }
   .info { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
   .info table { border-collapse: collapse; width: 100%; }
   .info th, .info td { text-align: left; padding: 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -35,23 +35,21 @@
     .hero, .info { grid-template-columns: 1fr; gap: 32px; }
     .menu { grid-template-columns: 1fr 1fr; gap: 20px; }
     .gallery { grid-template-columns: 1fr 1fr; }
-    .gallery div:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
+    .gallery img:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
     .band .container { gap: 16px 28px; }
   }
 </style>
 </head>
 <body>
-<header class="header"><div class="container"><span class="logo">そらまめ</span><a class="button" href="#access" style="padding:.6em 1.4em">アクセス</a></div></header>
+<header class="header" style="position:absolute;left:0;right:0;color:#fff;z-index:5"><div class="container"><span class="logo">そらまめ</span><a class="button" href="#access" style="padding:.6em 1.4em">アクセス</a></div></header>
 <main>
-  <section class="section section--lead">
-    <div class="container hero">
-      <div>
-        <p class="eyebrow">Coffee &amp; Baked sweets</p>
-        <h1>栄町の路地で、<br>焼きたてと一杯を。</h1>
-        <p class="lead">朝は焼きたてのスコーン、午後は自家焙煎のコーヒーと季節のタルト。那覇・栄町市場の路地にある、10席だけの小さな店です。</p>
-        <p class="actions"><a class="button" href="#menu">メニューを見る</a></p>
-      </div>
-      <div class="hero-photo" role="img" aria-label="カウンターに並ぶ焼きたてのスコーンとコーヒー"></div>
+  <section class="hero-cover">
+    <img class="ph" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23cfc9bf'/%3E%3C/svg%3E" alt="カウンターに並ぶ焼きたてのスコーンとコーヒー（差し替え用の写真）">
+    <div class="container section--lead">
+      <p class="eyebrow">Coffee &amp; Baked sweets</p>
+      <h1>栄町の路地で、<br>焼きたてと一杯を。</h1>
+      <p class="lead" style="margin-top:24px">朝は焼きたてのスコーン、午後は自家焙煎のコーヒーと季節のタルト。那覇・栄町市場の路地にある、10席だけの小さな店です。</p>
+      <p style="margin-top:32px"><a class="button" href="#menu">メニューを見る</a></p>
     </div>
   </section>
 
@@ -68,12 +66,12 @@
     <div class="container stack">
       <h2>メニュー</h2>
       <div class="menu">
-        <article class="item"><div class="item-photo" style="background:#c98a55" role="img" aria-label="黒糖スコーン"></div><h3>黒糖スコーン<span class="price">¥380</span></h3><p>多良間島の黒糖を練り込んだ、店の看板。</p></article>
-        <article class="item"><div class="item-photo" style="background:#e3b77d" role="img" aria-label="季節のタルト"></div><h3>季節のタルト<span class="price">¥520</span></h3><p>冬はたんかんとクリームチーズ。</p></article>
-        <article class="item"><div class="item-photo" style="background:#7b4a2f" role="img" aria-label="ハンドドリップコーヒー"></div><h3>本日のコーヒー<span class="price">¥550</span></h3><p>浅煎りと深煎りから選べます。</p></article>
-        <article class="item"><div class="item-photo" style="background:#d7a06a" role="img" aria-label="バナナケーキ"></div><h3>島バナナのケーキ<span class="price">¥450</span></h3><p>しっとり重めの焼き上がり。</p></article>
-        <article class="item"><div class="item-photo" style="background:#f0d3a8" role="img" aria-label="カフェラテ"></div><h3>カフェラテ<span class="price">¥600</span></h3><p>ミルクは県産の牛乳で。</p></article>
-        <article class="item"><div class="item-photo" style="background:#b6683b" role="img" aria-label="焼き菓子の詰め合わせ"></div><h3>焼き菓子の箱<span class="price">¥1,800</span></h3><p>手土産に。前日までの予約で。</p></article>
+        <article class="item"><img class="ph item-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23c98a55'/%3E%3C/svg%3E" alt="黒糖スコーン（差し替え用の写真）"><h3>黒糖スコーン<span class="price">¥380</span></h3><p>多良間島の黒糖を練り込んだ、店の看板。</p></article>
+        <article class="item"><img class="ph item-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23e3b77d'/%3E%3C/svg%3E" alt="季節のタルト（差し替え用の写真）"><h3>季節のタルト<span class="price">¥520</span></h3><p>冬はたんかんとクリームチーズ。</p></article>
+        <article class="item"><img class="ph item-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%237b4a2f'/%3E%3C/svg%3E" alt="ハンドドリップコーヒー（差し替え用の写真）"><h3>本日のコーヒー<span class="price">¥550</span></h3><p>浅煎りと深煎りから選べます。</p></article>
+        <article class="item"><img class="ph item-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23d7a06a'/%3E%3C/svg%3E" alt="バナナケーキ（差し替え用の写真）"><h3>島バナナのケーキ<span class="price">¥450</span></h3><p>しっとり重めの焼き上がり。</p></article>
+        <article class="item"><img class="ph item-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23f0d3a8'/%3E%3C/svg%3E" alt="カフェラテ（差し替え用の写真）"><h3>カフェラテ<span class="price">¥600</span></h3><p>ミルクは県産の牛乳で。</p></article>
+        <article class="item"><img class="ph item-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23b6683b'/%3E%3C/svg%3E" alt="焼き菓子の詰め合わせ（差し替え用の写真）"><h3>焼き菓子の箱<span class="price">¥1,800</span></h3><p>手土産に。前日までの予約で。</p></article>
       </div>
     </div>
   </section>
@@ -82,11 +80,11 @@
     <div class="container stack">
       <h2>店内</h2>
       <div class="gallery">
-        <div style="background:#d9a57a" role="img" aria-label="窓際のカウンター席"></div>
-        <div style="background:#efcfaa" role="img" aria-label="焙煎機"></div>
-        <div style="background:#c47c4c" role="img" aria-label="ショーケースの焼き菓子"></div>
-        <div style="background:#e6bb8c" role="img" aria-label="路地に面した入口"></div>
-        <div style="background:#a95e36" role="img" aria-label="店主がコーヒーをいれる手元"></div>
+        <img class="ph" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23d9a57a'/%3E%3C/svg%3E" alt="窓際のカウンター席（差し替え用の写真）">
+        <img class="ph" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23efcfaa'/%3E%3C/svg%3E" alt="焙煎機（差し替え用の写真）">
+        <img class="ph" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23c47c4c'/%3E%3C/svg%3E" alt="ショーケースの焼き菓子（差し替え用の写真）">
+        <img class="ph" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23e6bb8c'/%3E%3C/svg%3E" alt="路地に面した入口（差し替え用の写真）">
+        <img class="ph" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23a95e36'/%3E%3C/svg%3E" alt="店主がコーヒーをいれる手元（差し替え用の写真）">
       </div>
     </div>
   </section>
@@ -102,7 +100,7 @@
           <tr><th>最寄り駅</th><td>ゆいレール 安里駅から徒歩3分</td></tr>
         </table>
       </div>
-      <div class="map" role="img" aria-label="店の周辺の地図"></div>
+      <img class="ph map" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23cfc9bf'/%3E%3C/svg%3E" alt="店の周辺の地図（差し替え用の写真）">
     </div>
   </section>
 </main>

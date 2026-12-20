@@ -169,3 +169,15 @@ uv run --group analysis python -m analysis.mvp_analysis --json-dir out/json --la
 ```
 
 画面幅ごとに、特徴量ごとの Mann-Whitney の U 検定と効果量（Cliff's delta、q値はBenjamini-Hochberg補正）、ロジスティック回帰の交差検証AUCを出す。効果量が中程度以上（|delta| ≥ 0.33）の特徴が5個以上あれば「体系化へ進む」と判定する。結果は `out/analysis/report.md` に出る。
+
+## スキルと評価
+
+- `skill/web-design-jp/`：スキル本体。`SKILL.md` と `assets/tokens.css` は人が書き、`references/` はデータから作る
+- 体系化 → スキルの references を作り直す：
+
+      uv run python -m analysis.systematize --export data/export_X.json --out out/systematize
+      uv run python skill-builder/build.py --from out/systematize
+
+- スキルで作ったページを評価する（優れたサイトと同じ計測をして、目安の範囲と「優れたサイトらしさ」で採点）：
+
+      uv run python eval/evaluate.py eval/samples/*.html --export data/export_X.json --out out/eval

@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="../../skill/web-design-jp/assets/tokens.css">
 <style>
   :root { --accent: #ff4f7b; --bg-alt: #fff0f4; --text: #1d1430; --text-muted: #5d5470; --line: #eadff0; }
-  .hero { background: radial-gradient(circle at 80% 20%, #ffd25e 0 18%, transparent 19%), linear-gradient(140deg, #3b1fd6, #ff4f7b); color: #fff; min-height: 92svh; display: flex; align-items: center; --text-muted: #ffe3ec; }
+  .hero { background: radial-gradient(circle at 80% 20%, #ffd25e 0 18%, transparent 19%), linear-gradient(140deg, #3b1fd6, #ff4f7b); color: #fff;  --text-muted: #ffe3ec; }
+  .hero .container { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .hero-visual { aspect-ratio: 1; border-radius: var(--radius-card); }
   .hero h1 { font-family: var(--font-latin), var(--font-sans); font-weight: 800; letter-spacing: -0.01em; }
   .hero .date { margin-top: 32px; font-size: 22px; font-weight: 700; letter-spacing: .06em; }
   .hero .lead { margin-top: 16px; color: var(--text-muted); }
@@ -30,6 +32,7 @@
   .ticket p { color: var(--text-muted); }
   .footer { padding-block: var(--space-s); font-size: 13px; color: var(--text-muted); }
   @media (max-width: 767px) {
+    .hero .container { grid-template-columns: 1fr; }
     .about, .cards, .ticket .plans { grid-template-columns: 1fr; gap: 24px; }
     .hero .date { font-size: 18px; }
   }
@@ -39,11 +42,14 @@
 <main>
   <section class="section section--lead hero">
     <div class="container">
+      <div>
       <p class="eyebrow" style="color:#ffe3ec">Urasoe Night Market 2027</p>
       <h1 class="reveal">うらそえ<br>夜市</h1>
       <p class="date">2027.3.20 SAT – 21 SUN　17:00–22:00</p>
       <p class="lead">浦添市・てだこ広場に、県内の屋台とクラフトの店が60店。音楽と灯りの、ふた晩だけの市場です。</p>
       <p class="actions"><a class="button" href="#ticket">入場券を見る</a></p>
+      </div>
+      <img class="ph hero-visual reveal" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20viewBox%3D'0%200%201%201'%3E%3Crect%20width%3D'1'%20height%3D'1'%20fill%3D'%23ffb36b'/%3E%3C/svg%3E" alt="提灯が灯る夜市のメインビジュアル（差し替え用の写真）">
     </div>
   </section>
 
@@ -53,7 +59,7 @@
         <h2 class="reveal">夜の広場が、<br>まちの台所になる。</h2>
         <p>昼は家族連れでにぎわう広場が、日が落ちると提灯の灯る夜市に変わります。県内各地の人気の屋台、焼き物や布の作り手のお店、そして生演奏。歩いて、食べて、話して、まちを楽しむふた晩です。</p>
       </div>
-      <div class="about-photo" role="img" aria-label="提灯の下に屋台が並ぶ夜の広場"></div>
+      <img class="ph about-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23cfc9bf'/%3E%3C/svg%3E" alt="提灯の下に屋台が並ぶ夜の広場（差し替え用の写真）">
     </div>
   </section>
 
