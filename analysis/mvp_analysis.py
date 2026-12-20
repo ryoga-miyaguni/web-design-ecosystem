@@ -57,6 +57,20 @@ def load_from_json(json_dir: Path, labels_csv: Path) -> pd.DataFrame:
     return df.merge(labels[["url", "label"]], on="url", how="inner")
 
 
+def load_from_export(path: Path) -> pd.DataFrame:
+    """Supabase から書き出した JSON（site_id, url, label, viewport, status, features, measured_at の配列）を読む。
+
+    書き出しには README の「分析用の書き出し」の SQL を使う。最新の計測が失敗のサイトは除く。
+    """
+    rows = json.loads(Path(path).read_text(encoding="utf-8"))
+    meas = pd.DataFrame(rows).sort_values("measured_at", ascending=False)
+    meas = meas.drop_duplicates(["site_id", "viewport"], keep="first")
+    meas = meas[meas["status"] == "ok"].reset_index(drop=True)
+    feats = pd.json_normalize(meas["features"].tolist())
+    feats = feats[[c for c in feats.columns if not c.startswith("_")]]
+    return pd.concat([meas[["site_id", "url", "label", "viewport"]], feats], axis=1)
+
+
 def load_from_supabase() -> pd.DataFrame:
     from dotenv import load_dotenv
     from supabase import create_client
@@ -218,12 +232,15 @@ def main(argv=None) -> int:
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--from-supabase", action="store_true")
     src.add_argument("--json-dir", type=Path)
+    src.add_argument("--export", type=Path, help="Supabase から書き出した計測結果の JSON")
     ap.add_argument("--labels", type=Path, help="--json-dir のときに使う url,label のCSV")
     ap.add_argument("--out", type=Path, default=Path("out/analysis"))
     args = ap.parse_args(argv)
 
     if args.from_supabase:
         df = load_from_supabase()
+    elif args.export:
+        df = load_from_export(args.export)
     else:
         if not args.labels:
             ap.error("--json-dir には --labels も指定してください")

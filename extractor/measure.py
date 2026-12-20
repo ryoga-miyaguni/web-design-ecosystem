@@ -180,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--upload", action="store_true", help="結果を Supabase に保存する")
     ap.add_argument("--allow-local", action="store_true", help="file:// や localhost のURLを正規化せずに使う（テスト用）")
     ap.add_argument("--shard", help="並列実行の担当分 k/N（例 0/8）。URLを N 等分した k 番目だけを計測する")
+    ap.add_argument("--skip-measured", action="store_true", help="この版で計測済み（Supabase に記録あり）のURL・画面幅を飛ばす。--upload と一緒に使う")
     args = ap.parse_args(argv)
 
     urls = (args.url or []) if args.allow_local else read_urls(args)
@@ -201,7 +202,18 @@ def main(argv: list[str] | None = None) -> int:
 
         uploader = Uploader.from_env()
 
-    ok = err = 0
+    skip: set[tuple[str, str]] = set()
+    if args.skip_measured:
+        if not uploader:
+            ap.error("--skip-measured は --upload と一緒に指定してください")
+        try:
+            skip = uploader.measured(EXTRACTOR_VERSION)
+        except Exception as e:  # 照会できなくても計測はできる（重複して測るだけで、分析は最新の結果を使う）
+            print(f"計測済みの一覧を取得できませんでした（{type(e).__name__}）。すべて計測します", flush=True)
+        todo = sum((u, v) not in skip for u in urls for v in viewports)
+        print(f"計測済みを飛ばします：残り {todo} 件", flush=True)
+
+    ok = err = skipped = 0
     with sync_playwright() as p:
         browser = p.chromium.launch(
             executable_path=os.environ.get("CHROME_PATH") or None,
@@ -210,6 +222,9 @@ def main(argv: list[str] | None = None) -> int:
         first = True
         for url in urls:
             for vp in viewports:
+                if (url, vp) in skip:
+                    skipped += 1
+                    continue
                 if not first:
                     time.sleep(args.delay)
                 first = False
@@ -217,7 +232,12 @@ def main(argv: list[str] | None = None) -> int:
                 path = out_dir / "json" / f"{slug_for(url)}_{vp}.json"
                 path.write_text(json.dumps(res.to_json(), ensure_ascii=False, indent=2), encoding="utf-8")
                 if uploader:
-                    uploader.save_measurement(res.to_json())
+                    try:
+                        uploader.save_measurement(res.to_json())
+                    except Exception as e:  # 再試行しても保存できなかった。このURLだけ失敗にして続ける
+                        print(f"[save-error] {vp:7s} {url}  {type(e).__name__}: {str(e)[:200]}", flush=True)
+                        err += 1
+                        continue
                 if res.status == "ok":
                     ok += 1
                 else:
@@ -225,9 +245,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[{res.status}] {vp:7s} {url}" + (f"  {res.error}" if res.error else ""), flush=True)
         browser.close()
 
-    print(f"done: ok={ok} error={err}")
+    print(f"done: ok={ok} error={err} skipped={skipped}")
     # 一部のサイトの失敗（ボット確認ページなど）では全体を失敗にしない。全滅のときだけ失敗にする
-    return 0 if ok > 0 else 1
+    return 0 if ok > 0 or (skipped > 0 and err == 0) else 1
 
 
 if __name__ == "__main__":

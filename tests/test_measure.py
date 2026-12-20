@@ -129,3 +129,49 @@ def test_shard_splits_urls_evenly(tmp_path, monkeypatch):
     for k in range(3):
         assert m.main(["--csv", str(csv_path), "--viewports", "desktop", "--delay", "0", "--out", str(tmp_path / "o"), "--shard", f"{k}/3"]) == 0
     assert sorted(seen) == sorted(f"https://s{i}.jp/" for i in range(10))
+
+
+def test_uploader_retries_and_keeps_numbers_when_screenshot_fails(tmp_path):
+    """スクリーンショットの保存が520などで失敗し続けても、数値は保存して止まらない（担当分6が落ちた問題）。"""
+    from extractor.upload import Uploader
+
+    shot = tmp_path / "s.png"
+    shot.write_bytes(b"png")
+    inserted, attempts = [], {"upload": 0}
+
+    class Bucket:
+        def upload(self, path, data, file_options=None, **kw):
+            attempts["upload"] += 1
+            raise RuntimeError("StorageApiError 520")
+
+    class Query:
+        def __init__(self, table):
+            self.table = table
+
+        def select(self, *a):
+            return self
+
+        def eq(self, *a):
+            return self
+
+        def limit(self, *a):
+            return self
+
+        def insert(self, row):
+            inserted.append(row)
+            return self
+
+        def execute(self):
+            return type("R", (), {"data": [{"id": 7}]})()
+
+    class DB:
+        storage = type("S", (), {"from_": staticmethod(lambda b: Bucket())})()
+
+        def table(self, name):
+            return Query(name)
+
+    up = Uploader(DB(), sleep=lambda s: None)
+    up.save_measurement({"url": "https://a.jp/", "viewport": "desktop", "status": "ok", "extractor_version": "0.2.1",
+                         "features": {"x": 1}, "screenshot": str(shot), "measured_at": "2026-12-20T00:00:00+00:00"})
+    assert attempts["upload"] == 3  # 3回試した
+    assert inserted and inserted[0]["screenshot_path"] is None and inserted[0]["features"] == {"x": 1}

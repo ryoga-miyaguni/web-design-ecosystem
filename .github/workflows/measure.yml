@@ -16,6 +16,10 @@ on:
         description: 計測する画面幅（desktop,mobile）
         default: desktop,mobile
         required: true
+      skip_measured:
+        description: 同じ版で計測済みのURLを飛ばす（途中で止まった実行の続きに使う）
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -69,7 +73,9 @@ jobs:
           sudo apt-get install -y -q fonts-noto-cjk
           uv run playwright install --with-deps chromium
       - name: 計測して Supabase に保存（担当分 ${{ matrix.shard }}/8）
-        run: uv run python -m extractor.measure --csv "$LIST" --viewports "$VIEWPORTS" --out out --upload --shard "${{ matrix.shard }}/8"
+        env:
+          SKIP: ${{ inputs.skip_measured && '--skip-measured' || '' }}
+        run: uv run python -m extractor.measure --csv "$LIST" --viewports "$VIEWPORTS" --out out --upload --shard "${{ matrix.shard }}/8" $SKIP
       - name: 計測結果を成果物として残す
         if: always()
         uses: actions/upload-artifact@v4
