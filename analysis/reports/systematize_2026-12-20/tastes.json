@@ -1,0 +1,203 @@
+{
+ "viewport": "desktop",
+ "n": 161,
+ "axes": {
+  "color": [
+   "mean_saturation",
+   "accent_area_ratio",
+   "color_count_95"
+  ],
+  "expression": [
+   "heading_to_body_ratio",
+   "section_space_mean_px",
+   "motion_element_count",
+   "font_family_count"
+  ]
+ },
+ "quadrants": [
+  {
+   "id": "quiet_mono",
+   "name": "静かなモノトーン",
+   "description": "色を抑え、文字と余白は控えめ。落ち着いた・誠実な印象",
+   "size": 49,
+   "medians": {
+    "body_font_size_px": 15.0,
+    "body_line_height_ratio": 1.72,
+    "body_letter_spacing_em": 0.0,
+    "heading_to_body_ratio": 2.93,
+    "font_size_levels": 8.0,
+    "font_family_count": 2.0,
+    "body_chars_per_line": 30.9,
+    "color_count_95": 51.0,
+    "bg_lightness": 0.99,
+    "mean_saturation": 0.037,
+    "accent_area_ratio": 0.012,
+    "body_contrast_ratio": 15.120000000000001,
+    "fv_whitespace_ratio": 0.044,
+    "content_max_width_px": 790.0,
+    "section_count": 2.0,
+    "section_space_mean_px": 44.1,
+    "section_space_std_px": 34.7,
+    "center_align_ratio": 0.088,
+    "image_area_ratio": 0.369,
+    "radius_distinct_count": 1.0,
+    "radius_mode_is_pill": 0.0,
+    "motion_element_count": 0.0,
+    "transition_element_ratio": 0.189
+   },
+   "categories": {
+    "corporate": 25,
+    "lp_store": 12,
+    "lp_service": 11,
+    "lp_event": 1
+   },
+   "modern_tech_mean": 1.530612244897959,
+   "representatives": [
+    "https://www.shiseido.co.jp/recipist/",
+    "https://the-tawaraya.jp/",
+    "https://true-towel.com/",
+    "http://www.asahi-kasei.co.jp/saran/products/frosch/frosch.html",
+    "https://factfashion.jp/",
+    "https://weekend.jp/aroma-diffuser/"
+   ]
+  },
+  {
+   "id": "bold_mono",
+   "name": "大胆なモノトーン",
+   "description": "色を抑え、大きな見出し・広い余白・動きで見せる。洗練・先進的な印象",
+   "size": 32,
+   "medians": {
+    "body_font_size_px": 15.0,
+    "body_line_height_ratio": 1.8,
+    "body_letter_spacing_em": 0.0,
+    "heading_to_body_ratio": 8.095,
+    "font_size_levels": 9.0,
+    "font_family_count": 3.0,
+    "body_chars_per_line": 29.0,
+    "color_count_95": 36.5,
+    "bg_lightness": 0.9704999999999999,
+    "mean_saturation": 0.059,
+    "accent_area_ratio": 0.009000000000000001,
+    "body_contrast_ratio": 13.88,
+    "fv_whitespace_ratio": 0.08499999999999999,
+    "content_max_width_px": 685.0,
+    "section_count": 3.5,
+    "section_space_mean_px": 110.2,
+    "section_space_std_px": 105.7,
+    "center_align_ratio": 0.07999999999999999,
+    "image_area_ratio": 0.34099999999999997,
+    "radius_distinct_count": 2.0,
+    "radius_mode_is_pill": 0.5,
+    "motion_element_count": 3.0,
+    "transition_element_ratio": 0.226
+   },
+   "categories": {
+    "corporate": 18,
+    "lp_store": 7,
+    "lp_service": 4,
+    "lp_event": 3
+   },
+   "modern_tech_mean": 2.25,
+   "representatives": [
+    "https://3rd-inc.jp/",
+    "https://www.rgf-professional.jp/",
+    "https://smarthr.jp/smarthr-10th-anniversary/",
+    "https://giftee-biz-10th.com/",
+    "https://tattoo-rays.com/",
+    "https://45rpm.jp/ja/"
+   ]
+  },
+  {
+   "id": "quiet_color",
+   "name": "色で見せる標準型",
+   "description": "色や写真を効かせ、見出しや余白は標準的。親しみ・にぎわいの印象",
+   "size": 32,
+   "medians": {
+    "body_font_size_px": 15.0,
+    "body_line_height_ratio": 1.6949999999999998,
+    "body_letter_spacing_em": 0.014499999999999999,
+    "heading_to_body_ratio": 2.775,
+    "font_size_levels": 7.0,
+    "font_family_count": 2.0,
+    "body_chars_per_line": 26.049999999999997,
+    "color_count_95": 187.0,
+    "bg_lightness": 0.992,
+    "mean_saturation": 0.174,
+    "accent_area_ratio": 0.1005,
+    "body_contrast_ratio": 15.1,
+    "fv_whitespace_ratio": 0.122,
+    "content_max_width_px": 730.5,
+    "section_count": 3.0,
+    "section_space_mean_px": 52.05,
+    "section_space_std_px": 36.6,
+    "center_align_ratio": 0.1105,
+    "image_area_ratio": 0.429,
+    "radius_distinct_count": 2.0,
+    "radius_mode_is_pill": 1.0,
+    "motion_element_count": 0.0,
+    "transition_element_ratio": 0.214
+   },
+   "categories": {
+    "corporate": 18,
+    "lp_store": 9,
+    "lp_service": 3,
+    "lp_event": 2
+   },
+   "modern_tech_mean": 1.34375,
+   "representatives": [
+    "http://ringo-applepie.com/",
+    "https://flyingcat.jp/",
+    "https://www.hankyu.co.jp/",
+    "https://tokyo-festival.jp/2021/",
+    "http://www.ohayo-milk.co.jp/",
+    "http://clover.co.jp/knit/"
+   ]
+  },
+  {
+   "id": "bold_color",
+   "name": "色も表現も大胆",
+   "description": "色・大きな見出し・余白・動きを全部効かせる。華やか・遊び心の印象",
+   "size": 48,
+   "medians": {
+    "body_font_size_px": 15.0,
+    "body_line_height_ratio": 1.8,
+    "body_letter_spacing_em": 0.0215,
+    "heading_to_body_ratio": 6.27,
+    "font_size_levels": 9.0,
+    "font_family_count": 3.0,
+    "body_chars_per_line": 27.1,
+    "color_count_95": 152.0,
+    "bg_lightness": 0.9924999999999999,
+    "mean_saturation": 0.1615,
+    "accent_area_ratio": 0.1185,
+    "body_contrast_ratio": 12.63,
+    "fv_whitespace_ratio": 0.0,
+    "content_max_width_px": 647.5,
+    "section_count": 4.0,
+    "section_space_mean_px": 84.7,
+    "section_space_std_px": 69.45,
+    "center_align_ratio": 0.0785,
+    "image_area_ratio": 0.42500000000000004,
+    "radius_distinct_count": 3.0,
+    "radius_mode_is_pill": 0.0,
+    "motion_element_count": 5.5,
+    "transition_element_ratio": 0.19
+   },
+   "categories": {
+    "corporate": 25,
+    "lp_store": 13,
+    "lp_service": 7,
+    "lp_event": 3
+   },
+   "modern_tech_mean": 2.1458333333333335,
+   "representatives": [
+    "https://yoneshima-shuzo.co.jp/",
+    "https://www.topcon.co.jp/dx/ja/",
+    "https://shop.fruoats.jp/",
+    "https://www.gunze.co.jp/130th/",
+    "https://www.positive.co.jp/",
+    "https://mtblanc.jp/"
+   ]
+  }
+ ]
+}

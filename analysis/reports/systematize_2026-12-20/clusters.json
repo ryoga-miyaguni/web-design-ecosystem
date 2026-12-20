@@ -1,0 +1,168 @@
+{
+ "viewport": "desktop",
+ "n": 161,
+ "k": 3,
+ "silhouette": {
+  "3": 0.11362413567222499,
+  "4": 0.10392556189936066,
+  "5": 0.11271586188403779,
+  "6": 0.1112617307697333
+ },
+ "features": [
+  "bg_lightness",
+  "mean_saturation",
+  "color_count_95",
+  "accent_area_ratio",
+  "image_area_ratio",
+  "heading_to_body_ratio",
+  "fv_whitespace_ratio",
+  "content_max_width_px",
+  "section_space_mean_px",
+  "center_align_ratio",
+  "font_family_count",
+  "motion_element_count"
+ ],
+ "clusters": [
+  {
+   "id": 1,
+   "name": "モノトーン",
+   "size": 74,
+   "z": {
+    "bg_lightness": -0.02,
+    "mean_saturation": -0.85,
+    "color_count_95": -0.66,
+    "accent_area_ratio": -0.81,
+    "image_area_ratio": -0.39,
+    "heading_to_body_ratio": -0.07,
+    "fv_whitespace_ratio": 0.12,
+    "content_max_width_px": 0.02,
+    "section_space_mean_px": -0.07,
+    "center_align_ratio": -0.09,
+    "font_family_count": -0.22,
+    "motion_element_count": -0.32
+   },
+   "medians": {
+    "bg_lightness": 0.987,
+    "mean_saturation": 0.044,
+    "color_count_95": 40.5,
+    "accent_area_ratio": 0.0095,
+    "image_area_ratio": 0.333,
+    "heading_to_body_ratio": 4.085,
+    "fv_whitespace_ratio": 0.047,
+    "content_max_width_px": 711.5,
+    "section_space_mean_px": 59.7,
+    "center_align_ratio": 0.0865,
+    "font_family_count": 2.0,
+    "motion_element_count": 0.0
+   },
+   "categories": {
+    "corporate": 42,
+    "lp_store": 16,
+    "lp_service": 13,
+    "lp_event": 3
+   },
+   "representatives": [
+    "http://www.je-laime.com/",
+    "https://tojiro.net/",
+    "https://www.opera-net.jp/",
+    "https://hoegaarden.jp/",
+    "https://www.lebel.co.jp/products/mens/theo/theoperm/",
+    "https://recruit.haruka.co.jp/"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "鮮やか・大見出し・動き多め",
+   "size": 56,
+   "z": {
+    "bg_lightness": -0.09,
+    "mean_saturation": 0.73,
+    "color_count_95": 0.49,
+    "accent_area_ratio": 0.67,
+    "image_area_ratio": 0.28,
+    "heading_to_body_ratio": 0.55,
+    "fv_whitespace_ratio": -0.22,
+    "content_max_width_px": -0.22,
+    "section_space_mean_px": 0.2,
+    "center_align_ratio": -0.07,
+    "font_family_count": 0.63,
+    "motion_element_count": 0.83
+   },
+   "medians": {
+    "bg_lightness": 0.991,
+    "mean_saturation": 0.1575,
+    "color_count_95": 141.5,
+    "accent_area_ratio": 0.1,
+    "image_area_ratio": 0.44,
+    "heading_to_body_ratio": 6.43,
+    "fv_whitespace_ratio": 0.0075,
+    "content_max_width_px": 640.0,
+    "section_space_mean_px": 83.3,
+    "center_align_ratio": 0.0815,
+    "font_family_count": 3.0,
+    "motion_element_count": 6.0
+   },
+   "categories": {
+    "corporate": 28,
+    "lp_store": 14,
+    "lp_service": 9,
+    "lp_event": 5
+   },
+   "representatives": [
+    "https://www.eizo-system.co.jp/",
+    "https://cybozu.co.jp/sodelab/",
+    "https://digthetea.com/",
+    "https://kingram-liquor.jp/",
+    "https://www.tsuklio.com/",
+    "https://www.music.ac.jp/dance/"
+   ]
+  },
+  {
+   "id": 0,
+   "name": "鮮やか",
+   "size": 31,
+   "z": {
+    "bg_lightness": 0.21,
+    "mean_saturation": 0.69,
+    "color_count_95": 0.7,
+    "accent_area_ratio": 0.74,
+    "image_area_ratio": 0.44,
+    "heading_to_body_ratio": -0.83,
+    "fv_whitespace_ratio": 0.11,
+    "content_max_width_px": 0.35,
+    "section_space_mean_px": -0.18,
+    "center_align_ratio": 0.34,
+    "font_family_count": -0.61,
+    "motion_element_count": -0.74
+   },
+   "medians": {
+    "bg_lightness": 0.993,
+    "mean_saturation": 0.164,
+    "color_count_95": 164.0,
+    "accent_area_ratio": 0.107,
+    "image_area_ratio": 0.515,
+    "heading_to_body_ratio": 2.43,
+    "fv_whitespace_ratio": 0.093,
+    "content_max_width_px": 920.0,
+    "section_space_mean_px": 54.4,
+    "center_align_ratio": 0.16,
+    "font_family_count": 2.0,
+    "motion_element_count": 0.0
+   },
+   "categories": {
+    "corporate": 16,
+    "lp_store": 11,
+    "lp_service": 3,
+    "lp_event": 1
+   },
+   "representatives": [
+    "http://www.daihatsu.co.jp/",
+    "http://vioro.jp/",
+    "http://www.ohayo-milk.co.jp/",
+    "https://www.hankyu.co.jp/",
+    "http://www.hunterboots.jp/hunter/",
+    "http://www.ellebrand.jp/"
+   ]
+  }
+ ]
+}
