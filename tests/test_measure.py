@@ -103,3 +103,29 @@ def test_bot_challenge_page_is_an_error(tmp_path, monkeypatch):
     r = json.loads((tmp_path / "json" / "challenge_desktop.json").read_text(encoding="utf-8"))
     assert r["status"] == "error" and r["features"] is None
     assert "ボット確認ページ" in r["error"]
+
+
+def test_shard_splits_urls_evenly(tmp_path, monkeypatch):
+    """--shard k/N で、URLが重複も漏れもなく N 等分される。"""
+    import extractor.measure as m
+
+    csv_path = tmp_path / "list.csv"
+    csv_path.write_text("url\n" + "\n".join(f"https://s{i}.jp/" for i in range(10)) + "\n", encoding="utf-8")
+    seen = []
+    monkeypatch.setattr(m, "measure_one", lambda browser, url, vp, out: (seen.append(url), m.Result(url, vp, "ok", {}, None, None, "t"))[1])
+
+    class FakeBrowser:
+        def close(self):
+            pass
+
+    class FakePW:
+        def __enter__(self):
+            return type("P", (), {"chromium": type("C", (), {"launch": staticmethod(lambda **kw: FakeBrowser())})})()
+
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(m, "sync_playwright", lambda: FakePW())
+    for k in range(3):
+        assert m.main(["--csv", str(csv_path), "--viewports", "desktop", "--delay", "0", "--out", str(tmp_path / "o"), "--shard", f"{k}/3"]) == 0
+    assert sorted(seen) == sorted(f"https://s{i}.jp/" for i in range(10))

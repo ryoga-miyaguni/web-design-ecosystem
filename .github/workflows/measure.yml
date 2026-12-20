@@ -1,6 +1,8 @@
-# 掲載リストを Supabase に取り込み、トップページを計測して結果を保存する。
+# 掲載リストを Supabase に取り込み、ページを計測して結果を保存する。
 # 手動実行（Actions タブ > measure > Run workflow）。
 # 必要な Secrets: SUPABASE_SERVICE_ROLE_KEY
+#
+# 400サイト×2画面幅を1台で測ると5時間を超えるため、取り込みを1回行ったあと、計測を8台で並行して行う。
 name: measure
 
 on:
@@ -8,7 +10,7 @@ on:
     inputs:
       list:
         description: 掲載リストのCSV（リポジトリ内のパス）
-        default: collector/lists/pilot.csv
+        default: collector/lists/mvp.csv
         required: true
       viewports:
         description: 計測する画面幅（desktop,mobile）
@@ -22,48 +24,56 @@ concurrency:
   group: measure
   cancel-in-progress: false
 
+env:
+  SUPABASE_URL: https://cynsbfeherniqllhnuko.supabase.co
+  SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+  LIST: ${{ inputs.list }}
+  VIEWPORTS: ${{ inputs.viewports }}
+
 jobs:
-  measure:
+  import:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
-    env:
-      SUPABASE_URL: https://cynsbfeherniqllhnuko.supabase.co
-      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      LIST: ${{ inputs.list }}
-      VIEWPORTS: ${{ inputs.viewports }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
       - name: Secrets の確認
         run: |
           if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
             echo "::error::Settings > Secrets and variables > Actions に SUPABASE_SERVICE_ROLE_KEY を登録してください"
             exit 1
           fi
-
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
+      - run: uv sync
+      - name: 掲載リストを取り込む
+        run: uv run python -m collector.import_listings "$LIST"
 
-      - name: 依存関係のインストール
-        run: uv sync
-
+  measure:
+    needs: import
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - run: uv sync
       - name: 日本語フォントとブラウザのインストール
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q fonts-noto-cjk
           uv run playwright install --with-deps chromium
-
-      - name: 掲載リストを取り込む
-        run: uv run python -m collector.import_listings "$LIST"
-
-      - name: 計測して Supabase に保存
-        run: uv run python -m extractor.measure --csv "$LIST" --viewports "$VIEWPORTS" --out out --upload
-
+      - name: 計測して Supabase に保存（担当分 ${{ matrix.shard }}/8）
+        run: uv run python -m extractor.measure --csv "$LIST" --viewports "$VIEWPORTS" --out out --upload --shard "${{ matrix.shard }}/8"
       - name: 計測結果を成果物として残す
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: measurements-${{ github.run_number }}
+          name: measurements-${{ github.run_number }}-shard${{ matrix.shard }}
           path: out/
           retention-days: 14

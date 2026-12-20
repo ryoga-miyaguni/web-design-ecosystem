@@ -179,9 +179,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--delay", type=float, default=3.0, help="ページを開く間隔（秒）")
     ap.add_argument("--upload", action="store_true", help="結果を Supabase に保存する")
     ap.add_argument("--allow-local", action="store_true", help="file:// や localhost のURLを正規化せずに使う（テスト用）")
+    ap.add_argument("--shard", help="並列実行の担当分 k/N（例 0/8）。URLを N 等分した k 番目だけを計測する")
     args = ap.parse_args(argv)
 
     urls = (args.url or []) if args.allow_local else read_urls(args)
+    if args.shard:
+        k, n = (int(x) for x in args.shard.split("/"))
+        if not 0 <= k < n:
+            ap.error("--shard は 0/8 のように、0 以上 N 未満で指定してください")
+        urls = urls[k::n]
+        print(f"担当分 {k}/{n}: {len(urls)} サイト", flush=True)
     if not urls:
         ap.error("--url か --csv でURLを指定してください")
     viewports = [v.strip() for v in args.viewports.split(",") if v.strip()]
