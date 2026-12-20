@@ -128,7 +128,12 @@
       const range = document.createRange();
       range.selectNodeContents(n);
       for (const r of range.getClientRects()) {
-        if (r.width > 0 && r.height > 0) textRects.push({ r: { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }, el: parent });
+        if (r.width > 0 && r.height > 0) {
+          textRects.push({ r: { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }, el: parent });
+          // まとまりごとに、文字が実際に描かれた左端・右端（行の幅）を覚えておく
+          b.left = Math.min(b.left ?? Infinity, r.left);
+          b.right = Math.max(b.right ?? -Infinity, r.right);
+        }
       }
     }
   }
@@ -137,7 +142,7 @@
     const [dominant] = [...b.styles.entries()].sort((x, y) => y[1] - x[1])[0];
     const cs = style(dominant);
     const bcs = style(el);
-    textEls.push({ el, cs, bcs, chars: b.chars, fs: px(cs.fontSize), rect: pageRect(el), vertical: bcs.writingMode.startsWith('vertical') });
+    textEls.push({ el, cs, bcs, chars: b.chars, fs: px(cs.fontSize), rect: pageRect(el), inkWidth: b.right > b.left ? b.right - b.left : null, vertical: bcs.writingMode.startsWith('vertical') });
   }
   const totalChars = textEls.reduce((s, t) => s + t.chars, 0);
 
@@ -245,8 +250,9 @@
   for (const r of mediaRects) if (r.y < vh) paint(fv, r);
   const fvWhitespace = 1 - coverage(fv);
 
-  // #14 コンテンツの最大幅：文字要素の幅の重み付き90パーセンタイル
-  const contentWidth = weightedQuantile(textEls.map((t) => [Math.min(t.rect.w, vw), t.chars]), 0.9);
+  // #14 コンテンツの最大幅：文字が実際に描かれた幅（v0.4.0 から。以前は箱の幅で、短い見出しも画面幅に数えていた）の
+  // 文字数で重み付けした90パーセンタイル。縦書きは箱の幅を使う
+  const contentWidth = weightedQuantile(textEls.map((t) => [Math.min(t.vertical || t.inkWidth == null ? t.rect.w : t.inkWidth, vw), t.chars]), 0.9);
 
   // #15 セクション：body から「子が1つで親とほぼ同じ高さ」のラッパーを下りていき、
   // 最初に子が複数に分かれた階層の、高さ80px以上の子をセクションとみなす

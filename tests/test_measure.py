@@ -203,3 +203,4 @@ def test_sections_inside_main_are_counted(tmp_path):
     f = json.loads((tmp_path / "json" / "page-shell_desktop.json").read_text(encoding="utf-8"))["features"]
     assert f["section_count"] == 4
     assert 95 <= f["section_space_mean_px"] <= 115  # 上下 100px の padding（行の上下の余り分を含む）
+    assert f["content_max_width_px"] < 800  # 箱は画面幅いっぱいでも、文字が描かれた幅（約40字）で測る
