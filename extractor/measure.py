@@ -41,7 +41,7 @@ MAX_SCREENSHOT_HEIGHT = 20000
 # Cookie バナーなどを閉じるボタンの文言（完全一致）
 DISMISS_TEXTS = ["同意する", "同意して閉じる", "すべて同意", "OK", "閉じる", "Accept", "Accept all", "I agree", "Agree"]
 # ボット確認ページ（Cloudflare などの待機画面）の目印。突破はせず、自然に抜けなければ計測エラーにする
-CHALLENGE_TITLES = re.compile(r"しばらくお待ちください|Just a moment|Attention Required|Checking your browser|Access denied|アクセスが拒否", re.I)
+CHALLENGE_TITLES = re.compile(r"しばらくお待ちください|少々お待ちください|Just a moment|Attention Required|Checking your browser|Access denied|アクセスが拒否", re.I)
 CHALLENGE_SELECTOR = "#challenge-form, #challenge-running, iframe[src*='challenges.cloudflare.com'], #cf-wrapper"
 CHALLENGE_WAIT_MS = 10000
 

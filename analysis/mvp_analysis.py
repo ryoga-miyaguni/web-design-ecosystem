@@ -101,7 +101,8 @@ def load_from_supabase() -> pd.DataFrame:
 # 正しく測れていない計測を分析から外す（2026-12-20 の MVP 計測で見つかったもの）
 ERROR_TITLE = re.compile(
     r"^(403|404|500|502|503)\b|forbidden|not found|^sorry$|リニューアルのお知らせ|ページが見つかりません|"
-    r"お探しのページ|サイト移転|閉鎖|公開を終了|終了しました|request could not be satisfied",
+    r"お探しのページ|サイト移転|閉鎖|公開を終了|終了しました|request could not be satisfied|少々お待ちください|"
+    r"サーバー初期ページ|^保護中",
     re.I,
 )
 
@@ -254,16 +255,21 @@ def era_table(df: pd.DataFrame) -> list[str]:
         y = pd.to_numeric(g["meta_copyright_year"], errors="coerce")
         tech = pd.to_numeric(g.get("meta_modern_tech_score"), errors="coerce") if "meta_modern_tech_score" in g else pd.Series(dtype=float)
         lines.append(
-            f"| {lab} | {fmt(y.median())} | {fmt((y >= 2023).sum() / max(1, y.notna().sum()), 2)} | {int(y.isna().sum())} 件 "
+            f"| {lab} | {'' if pd.isna(y.median()) else int(y.median())} | {fmt((y >= 2023).sum() / max(1, y.notna().sum()), 2)} | {int(y.isna().sum())} 件 "
             f"| {fmt(tech.mean(), 2) if len(tech) else ''} |"
         )
     return lines + [""]
 
 
-def run(df: pd.DataFrame, out_dir: Path, recent_since: int | None = None) -> dict:
+def run(df: pd.DataFrame, out_dir: Path, recent_since: int | None = None, min_tech: int | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     df, dropped = quality_filter(df)
     era = era_table(df)
+    if min_tech is not None:
+        # 「どちらも今どきの作り」のサイトどうしで比べ、制作時期・制作体制の違いで差が出ていないかを確かめる
+        t = pd.to_numeric(df.get("meta_modern_tech_score"), errors="coerce")
+        df = df[t >= min_tech]
+        era += [f"**新しめの技術スコアが {min_tech} 以上のサイトだけで分析している。**", ""]
     if recent_since is not None:
         # 制作時期の違いで差が出ていないかを確かめるため、両方の群を「最近のサイト」に絞る
         y = pd.to_numeric(df.get("meta_copyright_year"), errors="coerce")
@@ -293,6 +299,7 @@ def main(argv=None) -> int:
     ap.add_argument("--labels", type=Path, help="--json-dir のときに使う url,label のCSV")
     ap.add_argument("--out", type=Path, default=Path("out/analysis"))
     ap.add_argument("--recent-since", type=int, help="著作権表記がこの年以降のサイトだけで分析する（制作時期の影響の確認用）")
+    ap.add_argument("--min-tech", type=int, help="新しめの技術スコア（0〜4）がこの値以上のサイトだけで分析する（制作時期・制作体制の影響の確認用）")
     args = ap.parse_args(argv)
 
     if args.from_supabase:
@@ -303,7 +310,7 @@ def main(argv=None) -> int:
         if not args.labels:
             ap.error("--json-dir には --labels も指定してください")
         df = load_from_json(args.json_dir, args.labels)
-    run(df, args.out, recent_since=args.recent_since)
+    run(df, args.out, recent_since=args.recent_since, min_tech=args.min_tech)
     print((args.out / "report.md").read_text(encoding="utf-8"))
     return 0
 
