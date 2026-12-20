@@ -56,6 +56,11 @@
     --space-m: 56px;          /* 範囲 33〜81px、中央値 49px */
     --space-l: 96px;
   }
+  /* スマホは倍率をそのまま使う（PCの clamp の下限で倍率が打ち消されないように） */
+  :root, [data-taste] {
+    --h1: calc(var(--body-size) * var(--h1-ratio));
+    --h2: calc(var(--body-size) * var(--h2-ratio));
+  }
 }
 
 /* ---- テイスト ---- */
@@ -76,7 +81,7 @@
   --space-m: 96px;
   --space-l: 160px;
   --heading-leading: 1.15;
-  --bg-alt: #111111;
+  --bg-alt: #f2f2f0;
 }
 
 /* 色で見せる標準型：色・写真を効かせ、見出し・余白は標準。親しみ・にぎわい */
@@ -131,13 +136,16 @@ h1, h2, h3 {
 h1 { font-size: var(--h1); }
 h2 { font-size: var(--h2); }
 h3 { font-size: var(--h3); }
-p { margin: 0; max-width: var(--measure); }
+p { margin: 0; }
+main p { max-width: var(--measure); }   /* 本文の段落だけ。注記を横長にしたいときは .no-measure */
+.no-measure { max-width: none !important; }
 p + p { margin-top: 1em; }
 img { display: block; max-width: 100%; height: auto; }
 /* ファーストビュー：全面の写真に見出しを重ねる型。優れたサイトは最初の画面を写真・映像で埋めている */
 .hero-cover { position: relative; min-height: min(100svh, 860px); display: grid; align-items: end; color: #fff; isolation: isolate; }
 .hero-cover > .ph { position: absolute; inset: 0; z-index: -2; }
-.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.15) 70%); }
+.hero-cover h1, .hero-cover p { text-shadow: 0 1px 24px rgba(0,0,0,.25); }  /* 明るい写真でも白文字が読めるように */
 .hero-cover .eyebrow { color: rgba(255,255,255,.85); }
 /* 写真の枠。src を実際の写真に差し替える。写真が無いうちは単色のSVGを入れておく */
 .ph { width: 100%; height: 100%; object-fit: cover; background: var(--bg-alt); }
@@ -148,8 +156,10 @@ a:hover { opacity: 0.7; }
 
 .section { padding-block: var(--space-m); }
 .section--lead, .section--chapter { padding-block: var(--space-l); }
-.section--tight { padding-block: var(--space-s); }
+.section--tight { padding-block: var(--space-s); }   /* 帯・流れる文字・短い告知など、内容が1行程度のものだけ */
 .section--alt { background: var(--bg-alt); }
+/* 黒地（暗い色面）の章。文字色・線の色も一緒に切り替わる */
+.section--dark { background: var(--dark, #111); color: #f2f2f2; --text: #f2f2f2; --text-muted: #a8a8a8; --line: #2e2e2e; --accent: #f2f2f2; --on-accent: #111; }
 .container { width: min(100% - var(--gutter) * 2, var(--wide)); margin-inline: auto; }
 .prose { max-width: var(--content); }
 .stack > * + * { margin-top: var(--space-s); }
@@ -168,4 +178,9 @@ a:hover { opacity: 0.7; }
 @media (prefers-reduced-motion: no-preference) {
   [data-taste^="bold"] .reveal { animation: reveal 0.9s var(--ease) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
   @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}
+
+/* 動きを減らす設定のときは、出現・ホバー・自分で足した動きを全部止める */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
