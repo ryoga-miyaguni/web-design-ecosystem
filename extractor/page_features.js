@@ -240,12 +240,21 @@
   const pageBg = parseColor(style(document.body).backgroundColor);
   const baseBg = pageBg && pageBg.a > 0.5 ? pageBg : parseColor(style(document.documentElement).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
   const differs = (c) => c && c.a > 0.5 && Math.abs(c.r - baseBg.r) + Math.abs(c.g - baseBg.g) + Math.abs(c.b - baseBg.b) > 24;
+  // v0.5.0：枠線や影で形が見える箱（CSSで描いた画面・カード）も数える。
+  // 大きな箱は、ページ全体の地（高さが画面2枚分を超える）なら数えない。最初の画面だけの色面（ヒーロー）は数える
+  const hasEdge = (cs) => {
+    const bw = ['Top', 'Right', 'Bottom', 'Left'].filter((sd) => parseFloat(cs[`border${sd}Width`]) > 0 && cs[`border${sd}Style`] !== 'none' && differs(parseColor(cs[`border${sd}Color`])));
+    return bw.length >= 3 || (cs.boxShadow && cs.boxShadow !== 'none');
+  };
   for (const el of all) {
     const r = el.getBoundingClientRect();
-    if (r.top >= vh || r.bottom <= 0 || r.width * r.height >= vw * vh * 0.6) continue;
+    if (r.top >= vh || r.bottom <= 0) continue;
+    if (r.width * r.height >= vw * vh * 0.6 && r.height > vh * 2) continue;
     const cs = style(el);
     if (!isVisible(el, cs)) continue;
-    if ((cs.backgroundImage && cs.backgroundImage !== 'none') || differs(parseColor(cs.backgroundColor))) paint(fv, pageRect(el));
+    const filled = (cs.backgroundImage && cs.backgroundImage !== 'none') || differs(parseColor(cs.backgroundColor));
+    const edged = r.width * r.height < vw * vh * 0.6 && r.width >= 48 && r.height >= 48 && hasEdge(cs);
+    if (filled || edged) paint(fv, pageRect(el));
   }
   for (const r of mediaRects) if (r.y < vh) paint(fv, r);
   const fvWhitespace = 1 - coverage(fv);

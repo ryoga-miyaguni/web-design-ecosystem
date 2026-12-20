@@ -28,7 +28,7 @@ from playwright.sync_api import Page, sync_playwright
 from extractor.image_features import color_features
 from extractor.urls import normalize_url, slug_for
 
-EXTRACTOR_VERSION = "0.4.1"
+EXTRACTOR_VERSION = "0.5.0"
 PAGE_JS = (Path(__file__).parent / "page_features.js").read_text(encoding="utf-8")
 UNROLL_JS = (Path(__file__).parent / "unroll_scroll.js").read_text(encoding="utf-8")
 

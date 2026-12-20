@@ -204,3 +204,11 @@ def test_sections_inside_main_are_counted(tmp_path):
     assert f["section_count"] == 4
     assert 95 <= f["section_space_mean_px"] <= 115  # 上下 100px の padding（行の上下の余り分を含む）
     assert f["content_max_width_px"] < 800  # 箱は画面幅いっぱいでも、文字が描かれた幅（約40字）で測る
+
+
+def test_first_view_counts_color_planes_and_css_drawn_boxes(tmp_path):
+    """最初の画面いっぱいの色面（ヒーロー）と、影で形が見える箱を「埋まっている」と数える（v0.5.0）。"""
+    url = (FIXTURES / "fv_css.html").resolve().as_uri()
+    assert main(["--allow-local", "--out", str(tmp_path), "--delay", "0", "--viewports", "desktop", "--url", url]) == 0
+    f = json.loads((tmp_path / "json" / "fv-css_desktop.json").read_text(encoding="utf-8"))["features"]
+    assert f["fv_whitespace_ratio"] < 0.05
