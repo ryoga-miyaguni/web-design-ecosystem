@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="quiet-color">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>珈琲と焼き菓子 そらまめ｜那覇・栄町の10席のカフェ</title>
+<meta name="description" content="那覇・栄町の10席の小さなカフェ「珈琲と焼き菓子 そらまめ」。自家焙煎の珈琲と、多良間島の黒糖を使った焼き菓子。ゆいレール安里駅から徒歩3分。（架空の店舗です）">
+<style>
+/* ===== web-design-jp tokens.css（そのまま） ===== */
+/*
+ * web-design-jp の土台トークン。
+ * 数値は優れた日本語サイト（MVP 161件）の分布から決めた（references/numbers.md）。
+ * <html data-taste="quiet-mono | bold-mono | quiet-color | bold-color"> でテイストを切り替える。
+ * 色（--accent など）はブランドに合わせて上書きしてよい。余白と文字の比率は下限を割らないこと。
+ */
+
+:root {
+  /* ---- 本文：差が出なかった「最低線」。どのテイストでも共通 ---- */
+  --font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-latin: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body-size: 16px;          /* 優れたサイトの中央値 15px、範囲 14〜16px */
+  --body-leading: 1.8;        /* 範囲 1.6〜1.9 */
+  --body-tracking: 0.04em;    /* 範囲 0〜0.05em */
+  --measure: 30em;            /* 本文1行は30字前後まで（中央値28字、75%点35字） */
+
+  /* ---- 色：テイストで上書き ---- */
+  --bg: #ffffff;
+  --bg-alt: #f5f5f3;
+  --text: #1a1a1a;            /* 本文コントラストは 4.5:1 以上（中央値 14:1） */
+  --text-muted: #5c5c5c;
+  --line: #e2e2e0;
+  --accent: #1a1a1a;
+  --on-accent: #ffffff;
+
+  /* ---- 見出し：ジャンプ率（本文の何倍か） ---- */
+  --h1-ratio: 4;              /* 主見出し。優れたサイトの中央値 4.3、下限 2.5 */
+  --h2-ratio: 2;
+  --h3-ratio: 1.25;
+  --h1: clamp(calc(var(--body-size) * 2.75), 7vw, calc(var(--body-size) * var(--h1-ratio)));
+  --h2: clamp(calc(var(--body-size) * 1.6), 3.6vw, calc(var(--body-size) * var(--h2-ratio)));
+  --h3: calc(var(--body-size) * var(--h3-ratio));
+  --heading-leading: 1.3;
+  --heading-weight: 700;
+
+  /* ---- 余白：近接とリズム。3段階を使い分ける ---- */
+  --space-s: 48px;            /* 同じ話題の中の区切り */
+  --space-m: 80px;            /* 通常のセクションの上下（範囲 40〜111px、中央値 66px） */
+  --space-l: 144px;           /* 章の切り替わり・最初と最後 */
+  --gutter: 24px;             /* スマホの左右余白（優れたサイトは約21px、普通は15px） */
+  --content: 720px;           /* 本文段の最大幅（中央値 700px、普通 898px） */
+  --wide: 1120px;             /* 写真・カード並びの最大幅 */
+
+  --radius: 999px;            /* ボタンは丸ボタン型が最多（43%） */
+  --radius-card: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --body-size: 15px;
+    --h1-ratio: 3;            /* スマホの中央値 2.9、範囲 2.1〜4.4 */
+    --h2-ratio: 1.7;
+    --space-s: 32px;
+    --space-m: 56px;          /* 範囲 33〜81px、中央値 49px */
+    --space-l: 96px;
+  }
+}
+
+/* ---- テイスト ---- */
+/* 静かなモノトーン：色を抑え、見出し・余白は控えめ。落ち着き・誠実 */
+[data-taste="quiet-mono"] {
+  --h1-ratio: 3;
+  --space-m: 64px;
+  --space-l: 112px;
+  --heading-weight: 600;
+  --bg-alt: #f6f5f2;
+}
+
+/* 大胆なモノトーン：色を抑え、大きな見出し・広い余白・動き。洗練・先進的 */
+[data-taste="bold-mono"] {
+  --h1-ratio: 7;
+  --h2-ratio: 2.6;
+  --h1: clamp(calc(var(--body-size) * 3), 9vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 96px;
+  --space-l: 160px;
+  --heading-leading: 1.15;
+  --bg-alt: #111111;
+}
+
+/* 色で見せる標準型：色・写真を効かせ、見出し・余白は標準。親しみ・にぎわい */
+[data-taste="quiet-color"] {
+  --h1-ratio: 3.25;
+  --space-m: 72px;
+  --space-l: 120px;
+  --accent: #e8452c;
+  --bg-alt: #fff4e8;
+  --radius-card: 16px;
+}
+
+/* 色も表現も大胆：色・大きな見出し・余白・動きを全部効かせる。華やか・遊び心 */
+[data-taste="bold-color"] {
+  --h1-ratio: 6;
+  --h2-ratio: 2.4;
+  --h1: clamp(calc(var(--body-size) * 3), 8.5vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 80px;
+  --space-l: 128px;
+  --heading-leading: 1.2;
+  --accent: #2f5bea;
+  --bg-alt: #eef2ff;
+  --radius-card: 24px;
+}
+
+@media (max-width: 767px) {
+  [data-taste="quiet-mono"] { --h1-ratio: 2.6; --space-m: 48px; --space-l: 80px; }
+  [data-taste="bold-mono"] { --h1-ratio: 4; --space-m: 56px; --space-l: 96px; }
+  [data-taste="quiet-color"] { --h1-ratio: 2.75; --space-m: 52px; --space-l: 88px; }
+  [data-taste="bold-color"] { --h1-ratio: 3.75; --space-m: 48px; --space-l: 88px; }
+}
+
+/* ---- 土台のスタイル ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  letter-spacing: var(--body-tracking);
+  font-feature-settings: "palt" 0;
+  text-align: left;               /* 本文は左揃え。中央揃えは .center を付けた見出し・キャッチ・ボタンだけ */
+}
+h1, h2, h3 {
+  line-height: var(--heading-leading); font-weight: var(--heading-weight); letter-spacing: 0.02em; margin: 0;
+  word-break: auto-phrase;        /* 日本語の見出しを文節で折り返す（「給与 / も、」のような泣き別れを防ぐ） */
+  text-wrap: balance;
+}
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+p { margin: 0; max-width: var(--measure); }
+p + p { margin-top: 1em; }
+img { display: block; max-width: 100%; height: auto; }
+/* ファーストビュー：全面の写真に見出しを重ねる型。優れたサイトは最初の画面を写真・映像で埋めている */
+.hero-cover { position: relative; min-height: min(100svh, 860px); display: grid; align-items: end; color: #fff; isolation: isolate; }
+.hero-cover > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+.hero-cover .eyebrow { color: rgba(255,255,255,.85); }
+/* 写真の枠。src を実際の写真に差し替える。写真が無いうちは単色のSVGを入れておく */
+.ph { width: 100%; height: 100%; object-fit: cover; background: var(--bg-alt); }
+a { color: inherit; transition: color 0.3s var(--ease), opacity 0.3s var(--ease); }
+a:hover { opacity: 0.7; }
+/* 押せるもの・カードには小さな動きを付ける（優れたサイトはトランジション付きの要素が約2倍） */
+.card, .button, details, summary { transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.3s var(--ease), opacity 0.3s var(--ease); }
+
+.section { padding-block: var(--space-m); }
+.section--lead, .section--chapter { padding-block: var(--space-l); }
+.section--tight { padding-block: var(--space-s); }
+.section--alt { background: var(--bg-alt); }
+.container { width: min(100% - var(--gutter) * 2, var(--wide)); margin-inline: auto; }
+.prose { max-width: var(--content); }
+.stack > * + * { margin-top: var(--space-s); }
+.center { text-align: center; }
+.eyebrow { font-family: var(--font-latin); font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+
+.button {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 0.9em 2em; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent);
+  text-decoration: none; font-weight: 700; letter-spacing: 0.06em;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-taste^="bold"] .reveal { animation: reveal 0.9s var(--ease) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}
+
+/* ===== ここから「そらまめ」のページ固有 ===== */
+[data-taste="quiet-color"] {
+  --accent: #4a7a2c;          /* そら豆の緑。白文字とのコントラスト 5.2:1 */
+  --accent-deep: #2f5219;
+  --sugar: #8a5a2b;           /* 黒糖の茶。小さな文字飾りにだけ使う（白地で 5.6:1） */
+  --bg-alt: #fff4e8;
+  --text: #2a241f;
+  --text-muted: #5f564d;      /* 白地で 7.1:1、--bg-alt 上で 6.5:1 */
+  --line: #eadfce;
+}
+.latin { font-family: var(--font-latin); letter-spacing: 0.02em; }
+.eyebrow { color: var(--sugar); }
+
+/* ヘッダー */
+.site-header { position: absolute; inset: 0 0 auto 0; z-index: 10; color: #fff; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; }
+.logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; line-height: 1.3; }
+.logo-mark { width: 40px; height: 40px; flex: none; }
+.logo small { display: block; font-size: 0.75rem; letter-spacing: 0.1em; opacity: 0.9; }
+.logo strong { display: block; font-size: 1.25rem; letter-spacing: 0.12em; }
+.header-right { display: flex; align-items: center; gap: 32px; }
+.nav { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; font-weight: 500; }
+.nav a { text-decoration: none; }
+.button--small { padding: 0.6em 1.4em; font-size: 0.875rem; }
+.button--white { background: #fff; color: var(--accent-deep); }
+
+/* ファーストビュー */
+.hero-cover::before { background: linear-gradient(to top, rgba(30,20,10,.65), rgba(30,20,10,0) 62%), linear-gradient(to bottom, rgba(30,20,10,.35), rgba(30,20,10,0) 22%); }
+.hero-cover .container { padding-block: 0 64px; }
+.hero-cover h1 { margin-top: 16px; }
+.hero-cover .hero-lead { margin-top: 24px; color: rgba(255,255,255,.94); }
+.hero-info { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 32px 0 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.hero-info li { background: rgba(255,255,255,.92); color: var(--text); border-radius: var(--radius); padding: 6px 16px; }
+.hero-info .latin { font-weight: 600; }
+
+/* 見出しの組 */
+.section-head { margin-bottom: var(--space-s); }
+.section-head .eyebrow { margin: 0 0 12px; }
+.section-head h2 + p { margin-top: 24px; }
+
+/* 店の紹介 */
+.intro { display: grid; grid-template-columns: 6fr 5fr; gap: 72px; align-items: center; }
+.intro-photos { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: end; }
+.intro-photos .ph { border-radius: var(--radius-card); }
+.intro-photos .ph:first-child { aspect-ratio: 3 / 4; }
+.intro-photos .ph:last-child { aspect-ratio: 1 / 1; margin-bottom: 40px; }
+.intro .prose > p { margin-top: 24px; }
+.signature { margin-top: 24px; font-size: 0.9375rem; color: var(--text-muted); }
+
+/* こだわり */
+.points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; list-style: none; margin: 0; padding: 0; }
+.point .ph { aspect-ratio: 3 / 2; border-radius: var(--radius-card); }
+.point-label { display: inline-block; margin-top: 28px; background: var(--accent); color: #fff; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; border-radius: var(--radius); padding: 4px 14px; }
+.point h3 { margin-top: 16px; font-size: 1.5rem; }
+.point p { margin-top: 16px; }
+
+/* メニュー */
+.menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; list-style: none; margin: 0; padding: 0; }
+.menu-item .ph { aspect-ratio: 1 / 1; border-radius: var(--radius-card); }
+.menu-item .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 20px; }
+.menu-item h4 { margin: 0; font-size: 1.125rem; line-height: 1.5; font-weight: 700; letter-spacing: 0.02em; }
+.menu-item .price { flex: none; font-family: var(--font-latin); font-weight: 700; font-size: 1.125rem; color: var(--accent-deep); }
+.menu-item .price small { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; margin-left: 2px; }
+.menu-item p { margin-top: 8px; font-size: 0.9375rem; color: var(--text-muted); }
+.menu-item .tag { display: inline-block; margin-left: 8px; font-size: 0.75rem; font-weight: 700; color: var(--sugar); vertical-align: 2px; }
+.menu-group { margin: 0 0 24px; font-size: 1rem; font-weight: 700; color: var(--accent-deep); display: flex; align-items: center; gap: 16px; }
+.menu-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.menu + .menu-group { margin-top: var(--space-s); }
+.menu-note { margin-top: 32px; font-size: 0.875rem; color: var(--text-muted); }
+
+/* 店内の様子：ブランド色の帯 */
+.section--band { background: var(--accent); color: #fff; }
+.section--band .eyebrow { color: rgba(255,255,255,.88); }
+.inside { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: 16px; margin: 0; }
+.inside figure { margin: 0; }
+.inside figure:first-child { grid-row: span 2; }
+.inside .ph { border-radius: var(--radius-card); background: rgba(255,255,255,.15); }
+.inside figure:first-child { display: flex; flex-direction: column; }
+.inside figure:first-child .ph { flex: 1; min-height: 320px; }
+.inside figure:not(:first-child) .ph { aspect-ratio: 1 / 1; }
+.inside figcaption { margin-top: 10px; font-size: 0.875rem; color: rgba(255,255,255,.92); }
+.inside-facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: var(--space-s) 0 0; padding: 0; list-style: none; }
+.inside-facts li { display: flex; align-items: baseline; gap: 10px; }
+.inside-facts strong { font-family: var(--font-latin); font-size: 2rem; line-height: 1; }
+
+/* アクセス */
+.access { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.info-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.info-table th, .info-table td { text-align: left; vertical-align: top; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.info-table tr:first-child th, .info-table tr:first-child td { border-top: 1px solid var(--line); }
+.info-table th { width: 7.5em; font-weight: 700; color: var(--accent-deep); padding-right: 16px; }
+.info-table td small { display: block; color: var(--text-muted); font-size: 0.8125rem; margin-top: 4px; }
+.map .ph { aspect-ratio: 4 / 3; border-radius: var(--radius-card); }
+.map figcaption { margin-top: 12px; font-size: 0.875rem; color: var(--text-muted); }
+.map { margin: 0; }
+
+/* 予約 */
+.reserve { background: var(--bg-alt); }
+.reserve-box { display: grid; grid-template-columns: 1fr auto; gap: 32px 64px; align-items: center; background: #fff; border-radius: var(--radius-card); padding: 56px 64px; }
+.reserve-box h2 { font-size: var(--h2); }
+.reserve-box p { margin-top: 16px; }
+.reserve-actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.reserve-actions .button { justify-content: center; }
+.reserve-actions .tel { font-family: var(--font-latin); }
+.reserve-actions small { font-size: 0.8125rem; color: var(--text-muted); text-align: center; }
+
+/* フッター */
+.site-footer { background: var(--accent-deep); color: #e7eedf; padding-block: 56px 40px; font-size: 0.875rem; }
+.site-footer .container { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start; }
+.site-footer address { font-style: normal; margin-top: 16px; }
+.site-footer .nav { flex-wrap: wrap; gap: 12px 24px; font-size: 0.875rem; }
+.fiction { grid-column: 1 / -1; max-width: none; border-top: 1px solid rgba(255,255,255,.2); padding-top: 24px; font-size: 0.8125rem; }
+
+@media (max-width: 1023px) {
+  .site-header .nav { display: none; }
+  .menu { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .site-header .container { padding-block: 14px; }
+  .logo-mark { width: 34px; height: 34px; }
+  .logo strong { font-size: 1.0625rem; }
+  .hero-cover .container { padding-block: 0 40px; }
+  .intro, .access { grid-template-columns: 1fr; gap: 40px; }
+  .intro-photos { order: -1; }
+  .points { grid-template-columns: 1fr; gap: 48px; }
+  .menu { grid-template-columns: repeat(2, 1fr); gap: 32px 16px; }
+  .menu-item .row { flex-direction: column; gap: 2px; margin-top: 12px; }
+  .menu-item h4 { font-size: 1rem; }
+  .menu-item p { font-size: 0.875rem; }
+  .inside { grid-template-columns: 1fr 1fr; }
+  .inside figure:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .inside figure:first-child .ph { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+  .inside-facts { gap: 12px 28px; }
+  .reserve-box { grid-template-columns: 1fr; padding: 40px 24px; }
+  .site-footer .container { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="珈琲と焼き菓子 そらまめ トップへ">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M12 22c0-6 4-10 9-10 4 0 7 3 7 6 0 2-1 3-3 3-3 0-4 2-4 4 0 3-2 5-5 5-2 0-4-3-4-8z" fill="#4a7a2c"/><circle cx="18" cy="19" r="1.6" fill="#fff"/></svg>
+      <span><small>珈琲と焼き菓子</small><strong>そらまめ</strong></span>
+    </a>
+    <div class="header-right">
+      <nav aria-label="メインメニュー">
+        <ul class="nav">
+          <li><a href="#about">お店のこと</a></li>
+          <li><a href="#kodawari">こだわり</a></li>
+          <li><a href="#menu">メニュー</a></li>
+          <li><a href="#access">アクセス</a></li>
+        </ul>
+      </nav>
+      <a class="button button--white button--small" href="#reserve">席を予約</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero-cover" aria-labelledby="hero-title">
+    <img class="ph" alt="栄町市場の路地に面した、そらまめの店先。緑の暖簾と、焼き菓子が並ぶ小さな窓（差し替え用の写真）"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%238f7a5e'/%3E%3C/svg%3E">
+    <div class="container">
+      <p class="eyebrow">Coffee &amp; Baked sweets — Sakaemachi, Naha</p>
+      <h1 id="hero-title">路地の奥で、<br>焼きたてを。</h1>
+      <p class="hero-lead">那覇・栄町の、10席だけの小さなカフェです。自家焙煎の珈琲と、多良間島の黒糖を使った焼き菓子でお待ちしています。</p>
+      <ul class="hero-info">
+        <li><span class="latin">8:00–17:00</span></li>
+        <li>水曜・第2木曜 休み</li>
+        <li>ゆいレール安里駅から徒歩<span class="latin">3</span>分</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--lead" id="about" aria-labelledby="about-title">
+    <div class="container intro">
+      <div class="prose">
+        <p class="eyebrow">About</p>
+        <h2 id="about-title" style="margin-top:12px">朝8時、<br>市場の路地から。</h2>
+        <p>栄町市場の細い路地を入った先に、そらまめはあります。朝はお勤め前の一杯を、昼過ぎは市場の買い物帰りにひと休みを。カウンターとテーブル、あわせて10席の小さなお店です。</p>
+        <p>店の奥で毎朝焼き菓子を焼いているので、開店のころには路地まで甘い香りが届きます。常連さんも、はじめての方も、どうぞ気軽にのぞいてみてください。</p>
+        <p class="signature">店主より</p>
+      </div>
+      <div class="intro-photos">
+        <img class="ph" alt="カウンターでハンドドリップで珈琲をいれる店主の手元（差し替え用の写真）"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23d9c3a5'/%3E%3C/svg%3E">
+        <img class="ph" alt="焼きたてのスコーンが並ぶ天板（差し替え用の写真）"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23e8d4b4'/%3E%3C/svg%3E">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--chapter section--alt" id="kodawari" aria-labelledby="kodawari-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Our craft</p>
+        <h2 id="kodawari-title">ふたつのこだわり</h2>
+      </div>
+      <ul class="points">
+        <li class="point">
+          <img class="ph" alt="店内の小さな焙煎機と、焙煎したての珈琲豆（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23a5835c'/%3E%3C/svg%3E">
+          <span class="point-label">こだわり 1</span>
+          <h3>毎週焼く、自家焙煎の豆</h3>
+          <p>生豆を仕入れ、店の小さな焙煎機で週に2回焙煎しています。焼いてから2週間以内の豆だけを使うので、香りがはっきりと立ちます。気に入った豆は、100gから量り売りでお持ち帰りいただけます。</p>
+        </li>
+        <li class="point">
+          <img class="ph" alt="多良間島産の黒糖のかたまりと、それを使ったパウンドケーキ（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23b98f61'/%3E%3C/svg%3E">
+          <span class="point-label">こだわり 2</span>
+          <h3>多良間島の黒糖で焼く</h3>
+          <p>焼き菓子の甘さは、宮古島と石垣島のあいだにある多良間島の黒糖から。コクがあるのに後味は軽く、深煎りの珈琲とよく合います。白砂糖は使わず、黒糖の風味をそのまま生かしています。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="menu" aria-labelledby="menu-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Menu</p>
+        <h2 id="menu-title">メニュー</h2>
+        <p>珈琲と焼き菓子は、どれを組み合わせても合うように考えています。</p>
+      </div>
+
+      <h3 class="menu-group">珈琲</h3>
+      <ul class="menu">
+        <li class="menu-item card">
+          <img class="ph" alt="白いカップに入ったそらまめブレンド（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23c9ab86'/%3E%3C/svg%3E">
+          <div class="row"><h4>そらまめブレンド</h4><span class="price">500<small>円</small></span></div>
+          <p>深煎りで、苦味の奥に甘さが残る店の定番。</p>
+        </li>
+        <li class="menu-item card">
+          <img class="ph" alt="グラスに入った黒糖カフェオレ（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23d8bf9c'/%3E%3C/svg%3E">
+          <div class="row"><h4>黒糖カフェオレ<span class="tag">人気</span></h4><span class="price">600<small>円</small></span></div>
+          <p>多良間島の黒糖シロップ入り。冷たいのもできます。</p>
+        </li>
+        <li class="menu-item card">
+          <img class="ph" alt="季節の浅煎り珈琲と、豆の産地を書いたカード（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23bf9f78'/%3E%3C/svg%3E">
+          <div class="row"><h4>季節の浅煎り</h4><span class="price">650<small>円</small></span></div>
+          <p>産地を選んで焙煎する、果実のような香りの一杯。</p>
+        </li>
+      </ul>
+
+      <h3 class="menu-group">焼き菓子</h3>
+      <ul class="menu">
+        <li class="menu-item card">
+          <img class="ph" alt="黒糖のパウンドケーキのひと切れ（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23ad8459'/%3E%3C/svg%3E">
+          <div class="row"><h4>黒糖のパウンドケーキ<span class="tag">人気</span></h4><span class="price">450<small>円</small></span></div>
+          <p>しっとり重めの生地に、黒糖のコクをたっぷりと。</p>
+        </li>
+        <li class="menu-item card">
+          <img class="ph" alt="割ったスコーンに添えたクリーム（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23d4b48a'/%3E%3C/svg%3E">
+          <div class="row"><h4>そらまめスコーン</h4><span class="price">380<small>円</small></span></div>
+          <p>外はさっくり、中はほろり。毎朝焼いています。</p>
+        </li>
+        <li class="menu-item card">
+          <img class="ph" alt="小皿に盛った焼き菓子3種と珈琲のセット（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23c2996c'/%3E%3C/svg%3E">
+          <div class="row"><h4>焼き菓子セット</h4><span class="price">900<small>円</small></span></div>
+          <p>その日の焼き菓子3種に、ブレンドかカフェオレを。</p>
+        </li>
+      </ul>
+      <p class="menu-note">価格はすべて税込です。焼き菓子はお持ち帰りもできます。売り切れの際はご容赦ください。</p>
+    </div>
+  </section>
+
+  <section class="section section--band" aria-labelledby="inside-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Inside</p>
+        <h2 id="inside-title">店内の様子</h2>
+        <p>木のカウンターと、窓ぎわの小さなテーブル。市場のにぎわいが聞こえる、明るいお店です。</p>
+      </div>
+      <div class="inside">
+        <figure>
+          <img class="ph" alt="窓から光の入る店内の全景。木のカウンターとテーブル席（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%2392ad7d'/%3E%3C/svg%3E">
+          <figcaption>カウンター4席、テーブル6席。</figcaption>
+        </figure>
+        <figure>
+          <img class="ph" alt="焼き菓子が並ぶショーケース（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23a6bd92'/%3E%3C/svg%3E">
+          <figcaption>焼き菓子のショーケース</figcaption>
+        </figure>
+        <figure>
+          <img class="ph" alt="量り売りの珈琲豆が入ったガラス瓶の棚（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%2385a171'/%3E%3C/svg%3E">
+          <figcaption>豆の量り売りの棚</figcaption>
+        </figure>
+        <figure>
+          <img class="ph" alt="窓ぎわのテーブル席から見える市場の路地（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%239bb587'/%3E%3C/svg%3E">
+          <figcaption>窓ぎわの席から路地を見る</figcaption>
+        </figure>
+        <figure>
+          <img class="ph" alt="店の奥の厨房で焼き菓子を仕込む様子（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%237f9a6b'/%3E%3C/svg%3E">
+          <figcaption>奥の厨房で毎朝仕込み</figcaption>
+        </figure>
+      </div>
+      <ul class="inside-facts">
+        <li><strong>10</strong>席</li>
+        <li><strong>8:00</strong>から</li>
+        <li><strong>100</strong>gから豆の量り売り</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--chapter" id="access" aria-labelledby="access-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Access &amp; Hours</p>
+        <h2 id="access-title">アクセス・営業時間</h2>
+      </div>
+      <div class="access">
+        <table class="info-table">
+          <tbody>
+            <tr><th scope="row">店名</th><td>珈琲と焼き菓子 そらまめ</td></tr>
+            <tr><th scope="row">住所</th><td>沖縄県那覇市安里0-0-0（栄町市場内）<small>市場の中央通りから、花屋さんの角を入って2軒目です。</small></td></tr>
+            <tr><th scope="row">営業時間</th><td><span class="latin">8:00〜17:00</span><small>ラストオーダーは16:30です。</small></td></tr>
+            <tr><th scope="row">定休日</th><td>毎週水曜日・第2木曜日</td></tr>
+            <tr><th scope="row">アクセス</th><td>ゆいレール 安里駅から徒歩3分<small>駐車場はありません。近くのコインパーキングをご利用ください。</small></td></tr>
+            <tr><th scope="row">席数</th><td>10席（カウンター4席・テーブル6席）</td></tr>
+          </tbody>
+        </table>
+        <figure class="map">
+          <img class="ph" alt="安里駅から栄町市場の店までの道を描いた地図（差し替え用の画像）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23efe4d3'/%3E%3C/svg%3E">
+          <figcaption>安里駅の改札を出て、栄町市場の入口から路地へ。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--lead reserve" id="reserve" aria-labelledby="reserve-title">
+    <div class="container">
+      <div class="reserve-box">
+        <div>
+          <p class="eyebrow">Reservation</p>
+          <h2 id="reserve-title" style="margin-top:12px">お席のご予約</h2>
+          <p>10席の小さなお店なので、3名以上でお越しの際はお電話でご予約いただくと確実です。焼き菓子の取り置きも承ります。</p>
+        </div>
+        <div class="reserve-actions">
+          <a class="button" href="tel:0980000000">電話で予約する <span class="tel">098-000-0000</span></a>
+          <small>受付は営業時間内（水曜・第2木曜を除く）</small>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <a class="logo" href="#top">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M12 22c0-6 4-10 9-10 4 0 7 3 7 6 0 2-1 3-3 3-3 0-4 2-4 4 0 3-2 5-5 5-2 0-4-3-4-8z" fill="#4a7a2c"/><circle cx="18" cy="19" r="1.6" fill="#fff"/></svg>
+        <span><small>珈琲と焼き菓子</small><strong>そらまめ</strong></span>
+      </a>
+      <address>沖縄県那覇市安里0-0-0（栄町市場内）<br>8:00〜17:00　水曜・第2木曜休み</address>
+    </div>
+    <nav aria-label="フッターメニュー">
+      <ul class="nav">
+        <li><a href="#about">お店のこと</a></li>
+        <li><a href="#kodawari">こだわり</a></li>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#access">アクセス</a></li>
+        <li><a href="#reserve">予約</a></li>
+      </ul>
+    </nav>
+    <p class="fiction">「珈琲と焼き菓子 そらまめ」は、このページのために作った架空の店舗です。住所・電話番号・メニューも架空のものです。</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>うらそえ夜市 2027｜3月20日（土）・21日（日）17:00〜22:00</title>
+<meta name="description" content="屋台60店、作り手の市、夜のステージ。2027年3月20日・21日、浦添市の広場で「うらそえ夜市 2027」を開催します。入場料 一般500円・小学生以下無料。（架空のイベントです）">
+<style>
+  :root {
+    --night: #16123a;
+    --night-2: #211b52;
+    --night-3: #2d2669;
+    --ink: #fff8ec;
+    --ink-2: #d9d3f2;
+    --ink-3: #a59ed0;
+    --pink: #ff5c8a;
+    --yellow: #ffd23f;
+    --teal: #36d6c3;
+    --orange: #ff8a3d;
+    --violet: #8f7bff;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", "Meiryo", sans-serif;
+    --display: "Hiragino Sans", "Hiragino Kaku Gothic StdN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    --num: "Arial Black", "Helvetica Neue", Arial, var(--font);
+    --wrap: 1160px;
+    --gutter: clamp(20px, 5vw, 56px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.85; letter-spacing: .04em; line-break: strict; }
+  main { overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+  h1, h2, h3 { text-wrap: balance; }
+
+  /* header */
+  .header { position: fixed; inset: 0 0 auto; z-index: 40; transition: background .3s; }
+  .header.is-scrolled { background: rgba(22,18,58,.88); backdrop-filter: blur(10px); }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+  .logo { text-decoration: none; font-weight: 900; font-size: 18px; letter-spacing: .1em; display: flex; align-items: center; gap: 10px; }
+  .logo svg { width: 30px; height: 38px; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav a { text-decoration: none; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+  .nav a:hover { color: var(--yellow); }
+  .nav a.nav__cta { background: var(--yellow); color: var(--night); padding: 10px 22px; border-radius: 999px; }
+  .nav a.nav__cta:hover { background: #fff; color: var(--night); }
+
+  /* hero */
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 140px 0 96px; overflow: hidden;
+    background:
+      radial-gradient(60% 50% at 80% 20%, rgba(143,123,255,.35), transparent 70%),
+      radial-gradient(50% 40% at 10% 90%, rgba(255,92,138,.25), transparent 70%),
+      linear-gradient(180deg, #0f0c2b 0%, var(--night) 60%, var(--night-2) 100%);
+  }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .lanterns { position: absolute; left: 0; right: 0; top: 64px; height: 130px; pointer-events: none; }
+  .lanterns svg { width: 100%; height: 100%; }
+  .hero__grid { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
+  .hero__kicker { display: inline-flex; gap: 10px; align-items: center; font-weight: 800; letter-spacing: .2em; font-size: 14px; color: var(--teal); margin-bottom: 20px; }
+  .hero__kicker::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px var(--teal); }
+  .hero h1 { margin: 0; font-family: var(--display); font-weight: 900; line-height: 1.05; letter-spacing: .02em; }
+  .hero h1 .t1 { display: block; font-size: clamp(64px, 10vw, 148px); }
+  .hero h1 .t1 span { display: inline-block; }
+  .hero h1 .t1 span:nth-child(odd) { color: var(--yellow); text-shadow: 0 0 40px rgba(255,210,63,.45); }
+  .hero h1 .t1 span:nth-child(3) { color: var(--pink); text-shadow: 0 0 40px rgba(255,92,138,.5); }
+  .hero h1 .t2 { display: inline-flex; align-items: center; gap: 16px; font-family: var(--num); font-size: clamp(36px, 5vw, 72px); color: transparent; -webkit-text-stroke: 2px var(--ink); margin-top: 12px; letter-spacing: .06em; }
+  .hero h1 .t2::after { content: "NIGHT MARKET"; font-family: var(--font); -webkit-text-stroke: 0; color: var(--ink-3); font-size: 13px; letter-spacing: .3em; font-weight: 700; }
+  .hero__lead { font-size: clamp(16px, 1.4vw, 19px); color: var(--ink-2); margin: 32px 0 0; max-width: 30em; }
+
+  .datecard { background: var(--ink); color: var(--night); border-radius: 28px; padding: 28px 28px 24px; position: relative; transform: rotate(2deg); box-shadow: 10px 10px 0 var(--pink); }
+  .datecard__days { display: flex; align-items: center; gap: 14px; }
+  .day { text-align: center; line-height: 1; }
+  .day small { display: block; font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--night-3); margin-bottom: 4px; }
+  .day b { font-family: var(--num); font-size: clamp(52px, 5.4vw, 76px); letter-spacing: -.02em; }
+  .day b span { font-size: .5em; }
+  .day i { display: inline-block; font-style: normal; margin-top: 8px; font-size: 13px; font-weight: 800; padding: 3px 12px; border-radius: 999px; color: #fff; }
+  .day:nth-child(1) i { background: var(--violet); }
+  .day:nth-child(3) i { background: var(--pink); }
+  .datecard__amp { font-family: var(--num); font-size: 28px; color: var(--orange); }
+  .datecard__meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 20px 0 0; padding-top: 18px; border-top: 2px dashed rgba(22,18,58,.2); font-size: 14px; font-weight: 700; }
+  .datecard__meta dt { color: var(--night-3); font-size: 12px; padding-top: 2px; }
+  .datecard__meta dd { margin: 0; }
+  .countdown { display: flex; gap: 8px; margin-top: 18px; }
+  .countdown div { flex: 1; background: var(--night); color: var(--ink); border-radius: 14px; text-align: center; padding: 8px 4px; line-height: 1.2; }
+  .countdown b { display: block; font-family: var(--num); font-size: 24px; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .countdown small { font-size: 11px; color: var(--ink-3); font-weight: 700; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 32px; border-radius: 999px; text-decoration: none; font-weight: 900; font-size: 16px; letter-spacing: .08em; background: var(--yellow); color: var(--night); transition: transform .2s, box-shadow .2s; box-shadow: 0 0 0 0 rgba(255,210,63,.5); }
+  .btn:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 0 0 8px rgba(255,210,63,.2); }
+  .btn--pink { background: var(--pink); color: #fff; }
+  .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+  /* ticker */
+  .ticker { background: var(--yellow); color: var(--night); padding: 14px 0; overflow: hidden; transform: rotate(-2deg); margin: -28px -20px 0; position: relative; z-index: 2; }
+  .ticker__track { display: flex; width: max-content; gap: 32px; font-weight: 900; font-size: 20px; letter-spacing: .12em; white-space: nowrap; }
+  .ticker__track span { display: inline-flex; gap: 32px; align-items: center; }
+  .ticker__track span::after { content: "★"; color: var(--pink); }
+
+  /* section */
+  .section { padding: clamp(96px, 11vw, 152px) 0; position: relative; }
+  .section--alt { background: var(--night-2); }
+  .heading { margin: 0 0 56px; }
+  .heading--center { text-align: center; }
+  .heading__en { display: inline-block; font-family: var(--num); font-size: 14px; letter-spacing: .24em; color: var(--pink); margin-bottom: 10px; }
+  .heading h2 { margin: 0; font-size: clamp(30px, 3.6vw, 48px); font-weight: 900; line-height: 1.35; letter-spacing: .06em; }
+  .heading p { color: var(--ink-2); margin: 16px 0 0; max-width: 34em; }
+  .heading--center p { margin: 16px auto 0; }
+  .hl { background: linear-gradient(transparent 60%, rgba(255,92,138,.55) 60%); padding: 0 .1em; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .about__text p { color: var(--ink-2); margin: 0 0 1.2em; font-size: 16.5px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; }
+  .fact { background: var(--night-2); border-radius: 20px; padding: 20px 16px; text-align: center; border: 1px solid rgba(255,255,255,.08); }
+  .fact b { display: block; font-family: var(--num); font-size: 40px; line-height: 1.1; color: var(--yellow); }
+  .fact b small { font-family: var(--font); font-size: 15px; margin-left: 2px; }
+  .fact span { font-size: 13px; color: var(--ink-3); font-weight: 700; }
+  .fact:nth-child(2) b { color: var(--teal); }
+  .fact:nth-child(3) b { color: var(--pink); }
+  .about__photos { position: relative; aspect-ratio: 1 / 1; }
+  .about__photos img { position: absolute; object-fit: cover; border-radius: 24px; }
+  .about__photos img:nth-child(1) { width: 72%; height: 72%; right: 0; top: 0; transform: rotate(3deg); }
+  .about__photos img:nth-child(2) { width: 52%; height: 52%; left: 0; bottom: 0; transform: rotate(-5deg); border: 6px solid var(--night); }
+  .about__photos .bubble { position: absolute; left: 8%; top: 14%; background: var(--teal); color: var(--night); font-weight: 900; padding: 14px 18px; border-radius: 50% 50% 50% 8px; line-height: 1.3; text-align: center; font-size: 14px; transform: rotate(-8deg); }
+
+  /* highlights */
+  .hls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0; counter-reset: hl; }
+  .hlc { background: var(--night); border-radius: 32px; overflow: hidden; position: relative; transition: transform .3s; }
+  .hlc:hover { transform: translateY(-6px) rotate(-.6deg); }
+  .hlc img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .hlc__body { padding: 28px 28px 32px; }
+  .hlc__no { position: absolute; top: 16px; left: 16px; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-family: var(--num); font-size: 22px; color: var(--night); }
+  .hlc:nth-child(1) .hlc__no { background: var(--yellow); }
+  .hlc:nth-child(2) .hlc__no { background: var(--teal); }
+  .hlc:nth-child(3) .hlc__no { background: var(--pink); color: #fff; }
+  .hlc__tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--ink-3); margin-bottom: 4px; }
+  .hlc h3 { margin: 0 0 12px; font-size: 24px; font-weight: 900; letter-spacing: .06em; line-height: 1.45; }
+  .hlc p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .hlc__chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 18px 0 0; }
+  .hlc__chips li { font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); color: var(--ink-2); }
+
+  /* timetable */
+  .tabs { display: inline-flex; background: var(--night-2); padding: 6px; border-radius: 999px; gap: 4px; margin-bottom: 32px; }
+  .tab { appearance: none; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-weight: 800; font-size: 15px; padding: 10px 24px; border-radius: 999px; cursor: pointer; letter-spacing: .06em; }
+  .tab[aria-selected="true"] { background: var(--yellow); color: var(--night); }
+  .tab small { font-size: 12px; margin-left: 4px; }
+  .tt { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tt::before { content: ""; position: absolute; left: 92px; top: 12px; bottom: 12px; width: 2px; background: repeating-linear-gradient(var(--night-3) 0 6px, transparent 6px 12px); }
+  .tt li { display: grid; grid-template-columns: 76px 32px 1fr; gap: 0 16px; align-items: start; padding: 14px 0; }
+  .tt time { font-family: var(--num); font-size: 20px; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; padding-top: 14px; }
+  .tt .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--night); border: 3px solid var(--yellow); margin: 20px 0 0 1px; position: relative; z-index: 1; }
+  .tt .ev { background: var(--night-2); border-radius: 20px; padding: 16px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; border-left: 6px solid var(--yellow); }
+  .tt .ev strong { font-size: 17px; }
+  .tt .ev span { color: var(--ink-3); font-size: 14px; width: 100%; }
+  .cat { font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 999px; color: var(--night); letter-spacing: .08em; }
+  .cat--stage { background: var(--pink); color: #fff; }
+  .cat--market { background: var(--teal); }
+  .cat--all { background: var(--yellow); }
+  .tt li.is-stage .ev { border-left-color: var(--pink); }
+  .tt li.is-stage .dot { border-color: var(--pink); }
+  .tt li.is-market .ev { border-left-color: var(--teal); }
+  .tt li.is-market .dot { border-color: var(--teal); }
+  .tt-note { color: var(--ink-3); font-size: 13px; margin: 24px 0 0; }
+  .tt-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  [role="tabpanel"][hidden] { display: none; }
+
+  /* tickets */
+  .tickets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 920px; margin: 0 auto; }
+  .ticket { display: grid; grid-template-columns: 1fr 120px; background: var(--ink); color: var(--night); border-radius: 24px; position: relative; overflow: hidden; }
+  .ticket::before, .ticket::after { content: ""; position: absolute; right: 108px; width: 24px; height: 24px; border-radius: 50%; background: var(--night-2); }
+  .ticket::before { top: -12px; }
+  .ticket::after { bottom: -12px; }
+  .ticket__main { padding: 32px 32px 28px; }
+  .ticket__label { font-size: 13px; font-weight: 800; letter-spacing: .14em; color: var(--night-3); }
+  .ticket h3 { margin: 2px 0 12px; font-size: 22px; font-weight: 900; letter-spacing: .06em; }
+  .ticket__price { font-family: var(--num); font-size: 56px; line-height: 1; letter-spacing: -.02em; }
+  .ticket__price small { font-family: var(--font); font-size: 18px; font-weight: 900; margin-left: 4px; }
+  .ticket p { margin: 12px 0 0; font-size: 13px; color: #5a5480; font-weight: 600; }
+  .ticket__stub { border-left: 3px dashed rgba(22,18,58,.25); display: grid; place-items: center; writing-mode: vertical-rl; font-weight: 900; letter-spacing: .3em; font-size: 15px; }
+  .ticket:nth-child(1) .ticket__stub { background: var(--yellow); }
+  .ticket:nth-child(2) .ticket__stub { background: var(--teal); }
+  .ticket--free .ticket__price { color: var(--pink); }
+  .ticket-info { max-width: 920px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; padding: 0; }
+  .ticket-info li { background: var(--night); border-radius: 18px; padding: 18px 20px; font-size: 14px; color: var(--ink-2); }
+  .ticket-info b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+
+  /* access */
+  .access { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .map { border-radius: 32px; overflow: hidden; background: #1d1849; border: 2px solid var(--night-3); aspect-ratio: 5 / 4; }
+  .map svg { width: 100%; height: 100%; display: block; }
+  .routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .route { display: grid; grid-template-columns: 56px 1fr; gap: 18px; background: var(--night-2); border-radius: 22px; padding: 22px 24px; align-items: start; }
+  .route__icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; color: var(--night); }
+  .route__icon svg { width: 28px; height: 28px; }
+  .route:nth-child(1) .route__icon { background: var(--teal); }
+  .route:nth-child(2) .route__icon { background: var(--yellow); }
+  .route:nth-child(3) .route__icon { background: var(--pink); color: #fff; }
+  .route h3 { margin: 0 0 4px; font-size: 17px; }
+  .route p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+  .venue { margin: 0 0 24px; }
+  .venue small { display: block; color: var(--ink-3); font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+  .venue strong { font-size: 24px; letter-spacing: .06em; }
+  .venue span { display: block; color: var(--ink-2); font-size: 14px; }
+
+  /* organizer */
+  .org { background: linear-gradient(135deg, var(--pink), var(--orange)); border-radius: 36px; padding: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+  .org::after { content: ""; position: absolute; width: 300px; height: 300px; right: -80px; bottom: -160px; border-radius: 50%; background: rgba(255,210,63,.5); }
+  .org > * { position: relative; z-index: 1; }
+  .org .heading__en { color: var(--night); }
+  .org h2 { margin: 0 0 16px; font-size: clamp(26px, 3vw, 38px); font-weight: 900; line-height: 1.4; }
+  .org dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; font-size: 15px; }
+  .org dt { font-weight: 800; opacity: .8; }
+  .org dd { margin: 0; font-weight: 700; }
+  .org .btn { background: var(--night); color: var(--ink); }
+  .org .btn:hover { box-shadow: 0 0 0 8px rgba(22,18,58,.2); }
+
+  /* footer */
+  .footer { padding: 56px 0 40px; text-align: center; color: var(--ink-3); font-size: 13px; }
+  .footer .logo { justify-content: center; color: var(--ink); margin-bottom: 20px; }
+  .fiction { color: var(--ink-2); margin: 0 0 6px; }
+
+  .sp-cta { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker__track { animation: slide 26s linear infinite; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+    .lantern { transform-box: fill-box; transform-origin: top center; animation: sway 4s ease-in-out infinite; }
+    .lantern:nth-child(even) { animation-delay: -2s; }
+    @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    .twinkle { animation: tw 3s ease-in-out infinite; }
+    .twinkle:nth-child(3n) { animation-delay: -1s; }
+    .twinkle:nth-child(3n+1) { animation-delay: -2s; }
+    @keyframes tw { 50% { opacity: .2; } }
+    .js .reveal { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .7s ease, transform .7s cubic-bezier(.3,1.4,.5,1); }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 980px) {
+    .nav a:not(.nav__cta) { display: none; }
+    .hero__grid, .about, .tt-wrap, .access { grid-template-columns: 1fr; }
+    .hero { min-height: 0; padding-top: 150px; }
+    .datecard { max-width: 440px; }
+    .hls { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    .about__photos { max-width: 520px; width: 100%; margin: 0 auto; }
+    .org { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 15px; }
+    .header__inner { height: 60px; }
+    .logo { font-size: 15px; }
+    .nav a.nav__cta { padding: 8px 16px; font-size: 13px; }
+    .lanterns { top: 52px; height: 90px; }
+    .hero { padding: 132px 0 80px; }
+    .hero h1 .t1 { font-size: 21vw; }
+    .hero h1 .t2 { font-size: 40px; -webkit-text-stroke-width: 1.5px; flex-wrap: wrap; gap: 4px 12px; }
+    .hero__actions .btn { flex: 1 1 100%; }
+    .datecard { transform: rotate(1deg); padding: 22px 20px 20px; box-shadow: 6px 6px 0 var(--pink); }
+    .countdown b { font-size: 20px; }
+    .ticker__track { font-size: 16px; }
+    .facts { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .fact { padding: 14px 6px; border-radius: 16px; }
+    .fact b { font-size: 30px; }
+    .fact b small { font-size: 12px; }
+    .fact span { font-size: 11.5px; }
+    .tabs { display: flex; }
+    .tab { flex: 1; padding: 10px 8px; font-size: 14px; }
+    .tt::before { left: 64px; }
+    .tt li { grid-template-columns: 52px 24px 1fr; gap: 0 8px; padding: 10px 0; }
+    .tt time { font-size: 15px; padding-top: 14px; }
+    .tt .dot { width: 14px; height: 14px; margin: 18px 0 0 -2px; }
+    .tt .ev { padding: 12px 16px; border-radius: 16px; }
+    .tt .ev strong { font-size: 15.5px; }
+    .tt .ev span { font-size: 13px; }
+    .tickets { grid-template-columns: 1fr; }
+    .ticket { grid-template-columns: 1fr 84px; }
+    .ticket::before, .ticket::after { right: 72px; }
+    .ticket__main { padding: 26px 22px 22px; }
+    .ticket__price { font-size: 46px; }
+    .ticket-info { grid-template-columns: 1fr; }
+    .route { grid-template-columns: 44px 1fr; gap: 14px; padding: 18px; }
+    .route__icon { width: 44px; height: 44px; border-radius: 14px; }
+    .route__icon svg { width: 22px; height: 22px; }
+    .org { border-radius: 24px; }
+    .org dl { grid-template-columns: 1fr; gap: 0; }
+    .org dd { margin-bottom: 8px; }
+    .org .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lantern" viewBox="0 0 40 64"><path d="M20 0v8" stroke="#a59ed0" stroke-width="1.5"/><rect x="12" y="8" width="16" height="5" rx="1.5" fill="#2d2669"/><ellipse cx="20" cy="32" rx="16" ry="19"/><path d="M8 24h24M6 32h28M8 40h24" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/><rect x="12" y="50" width="16" height="5" rx="1.5" fill="#2d2669"/><path d="M17 55v8M20 55v9M23 55v8" stroke="#ffd23f" stroke-width="1.2"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="#top" aria-label="うらそえ夜市 2027 トップへ">
+      <svg viewBox="0 0 40 64" aria-hidden="true"><use href="#lantern" fill="#ff5c8a"/></svg>
+      うらそえ夜市 2027
+    </a>
+    <nav class="nav" aria-label="ページ内ナビゲーション">
+      <a href="#about">概要</a>
+      <a href="#highlights">見どころ</a>
+      <a href="#timetable">タイムテーブル</a>
+      <a href="#access">アクセス</a>
+      <a class="nav__cta" href="#tickets">入場券</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="stars" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="#fff8ec">
+        <circle class="twinkle" cx="120" cy="260" r="1.6"/><circle class="twinkle" cx="340" cy="180" r="1.2"/><circle class="twinkle" cx="560" cy="300" r="1.8"/>
+        <circle class="twinkle" cx="780" cy="220" r="1.2"/><circle class="twinkle" cx="980" cy="330" r="1.6"/><circle class="twinkle" cx="1200" cy="250" r="1.2"/>
+        <circle class="twinkle" cx="1360" cy="420" r="1.8"/><circle class="twinkle" cx="1060" cy="520" r="1.2"/><circle class="twinkle" cx="240" cy="560" r="1.4"/>
+        <circle class="twinkle" cx="660" cy="640" r="1.2"/><circle class="twinkle" cx="1300" cy="720" r="1.6"/><circle class="twinkle" cx="80" cy="760" r="1.2"/>
+      </g>
+      <g fill="#ffd23f"><path class="twinkle" d="M1180 160l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="twinkle" d="M300 420l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+    </svg>
+    <div class="lanterns" aria-hidden="true">
+      <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+        <path d="M-10 6 Q 360 70 720 14 T 1450 10" fill="none" stroke="#a59ed0" stroke-width="1.5" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="lanterns" aria-hidden="true">
+      <svg viewBox="0 0 1440 130">
+        <g>
+          <use class="lantern" href="#lantern" x="70"   y="18" width="34" height="56" fill="#ff5c8a"/>
+          <use class="lantern" href="#lantern" x="230"  y="34" width="30" height="50" fill="#ffd23f"/>
+          <use class="lantern" href="#lantern" x="400"  y="44" width="36" height="58" fill="#36d6c3"/>
+          <use class="lantern" href="#lantern" x="580"  y="38" width="30" height="50" fill="#ff8a3d"/>
+          <use class="lantern" href="#lantern" x="760"  y="22" width="34" height="56" fill="#ff5c8a"/>
+          <use class="lantern" href="#lantern" x="930"  y="16" width="30" height="50" fill="#ffd23f"/>
+          <use class="lantern" href="#lantern" x="1100" y="18" width="36" height="58" fill="#8f7bff"/>
+          <use class="lantern" href="#lantern" x="1270" y="14" width="30" height="50" fill="#36d6c3"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wrap hero__grid">
+      <div class="reveal">
+        <p class="hero__kicker">浦添の夜が、まるごとお祭りになる2日間</p>
+        <h1 id="hero-title" aria-label="うらそえ夜市 2027"><span class="t1"><span>う</span><span>ら</span><span>そ</span><span>え</span><br><span>夜</span><span>市</span></span><span class="t2">2027</span></h1>
+        <p class="hero__lead">60店の屋台、沖縄の作り手が集まる市、そして夜空の下のステージ。ちょうちんの灯りがともる広場で、食べて、見つけて、踊ろう。</p>
+        <div class="hero__actions">
+          <a class="btn" href="#tickets">入場券をみる</a>
+          <a class="btn btn--ghost" href="#timetable">タイムテーブル</a>
+        </div>
+      </div>
+      <div class="datecard reveal" role="group" aria-label="開催日時">
+        <div class="datecard__days">
+          <div class="day"><small>MARCH</small><b>3.20</b><i>土</i></div>
+          <span class="datecard__amp" aria-hidden="true">&amp;</span>
+          <div class="day"><small>MARCH</small><b>3.21</b><i>日</i></div>
+        </div>
+        <dl class="datecard__meta">
+          <dt>時間</dt><dd>各日 17:00〜22:00</dd>
+          <dt>会場</dt><dd>浦添市 まちなか広場（架空）</dd>
+          <dt>入場</dt><dd>一般500円／小学生以下無料</dd>
+        </dl>
+        <div class="countdown" id="countdown" aria-live="off">
+          <div><b data-u="d">--</b><small>日</small></div>
+          <div><b data-u="h">--</b><small>時間</small></div>
+          <div><b data-u="m">--</b><small>分</small></div>
+          <div><b data-u="s">--</b><small>秒</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>URASOE NIGHT MARKET 2027</span><span>屋台60店</span><span>作り手の市</span><span>夜のステージ</span><span>3.20 SAT – 3.21 SUN</span><span>17:00–22:00</span>
+      <span>URASOE NIGHT MARKET 2027</span><span>屋台60店</span><span>作り手の市</span><span>夜のステージ</span><span>3.20 SAT – 3.21 SUN</span><span>17:00–22:00</span>
+    </div>
+  </div>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div class="about__text reveal">
+        <div class="heading">
+          <span class="heading__en">ABOUT</span>
+          <h2 id="about-title">日が沈んだら、<br><span class="hl">広場へ集合</span>。</h2>
+        </div>
+        <p>「うらそえ夜市」は、浦添のまちの広場をちょうちんの灯りで包み、おいしいもの・すてきなもの・たのしいものを一度に味わえる、年に一度の夜のお祭りです。</p>
+        <p>仕事帰りにふらっと、家族みんなで、友だちとはしごして。5時間のあいだ、出入りしながら好きなように楽しんでください。</p>
+        <div class="facts">
+          <div class="fact"><b>60<small>店</small></b><span>屋台</span></div>
+          <div class="fact"><b>2<small>日間</small></b><span>3/20・3/21</span></div>
+          <div class="fact"><b>5<small>時間</small></b><span>17:00〜22:00</span></div>
+        </div>
+      </div>
+      <div class="about__photos reveal">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23463c8f'/%3E%3C/svg%3E" width="800" height="800" alt="写真：ちょうちんの灯りの下、たくさんの人でにぎわう夜の広場">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23b0466b'/%3E%3C/svg%3E" width="600" height="600" alt="写真：屋台の前で串焼きを手に笑う親子">
+        <span class="bubble" aria-hidden="true">年に<br>一度！</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="highlights" aria-labelledby="hl-title">
+    <div class="wrap">
+      <div class="heading heading--center reveal">
+        <span class="heading__en">HIGHLIGHTS</span>
+        <h2 id="hl-title">夜市の、3つのおたのしみ</h2>
+        <p>おなかも、心も、いっぱいにして帰ってください。</p>
+      </div>
+      <ol class="hls">
+        <li class="hlc reveal">
+          <span class="hlc__no" aria-hidden="true">01</span>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23c9762f'/%3E%3C/svg%3E" width="800" height="600" alt="写真：湯気と灯りに包まれてずらりと並ぶ屋台の列">
+          <div class="hlc__body">
+            <span class="hlc__tag">FOOD STALLS</span>
+            <h3>60店がならぶ、屋台通り</h3>
+            <p>浦添と近隣の人気店が、この2日間のためだけに屋台を出店。定番の沖縄そばから、世界の屋台めし、スイーツまで、はしごが止まりません。</p>
+            <ul class="hlc__chips"><li>沖縄そば</li><li>タコス</li><li>串焼き</li><li>かき氷</li><li>クラフトビール</li></ul>
+          </div>
+        </li>
+        <li class="hlc reveal">
+          <span class="hlc__no" aria-hidden="true">02</span>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23258f86'/%3E%3C/svg%3E" width="800" height="600" alt="写真：やちむんや琉球ガラスが並ぶ作り手の市のテント">
+          <div class="hlc__body">
+            <span class="hlc__tag">MAKERS MARKET</span>
+            <h3>沖縄の作り手が集まる市</h3>
+            <p>やちむん、琉球ガラス、紅型の布小物、手作りアクセサリー。作り手さんと直接おしゃべりしながら、お気に入りのひとつを見つけてください。</p>
+            <ul class="hlc__chips"><li>やちむん</li><li>琉球ガラス</li><li>紅型</li><li>ワークショップ</li></ul>
+          </div>
+        </li>
+        <li class="hlc reveal">
+          <span class="hlc__no" aria-hidden="true">03</span>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23a3356a'/%3E%3C/svg%3E" width="800" height="600" alt="写真：ライトに照らされた野外ステージで演奏するバンドと観客">
+          <div class="hlc__body">
+            <span class="hlc__tag">NIGHT STAGE</span>
+            <h3>星空の下の、夜のステージ</h3>
+            <p>エイサーの演舞からはじまり、地元アーティストのライブ、最後はみんなで踊るカチャーシーまで。広場の真ん中で、夜がいちばん盛り上がる時間です。</p>
+            <ul class="hlc__chips"><li>エイサー</li><li>ライブ</li><li>カチャーシー</li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="timetable" aria-labelledby="tt-title">
+    <div class="wrap tt-wrap">
+      <div class="heading reveal">
+        <span class="heading__en">TIMETABLE</span>
+        <h2 id="tt-title">タイムテーブル</h2>
+        <p>屋台と作り手の市は、開場から終了まで楽しめます。ステージの出演者は日によって変わります。</p>
+      </div>
+      <div class="reveal">
+        <div class="tabs" role="tablist" aria-label="開催日を選ぶ">
+          <button class="tab" role="tab" id="tab-1" aria-controls="day-1" aria-selected="true">3/20<small>（土）</small></button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="day-2" aria-selected="false" tabindex="-1">3/21<small>（日）</small></button>
+        </div>
+        <div role="tabpanel" id="day-1" aria-labelledby="tab-1">
+          <ol class="tt">
+            <li><time>17:00</time><span class="dot"></span><div class="ev"><span class="cat cat--all">全体</span><strong>開場・屋台オープン</strong><span>ちょうちんの点灯とともにスタート</span></div></li>
+            <li class="is-market"><time>17:30</time><span class="dot"></span><div class="ev"><span class="cat cat--market">作り手の市</span><strong>やちむん絵付けワークショップ</strong><span>〜19:30／当日受付・先着30名</span></div></li>
+            <li class="is-stage"><time>18:00</time><span class="dot"></span><div class="ev"><span class="cat cat--stage">ステージ</span><strong>オープニング エイサー演舞</strong><span>地元の青年会による力強い演舞</span></div></li>
+            <li class="is-stage"><time>19:00</time><span class="dot"></span><div class="ev"><span class="cat cat--stage">ステージ</span><strong>三線と島うたのライブ</strong><span>夕暮れにしみる島うたをゆったりと</span></div></li>
+            <li class="is-stage"><time>20:15</time><span class="dot"></span><div class="ev"><span class="cat cat--stage">ステージ</span><strong>ナイトライブ「よるのおと」</strong><span>沖縄のバンド3組が出演</span></div></li>
+            <li class="is-stage"><time>21:30</time><span class="dot"></span><div class="ev"><span class="cat cat--stage">ステージ</span><strong>みんなでカチャーシー</strong><span>会場みんなで踊ってフィナーレ</span></div></li>
+            <li><time>22:00</time><span class="dot"></span><div class="ev"><span class="cat cat--all">全体</span><strong>終了</strong><span>おやすみなさい、また明日！</span></div></li>
+          </ol>
+        </div>
+        <div role="tabpanel" id="day-2" aria-labelledby="tab-2" hidden>
+          <ol class="tt">
+            <li><time>17:00</time><span class="dot"></span><div class="ev"><span class="cat cat--all">全体</span><strong>開場・屋台オープン</strong><span>2日目もちょうちん点灯からスタート</span></div></li>
+            <li class="is-market"><time>17:30</time><span class="dot"></span><div class="ev"><span class="cat cat--market">作り手の市</span><strong>琉球ガラスのアクセサリーづくり</strong><span>〜19:30／当日受付・先着30名</span></div></li>
+            <li class="is-stage"><time>18:00</time><span class="dot"></span><div class="ev"><span class="cat cat--stage">ステージ</span><strong>こども獅子舞とエイサー</strong><span>市内のこどもたちが登場</span></div></li>
+            <li class="is-stage"><time>19:00</time><span class="dot"></span><div class="ev"><span class="cat cat--stage">ステージ</span><strong>ダンスパフォーマンス</strong><span>地元ダンスチームのショーケース</span></div></li>
+            <li class="is-stage"><time>20:15</time><span class="dot"></span><div class="ev"><span class="cat cat--stage">ステージ</span><strong>スペシャルライブ</strong><span>夜市のためのスペシャルセッション</span></div></li>
+            <li class="is-stage"><time>21:30</time><span class="dot"></span><div class="ev"><span class="cat cat--stage">ステージ</span><strong>グランドフィナーレ カチャーシー</strong><span>2日間の締めくくりを全員で</span></div></li>
+            <li><time>22:00</time><span class="dot"></span><div class="ev"><span class="cat cat--all">全体</span><strong>終了</strong><span>また来年、夜市で会いましょう！</span></div></li>
+          </ol>
+        </div>
+        <p class="tt-note">※出演者・時間は変更になる場合があります。最新情報は当日の会場掲示でご確認ください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="tickets" aria-labelledby="tk-title">
+    <div class="wrap">
+      <div class="heading heading--center reveal">
+        <span class="heading__en">TICKETS</span>
+        <h2 id="tk-title">入場券</h2>
+        <p>入場券は各日、会場の入口で販売します。屋台での飲食代は別途かかります。</p>
+      </div>
+      <div class="tickets">
+        <article class="ticket reveal">
+          <div class="ticket__main">
+            <span class="ticket__label">ADMISSION</span>
+            <h3>一般（中学生以上）</h3>
+            <div class="ticket__price">500<small>円</small></div>
+            <p>1日券・当日入場時に購入／再入場OK</p>
+          </div>
+          <div class="ticket__stub" aria-hidden="true">夜市 2027</div>
+        </article>
+        <article class="ticket ticket--free reveal">
+          <div class="ticket__main">
+            <span class="ticket__label">KIDS</span>
+            <h3>小学生以下</h3>
+            <div class="ticket__price">無料</div>
+            <p>保護者の方と一緒にご入場ください</p>
+          </div>
+          <div class="ticket__stub" aria-hidden="true">夜市 2027</div>
+        </article>
+      </div>
+      <ul class="ticket-info reveal">
+        <li><b>お支払い</b>現金・QRコード決済が使えます</li>
+        <li><b>再入場</b>当日中は手首のリボンを見せれば何度でも</li>
+        <li><b>雨の場合</b>小雨決行。荒天時は前日18時までにお知らせ</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="access" aria-labelledby="ac-title">
+    <div class="wrap">
+      <div class="heading reveal">
+        <span class="heading__en">ACCESS</span>
+        <h2 id="ac-title">アクセス</h2>
+        <p>会場に一般向けの駐車場はありません。公共交通機関やシャトルバスをご利用ください。</p>
+      </div>
+      <div class="access">
+        <div class="map reveal" role="img" aria-label="地図：ゆいレール浦添前田駅と、徒歩およびシャトルバスで向かう会場の位置関係のイラスト">
+          <svg viewBox="0 0 500 400" aria-hidden="true">
+            <rect width="500" height="400" fill="#1d1849"/>
+            <g fill="#241e58"><rect x="20" y="20" width="180" height="140" rx="16"/><rect x="230" y="20" width="250" height="140" rx="16"/><rect x="20" y="200" width="180" height="180" rx="16"/></g>
+            <path d="M0 180h500M215 0v400" stroke="#2d2669" stroke-width="22"/>
+            <path d="M0 90 C 140 90 180 120 260 120 S 420 70 500 70" fill="none" stroke="#36d6c3" stroke-width="8" opacity=".8"/>
+            <text x="490" y="58" fill="#36d6c3" font-size="12" text-anchor="end" font-family="sans-serif" font-weight="700">ゆいレール</text>
+            <rect x="60" y="74" width="120" height="32" rx="16" fill="#36d6c3"/>
+            <text x="120" y="95" fill="#16123a" font-size="13" text-anchor="middle" font-family="sans-serif" font-weight="800">浦添前田駅</text>
+            <path d="M120 106 V180 H215 V290 H300" fill="none" stroke="#ffd23f" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <rect x="240" y="210" width="240" height="170" rx="22" fill="#ff5c8a" opacity=".18"/>
+            <rect x="240" y="210" width="240" height="170" rx="22" fill="none" stroke="#ff5c8a" stroke-width="3"/>
+            <g fill="#ffd23f"><circle cx="280" cy="236" r="5"/><circle cx="320" cy="242" r="5"/><circle cx="360" cy="236" r="5"/><circle cx="400" cy="242" r="5"/><circle cx="440" cy="236" r="5"/></g>
+            <text x="360" y="300" fill="#fff8ec" font-size="18" text-anchor="middle" font-family="sans-serif" font-weight="900">会場</text>
+            <text x="360" y="324" fill="#d9d3f2" font-size="12" text-anchor="middle" font-family="sans-serif">まちなか広場</text>
+            <rect x="110" y="262" width="88" height="26" rx="13" fill="#16123a" stroke="#ffd23f" stroke-width="2"/>
+            <text x="154" y="280" fill="#ffd23f" font-size="12" text-anchor="middle" font-family="sans-serif" font-weight="700">徒歩 約15分</text>
+          </svg>
+        </div>
+        <div class="reveal">
+          <p class="venue"><small>会場</small><strong>浦添市 まちなか広場</strong><span>沖縄県浦添市（架空の会場です）</span></p>
+          <ul class="routes">
+            <li class="route">
+              <span class="route__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h14M8 21l2-4M16 21l-2-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <div><h3>ゆいレールで</h3><p>「浦添前田駅」から徒歩 約15分。駅から会場まで、ちょうちんの道しるべがあります。</p></div>
+            </li>
+            <li class="route">
+              <span class="route__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 11h18" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="16.5" cy="19.5" r="1.5" fill="currentColor"/></svg></span>
+              <div><h3>無料シャトルバスで</h3><p>浦添前田駅前から16:30〜22:30のあいだ、約15分おきに運行します。</p></div>
+            </li>
+            <li class="route">
+              <span class="route__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <div><h3>お車でのご来場はご遠慮ください</h3><p>会場周辺に駐車場はありません。送迎の方は、指定の乗り降り場をご利用ください。</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="org-title">
+    <div class="wrap">
+      <div class="org reveal">
+        <div>
+          <span class="heading__en">ORGANIZER</span>
+          <h2 id="org-title">主催・お問い合わせ</h2>
+          <dl>
+            <dt>主催</dt><dd>うらそえ夜市実行委員会（架空）</dd>
+            <dt>お問い合わせ</dt><dd>098-000-0000（平日 10:00〜17:00）</dd>
+            <dt>出店のご相談</dt><dd>2027年1月31日まで受付</dd>
+          </dl>
+        </div>
+        <a class="btn" href="#top">お問い合わせフォーム</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 40 64" aria-hidden="true"><use href="#lantern" fill="#ffd23f"/></svg>うらそえ夜市 2027</a>
+    <p class="fiction">※「うらそえ夜市 2027」はデザインサンプルのための架空のイベントです。実際には開催されません。</p>
+    <p><small>&copy; 2026 Urasoe Yoichi Executive Committee</small></p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    var header = document.querySelector('.header');
+    function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 24); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // countdown to 2027-03-20 17:00 JST
+    var target = Date.UTC(2027, 2, 20, 8, 0, 0);
+    var box = document.getElementById('countdown');
+    var u = {}; box.querySelectorAll('[data-u]').forEach(function (el) { u[el.dataset.u] = el; });
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function tick() {
+      var diff = Math.max(0, target - Date.now());
+      var s = Math.floor(diff / 1000);
+      u.d.textContent = Math.floor(s / 86400);
+      u.h.textContent = pad(Math.floor(s % 86400 / 3600));
+      u.m.textContent = pad(Math.floor(s % 3600 / 60));
+      u.s.textContent = pad(s % 60);
+    }
+    tick(); setInterval(tick, 1000);
+
+    // tabs
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          select(n); n.focus(); e.preventDefault();
+        }
+      });
+    });
+
+    var els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    } else { els.forEach(function (el) { el.classList.add('is-in'); }); }
+  })();
+</script>
+</body>
+</html>

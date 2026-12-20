@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="bold-mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クモ労務｜30人までの会社の、勤怠と給与のクラウドソフト</title>
+<meta name="description" content="クモ労務は、従業員30人までの会社のための勤怠・給与クラウドソフトです。スマホ打刻、給与の自動計算、明細のオンライン配布。30日間無料でお試しいただけます。（架空のサービスです）">
+<style>
+/* ===== web-design-jp tokens.css（そのまま） ===== */
+/*
+ * web-design-jp の土台トークン。
+ * 数値は優れた日本語サイト（MVP 161件）の分布から決めた（references/numbers.md）。
+ * <html data-taste="quiet-mono | bold-mono | quiet-color | bold-color"> でテイストを切り替える。
+ * 色（--accent など）はブランドに合わせて上書きしてよい。余白と文字の比率は下限を割らないこと。
+ */
+
+:root {
+  /* ---- 本文：差が出なかった「最低線」。どのテイストでも共通 ---- */
+  --font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-latin: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body-size: 16px;          /* 優れたサイトの中央値 15px、範囲 14〜16px */
+  --body-leading: 1.8;        /* 範囲 1.6〜1.9 */
+  --body-tracking: 0.04em;    /* 範囲 0〜0.05em */
+  --measure: 30em;            /* 本文1行は30字前後まで（中央値28字、75%点35字） */
+
+  /* ---- 色：テイストで上書き ---- */
+  --bg: #ffffff;
+  --bg-alt: #f5f5f3;
+  --text: #1a1a1a;            /* 本文コントラストは 4.5:1 以上（中央値 14:1） */
+  --text-muted: #5c5c5c;
+  --line: #e2e2e0;
+  --accent: #1a1a1a;
+  --on-accent: #ffffff;
+
+  /* ---- 見出し：ジャンプ率（本文の何倍か） ---- */
+  --h1-ratio: 4;              /* 主見出し。優れたサイトの中央値 4.3、下限 2.5 */
+  --h2-ratio: 2;
+  --h3-ratio: 1.25;
+  --h1: clamp(calc(var(--body-size) * 2.75), 7vw, calc(var(--body-size) * var(--h1-ratio)));
+  --h2: clamp(calc(var(--body-size) * 1.6), 3.6vw, calc(var(--body-size) * var(--h2-ratio)));
+  --h3: calc(var(--body-size) * var(--h3-ratio));
+  --heading-leading: 1.3;
+  --heading-weight: 700;
+
+  /* ---- 余白：近接とリズム。3段階を使い分ける ---- */
+  --space-s: 48px;            /* 同じ話題の中の区切り */
+  --space-m: 80px;            /* 通常のセクションの上下（範囲 40〜111px、中央値 66px） */
+  --space-l: 144px;           /* 章の切り替わり・最初と最後 */
+  --gutter: 24px;             /* スマホの左右余白（優れたサイトは約21px、普通は15px） */
+  --content: 720px;           /* 本文段の最大幅（中央値 700px、普通 898px） */
+  --wide: 1120px;             /* 写真・カード並びの最大幅 */
+
+  --radius: 999px;            /* ボタンは丸ボタン型が最多（43%） */
+  --radius-card: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --body-size: 15px;
+    --h1-ratio: 3;            /* スマホの中央値 2.9、範囲 2.1〜4.4 */
+    --h2-ratio: 1.7;
+    --space-s: 32px;
+    --space-m: 56px;          /* 範囲 33〜81px、中央値 49px */
+    --space-l: 96px;
+  }
+}
+
+/* ---- テイスト ---- */
+/* 静かなモノトーン：色を抑え、見出し・余白は控えめ。落ち着き・誠実 */
+[data-taste="quiet-mono"] {
+  --h1-ratio: 3;
+  --space-m: 64px;
+  --space-l: 112px;
+  --heading-weight: 600;
+  --bg-alt: #f6f5f2;
+}
+
+/* 大胆なモノトーン：色を抑え、大きな見出し・広い余白・動き。洗練・先進的 */
+[data-taste="bold-mono"] {
+  --h1-ratio: 7;
+  --h2-ratio: 2.6;
+  --h1: clamp(calc(var(--body-size) * 3), 9vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 96px;
+  --space-l: 160px;
+  --heading-leading: 1.15;
+  --bg-alt: #111111;
+}
+
+/* 色で見せる標準型：色・写真を効かせ、見出し・余白は標準。親しみ・にぎわい */
+[data-taste="quiet-color"] {
+  --h1-ratio: 3.25;
+  --space-m: 72px;
+  --space-l: 120px;
+  --accent: #e8452c;
+  --bg-alt: #fff4e8;
+  --radius-card: 16px;
+}
+
+/* 色も表現も大胆：色・大きな見出し・余白・動きを全部効かせる。華やか・遊び心 */
+[data-taste="bold-color"] {
+  --h1-ratio: 6;
+  --h2-ratio: 2.4;
+  --h1: clamp(calc(var(--body-size) * 3), 8.5vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 80px;
+  --space-l: 128px;
+  --heading-leading: 1.2;
+  --accent: #2f5bea;
+  --bg-alt: #eef2ff;
+  --radius-card: 24px;
+}
+
+@media (max-width: 767px) {
+  [data-taste="quiet-mono"] { --h1-ratio: 2.6; --space-m: 48px; --space-l: 80px; }
+  [data-taste="bold-mono"] { --h1-ratio: 4; --space-m: 56px; --space-l: 96px; }
+  [data-taste="quiet-color"] { --h1-ratio: 2.75; --space-m: 52px; --space-l: 88px; }
+  [data-taste="bold-color"] { --h1-ratio: 3.75; --space-m: 48px; --space-l: 88px; }
+}
+
+/* ---- 土台のスタイル ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  letter-spacing: var(--body-tracking);
+  font-feature-settings: "palt" 0;
+  text-align: left;               /* 本文は左揃え。中央揃えは .center を付けた見出し・キャッチ・ボタンだけ */
+}
+h1, h2, h3 {
+  line-height: var(--heading-leading); font-weight: var(--heading-weight); letter-spacing: 0.02em; margin: 0;
+  word-break: auto-phrase;        /* 日本語の見出しを文節で折り返す（「給与 / も、」のような泣き別れを防ぐ） */
+  text-wrap: balance;
+}
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+p { margin: 0; max-width: var(--measure); }
+p + p { margin-top: 1em; }
+img { display: block; max-width: 100%; height: auto; }
+/* ファーストビュー：全面の写真に見出しを重ねる型。優れたサイトは最初の画面を写真・映像で埋めている */
+.hero-cover { position: relative; min-height: min(100svh, 860px); display: grid; align-items: end; color: #fff; isolation: isolate; }
+.hero-cover > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+.hero-cover .eyebrow { color: rgba(255,255,255,.85); }
+/* 写真の枠。src を実際の写真に差し替える。写真が無いうちは単色のSVGを入れておく */
+.ph { width: 100%; height: 100%; object-fit: cover; background: var(--bg-alt); }
+a { color: inherit; transition: color 0.3s var(--ease), opacity 0.3s var(--ease); }
+a:hover { opacity: 0.7; }
+/* 押せるもの・カードには小さな動きを付ける（優れたサイトはトランジション付きの要素が約2倍） */
+.card, .button, details, summary { transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.3s var(--ease), opacity 0.3s var(--ease); }
+
+.section { padding-block: var(--space-m); }
+.section--lead, .section--chapter { padding-block: var(--space-l); }
+.section--tight { padding-block: var(--space-s); }
+.section--alt { background: var(--bg-alt); }
+.container { width: min(100% - var(--gutter) * 2, var(--wide)); margin-inline: auto; }
+.prose { max-width: var(--content); }
+.stack > * + * { margin-top: var(--space-s); }
+.center { text-align: center; }
+.eyebrow { font-family: var(--font-latin); font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+
+.button {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 0.9em 2em; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent);
+  text-decoration: none; font-weight: 700; letter-spacing: 0.06em;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-taste^="bold"] .reveal { animation: reveal 0.9s var(--ease) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}
+
+/* ===== ここからクモ労務のページ固有 ===== */
+:root {
+  --text: #111111;
+  --text-muted: #555555;      /* 白地で 7.5:1 */
+  --line: #dddddd;
+  --accent: #111111;
+  --soft: #f3f3f1;            /* 白と黒の間に挟む淡い灰の面 */
+}
+.latin { font-family: var(--font-latin); letter-spacing: 0; }
+
+/* 黒地の章 */
+.section--alt { color: #ffffff; --text-muted: #a6a6a6; --line: #333333; }
+.section--soft { background: var(--soft); }
+
+/* ボタン */
+.button--light { background: #ffffff; color: #111111; }
+.button--small { padding: 0.6em 1.4em; font-size: 0.875rem; }
+.button .arrow { font-family: var(--font-latin); transition: transform 0.4s var(--ease); }
+.button:hover .arrow { transform: translateX(4px); }
+
+/* ヘッダー */
+.site-header { position: absolute; inset: 0 0 auto 0; z-index: 10; color: #fff; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.125rem; letter-spacing: 0.08em; }
+.logo svg { width: 28px; height: 28px; flex: none; }
+.header-right { display: flex; align-items: center; gap: 40px; }
+.nav { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+.nav a { text-decoration: none; }
+
+/* ファーストビュー：見出しは全幅、横に写真を並べない */
+.hero-cover::before { background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.15) 70%), linear-gradient(to bottom, rgba(0,0,0,.4), rgba(0,0,0,0) 25%); }
+.hero-cover .container { padding-block: 160px 80px; }
+.hero-cover h1 { margin-top: 24px; font-weight: 700; letter-spacing: 0; }
+.hero-cover h1 .latin { letter-spacing: -0.02em; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; margin-top: 48px; }
+.hero-foot p { color: rgba(255,255,255,.9); }
+.hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.hero-cta small { font-size: 0.8125rem; color: rgba(255,255,255,.8); }
+
+/* 見出しの組 */
+.section-head { margin-bottom: var(--space-s); }
+.section-head .eyebrow { margin: 0 0 16px; }
+.section-head h2 + p { margin-top: 32px; }
+
+/* 解決すること */
+.solve-figure { margin: var(--space-s) 0 0; }
+.solve-figure .ph { aspect-ratio: 16 / 9; border-radius: var(--radius-card); }
+.solve-figure figcaption { margin-top: 12px; font-size: 0.8125rem; color: var(--text-muted); }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: var(--space-s) 0 0; padding: 0; list-style: none; }
+.flow li { border-top: 1px solid var(--text); padding-top: 20px; }
+.flow .latin { display: block; font-size: 0.8125rem; color: var(--text-muted); letter-spacing: 0.12em; }
+.flow strong { display: block; margin-top: 8px; font-size: 1.125rem; }
+.flow span:last-child { display: block; margin-top: 8px; font-size: 0.9375rem; color: var(--text-muted); }
+
+/* 悩み */
+.worries { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 64px; list-style: none; margin: 0; padding: 0; }
+.worries li { display: grid; grid-template-columns: 3.5em 1fr; gap: 16px; padding: 32px 0; border-top: 1px solid var(--line); }
+.worries .latin { font-size: 0.875rem; color: var(--text-muted); padding-top: 4px; }
+.worries strong { display: block; font-size: 1.25rem; line-height: 1.5; }
+.worries p { margin-top: 8px; color: var(--text-muted); font-size: 0.9375rem; }
+.worries-answer { margin-top: var(--space-s); font-size: 1.25rem; font-weight: 700; line-height: 1.6; }
+
+/* 特長 */
+.features { display: grid; gap: var(--space-m); }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.feature:nth-child(even) .feature-media { order: 2; }
+.feature-media .ph { aspect-ratio: 4 / 3; border-radius: var(--radius-card); }
+.feature .num { display: block; font-family: var(--font-latin); font-size: 4rem; line-height: 1; font-weight: 300; letter-spacing: -0.02em; color: var(--text); }
+.feature h3 { margin-top: 24px; font-size: 1.75rem; line-height: 1.4; }
+.feature p { margin-top: 20px; color: var(--text-muted); }
+.feature ul { margin: 20px 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.feature ul li { padding: 10px 0; border-top: 1px solid var(--line); }
+.feature ul li::before { content: "—"; margin-right: 0.6em; color: var(--text-muted); }
+
+/* 利用者の声 */
+.voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0; }
+.voice { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; background: #fff; border-radius: var(--radius-card); padding: 32px; }
+.voice blockquote { margin: 0; }
+.voice blockquote p { font-size: 1rem; }
+.voice blockquote p:first-child { font-weight: 700; font-size: 1.125rem; line-height: 1.6; }
+.voice:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+.voice figcaption { display: flex; align-items: center; gap: 16px; font-size: 0.875rem; }
+.voice figcaption .ph { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+.voice figcaption span { display: block; color: var(--text-muted); font-size: 0.8125rem; }
+.note { margin-top: 24px; font-size: 0.8125rem; color: var(--text-muted); }
+
+/* 料金 */
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 960px; }
+.plan { border: 1px solid #111; border-radius: var(--radius-card); padding: 40px; display: flex; flex-direction: column; }
+.plan--featured { background: #111; color: #fff; --text-muted: #a6a6a6; --line: #333; }
+.plan-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.plan-name h3 { font-size: 1.5rem; }
+.plan-badge { font-size: 0.75rem; letter-spacing: 0.08em; border: 1px solid currentColor; border-radius: var(--radius); padding: 2px 12px; }
+.plan .lead { margin-top: 12px; color: var(--text-muted); font-size: 0.9375rem; }
+.price { margin: 32px 0 0; display: flex; align-items: baseline; gap: 8px; }
+.price .latin { font-size: 4rem; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.price .unit { font-size: 1rem; }
+.price-sub { margin-top: 8px; font-size: 0.875rem; color: var(--text-muted); }
+.plan ul { margin: 32px 0 0; padding: 0; list-style: none; font-size: 0.9375rem; flex: 1; }
+.plan li { padding: 12px 0; border-top: 1px solid var(--line); }
+.plan li::before { content: "✓"; margin-right: 0.7em; }
+.plan .button { margin-top: 32px; justify-content: center; }
+.plan:not(.plan--featured) .button { background: #111; color: #fff; }
+
+/* よくある質問 */
+.faq { max-width: var(--content); border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 2em 1fr 24px; gap: 8px; align-items: baseline; padding: 28px 0; font-weight: 700; font-size: 1.0625rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .q { font-family: var(--font-latin); color: var(--text-muted); }
+.faq summary .icon { position: relative; width: 16px; height: 16px; align-self: center; }
+.faq summary .icon::before, .faq summary .icon::after { content: ""; position: absolute; inset: 7px 0 auto 0; height: 2px; background: currentColor; transition: transform 0.4s var(--ease); }
+.faq summary .icon::after { transform: rotate(90deg); }
+.faq details[open] summary .icon::after { transform: rotate(0deg); }
+.faq summary:hover { opacity: 0.7; }
+.faq .answer { padding: 0 0 28px calc(2em + 8px); color: var(--text-muted); }
+
+/* 最後の行動ボタン */
+.final h2 { font-size: var(--h1); line-height: 1.15; }
+.final p { margin: 40px auto 0; }
+.final .button { margin-top: 48px; font-size: 1.0625rem; padding: 1.1em 2.6em; }
+.final small { display: block; margin-top: 16px; color: var(--text-muted); font-size: 0.8125rem; }
+
+/* フッター */
+.site-footer { background: #000; color: #bdbdbd; padding-block: 64px 40px; font-size: 0.875rem; }
+.site-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+.site-footer .logo { color: #fff; }
+.site-footer .nav { flex-wrap: wrap; gap: 12px 28px; }
+.fiction { flex-basis: 100%; max-width: none; border-top: 1px solid #2a2a2a; padding-top: 24px; font-size: 0.8125rem; color: #a6a6a6; }
+
+@media (max-width: 1023px) {
+  .site-header .nav { display: none; }
+  .voices { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .site-header .container { padding-block: 16px; }
+  .hero-cover .container { padding-block: 120px 48px; }
+  .hero-foot { margin-top: 32px; }
+  .flow, .worries, .plans { grid-template-columns: 1fr; }
+  .flow { gap: 24px; }
+  .worries li { padding: 24px 0; grid-template-columns: 2.5em 1fr; }
+  .feature { grid-template-columns: 1fr; gap: 24px; }
+  .feature:nth-child(even) .feature-media { order: 0; }
+  .feature .num { font-size: 3rem; }
+  .feature h3 { font-size: 1.375rem; margin-top: 16px; }
+  .voice { padding: 24px; }
+  .plan { padding: 28px 24px; }
+  .price .latin { font-size: 3.25rem; }
+  .faq summary { padding: 22px 0; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="クモ労務 トップへ">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 1v26M1 14h26M4.8 4.8l18.4 18.4M23.2 4.8 4.8 23.2" stroke="currentColor" stroke-width="1"/><circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      クモ労務
+    </a>
+    <div class="header-right">
+      <nav aria-label="メインメニュー">
+        <ul class="nav">
+          <li><a href="#features">特長</a></li>
+          <li><a href="#voices">利用者の声</a></li>
+          <li><a href="#price">料金</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+        </ul>
+      </nav>
+      <a class="button button--light button--small" href="#start">無料で試す</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero-cover" aria-labelledby="hero-title">
+    <img class="ph" alt="小さな工務店の事務所で、作業着のスタッフがスマホで出勤を打刻している様子（差し替え用の写真）"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23474747'/%3E%3C/svg%3E">
+    <div class="container">
+      <p class="eyebrow">Attendance &amp; Payroll Cloud for small teams</p>
+      <h1 id="hero-title"><span class="latin">30</span>人の会社の<br>勤怠と給与を、<br>ひとつに。</h1>
+      <div class="hero-foot">
+        <p>クモ労務は、従業員30人までの会社のための勤怠・給与クラウドソフトです。打刻から給与計算、明細の配布まで、ひとつの画面で終わります。</p>
+        <div class="hero-cta">
+          <a class="button button--light" href="#start">30日間無料で試す <span class="arrow" aria-hidden="true">→</span></a>
+          <small>無料期間中はすべての機能が使えます</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--lead" aria-labelledby="solve-title">
+    <div class="container">
+      <div class="prose reveal">
+        <p class="eyebrow">What we solve</p>
+        <h2 id="solve-title">打刻から明細まで、<br>手作業をなくす。</h2>
+        <p style="margin-top:32px">紙のタイムカードを集め、表計算ソフトに打ち直し、給与を計算して、明細を印刷して手渡す。小さな会社ほど、この作業を社長や経理担当の一人が抱えています。クモ労務は、その流れをまるごとクラウドに置き換えます。</p>
+      </div>
+      <ol class="flow reveal">
+        <li><span class="latin">STEP 01</span><strong>スマホで打刻</strong><span>出勤・退勤・休憩を、その場で記録</span></li>
+        <li><span class="latin">STEP 02</span><strong>給与を自動で計算</strong><span>残業代や控除まで、締め日に確定</span></li>
+        <li><span class="latin">STEP 03</span><strong>明細をオンラインで配布</strong><span>従業員はスマホでいつでも確認</span></li>
+      </ol>
+      <figure class="solve-figure reveal">
+        <img class="ph" alt="クモ労務の管理画面。今月の勤怠一覧と、給与計算の状況が並ぶ（差し替え用の画面画像）"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e4e4e2'/%3E%3C/svg%3E">
+        <figcaption>管理画面のイメージ。勤怠の確認から給与の確定まで、この画面で進みます。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--chapter section--alt" aria-labelledby="worry-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Problems</p>
+        <h2 id="worry-title">こんなこと、<br>ありませんか。</h2>
+      </div>
+      <ul class="worries">
+        <li class="reveal"><span class="latin">01</span><div><strong>月末になると、タイムカードの集計で一日がつぶれる</strong><p>手書きの修正や押し忘れを一枚ずつ確かめるのに、毎月数時間かかっている。</p></div></li>
+        <li class="reveal"><span class="latin">02</span><div><strong>残業代の計算が合っているか、いつも不安</strong><p>深夜や休日の割増、法改正への対応を、表計算ソフトの式に頼っている。</p></div></li>
+        <li class="reveal"><span class="latin">03</span><div><strong>現場に直行する人の出退勤が分からない</strong><p>事務所にいないスタッフは、自己申告をあとから聞き取るしかない。</p></div></li>
+        <li class="reveal"><span class="latin">04</span><div><strong>給与明細の印刷と手渡しに手間がかかる</strong><p>封筒に入れて配るだけで半日。休みの人には郵送もしている。</p></div></li>
+      </ul>
+      <p class="worries-answer reveal">クモ労務なら、この4つをまとめて解決できます。</p>
+    </div>
+  </section>
+
+  <section class="section section--lead" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">3つの特長</h2>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <div class="feature-media">
+            <img class="ph" alt="スマホの打刻画面。大きな「出勤」ボタンと現在時刻（差し替え用の画面画像）"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23d6d6d4'/%3E%3C/svg%3E">
+          </div>
+          <div>
+            <span class="num">01</span>
+            <h3>スマホ打刻</h3>
+            <p>従業員は自分のスマホから、ボタンひとつで出勤・退勤を記録できます。アプリの用意はいりません。現場への直行・直帰も、その場で打刻できます。</p>
+            <ul>
+              <li>位置情報つきの打刻で、不正を防止</li>
+              <li>押し忘れはスマホに通知</li>
+              <li>共用のタブレット打刻にも対応</li>
+            </ul>
+          </div>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-media">
+            <img class="ph" alt="給与計算の画面。従業員ごとの支給額と控除額の一覧（差し替え用の画面画像）"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23cacac8'/%3E%3C/svg%3E">
+          </div>
+          <div>
+            <span class="num">02</span>
+            <h3>給与の自動計算</h3>
+            <p>打刻の記録から、残業代・深夜手当・社会保険料・所得税までを自動で計算します。締め日に内容を確かめて、確定ボタンを押すだけです。</p>
+            <ul>
+              <li>法改正や保険料率の変更は自動で反映</li>
+              <li>時給・日給・月給が混ざっても計算できる</li>
+              <li>振込用のデータもそのまま出力</li>
+            </ul>
+          </div>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-media">
+            <img class="ph" alt="スマホに届いた給与明細の画面（差し替え用の画面画像）"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23bebebc'/%3E%3C/svg%3E">
+          </div>
+          <div>
+            <span class="num">03</span>
+            <h3>明細のオンライン配布</h3>
+            <p>給与を確定すると、従業員のスマホに明細が届きます。印刷も封入も手渡しも、もういりません。過去の明細や源泉徴収票も、いつでも見返せます。</p>
+            <ul>
+              <li>紙の明細を希望する人には印刷用データも</li>
+              <li>閲覧したかどうかを管理画面で確認</li>
+              <li>明細は暗号化して安全に保管</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="voices" aria-labelledby="voices-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Voices</p>
+        <h2 id="voices-title">利用者の声</h2>
+      </div>
+      <ul class="voices">
+        <li class="reveal">
+          <figure class="voice card">
+            <blockquote>
+              <p>月末の集計が、丸一日から1時間になりました。</p>
+              <p>現場に直行するスタッフが多く、出退勤の把握が一番の悩みでした。今は全員がスマホで打刻するので、事務所で待つ必要がありません。</p>
+            </blockquote>
+            <figcaption>
+              <img class="ph" alt="利用者の顔写真（差し替え用）" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23c4c4c2'/%3E%3C/svg%3E">
+              <div>代表取締役<span>工務店・従業員12人</span></div>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <figure class="voice card">
+            <blockquote>
+              <p>残業代の計算を、もう疑わなくていい。</p>
+              <p>以前は表計算ソフトの式が合っているか毎月不安でした。割増の計算が自動になり、確認するだけで済むようになりました。</p>
+            </blockquote>
+            <figcaption>
+              <img class="ph" alt="利用者の顔写真（差し替え用）" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23b8b8b6'/%3E%3C/svg%3E">
+              <div>経理担当<span>飲食店3店舗・従業員28人</span></div>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <figure class="voice card">
+            <blockquote>
+              <p>明細の封入作業がなくなりました。</p>
+              <p>パートさんが多く、休みの人に明細を郵送するのが手間でした。今はスマホに届くので、問い合わせも減りました。</p>
+            </blockquote>
+            <figcaption>
+              <img class="ph" alt="利用者の顔写真（差し替え用）" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23acacaa'/%3E%3C/svg%3E">
+              <div>総務担当<span>介護事業所・従業員19人</span></div>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+      <p class="note">※ 掲載している声は、架空のサービスのための架空のものです。</p>
+    </div>
+  </section>
+
+  <section class="section section--chapter" id="price" aria-labelledby="price-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="price-title">料金</h2>
+        <p>使う人数の分だけの、シンプルな月額料金です。初期費用はかかりません。どちらのプランも30日間無料で試せます。</p>
+      </div>
+      <div class="plans">
+        <article class="plan card reveal">
+          <div class="plan-name"><h3>勤怠プラン</h3></div>
+          <p class="lead">まずは打刻と勤怠の集計から始めたい会社に。</p>
+          <p class="price"><span class="latin">300</span><span class="unit">円</span></p>
+          <p class="price-sub">1人あたり／月（税別）</p>
+          <ul>
+            <li>スマホ打刻・タブレット打刻</li>
+            <li>勤怠の自動集計・有給休暇の管理</li>
+            <li>シフト表の作成</li>
+            <li>メールでのサポート</li>
+          </ul>
+          <a class="button" href="#start">30日間無料で試す</a>
+        </article>
+        <article class="plan plan--featured card reveal">
+          <div class="plan-name"><h3>勤怠＋給与プラン</h3><span class="plan-badge">おすすめ</span></div>
+          <p class="lead">勤怠から給与、明細の配布まで、まとめて任せたい会社に。</p>
+          <p class="price"><span class="latin">600</span><span class="unit">円</span></p>
+          <p class="price-sub">1人あたり／月（税別）</p>
+          <ul>
+            <li>勤怠プランのすべての機能</li>
+            <li>給与・賞与の自動計算</li>
+            <li>明細・源泉徴収票のオンライン配布</li>
+            <li>電話とチャットでのサポート</li>
+          </ul>
+          <a class="button button--light" href="#start">30日間無料で試す</a>
+        </article>
+      </div>
+      <p class="note">例：従業員10人で勤怠＋給与プランを使う場合、月6,000円（税別）です。従業員30人までの会社がご利用いただけます。</p>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">よくある質問</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary><span class="q">Q.</span>無料期間が終わると、自動でお金がかかりますか？<span class="icon" aria-hidden="true"></span></summary>
+          <p class="answer">いいえ。無料期間が終わる前にメールでお知らせし、有料プランへの申し込みをされた場合だけ料金が発生します。申し込まなければ、そのまま利用が止まります。</p>
+        </details>
+        <details>
+          <summary><span class="q">Q.</span>従業員がスマホを持っていない場合は？<span class="icon" aria-hidden="true"></span></summary>
+          <p class="answer">事務所や店舗に共用のタブレットやパソコンを置き、そこから打刻できます。スマホでの打刻と組み合わせて使うこともできます。</p>
+        </details>
+        <details>
+          <summary><span class="q">Q.</span>いま使っている表計算ソフトのデータは移せますか？<span class="icon" aria-hidden="true"></span></summary>
+          <p class="answer">従業員の名簿や給与の設定は、CSVファイルで読み込めます。読み込み方が分からない場合は、サポートが手順をご案内します。</p>
+        </details>
+        <details>
+          <summary><span class="q">Q.</span>途中でプランを変えられますか？<span class="icon" aria-hidden="true"></span></summary>
+          <p class="answer">はい。管理画面からいつでも変更でき、翌月分の料金から切り替わります。勤怠プランから始めて、あとで給与計算を加える会社も多くあります。</p>
+        </details>
+        <details>
+          <summary><span class="q">Q.</span>従業員が30人を超えたらどうなりますか？<span class="icon" aria-hidden="true"></span></summary>
+          <p class="answer">クモ労務は30人までの会社に合わせて作っています。人数が増える見込みがある場合は、早めにご相談ください。データの書き出しなど、移行のお手伝いをします。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--lead section--alt final" id="start" aria-labelledby="start-title">
+    <div class="container center reveal">
+      <h2 id="start-title">まずは<span class="latin">30</span>日間、<br>無料で。</h2>
+      <p>メールアドレスだけで、すぐ始められます。</p>
+      <a class="button button--light" href="#start">30日間無料で試す <span class="arrow" aria-hidden="true">→</span></a>
+      <small>初期費用 0円　／　いつでも解約できます</small>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 1v26M1 14h26M4.8 4.8l18.4 18.4M23.2 4.8 4.8 23.2" stroke="currentColor" stroke-width="1"/><circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      クモ労務
+    </a>
+    <nav aria-label="フッターメニュー">
+      <ul class="nav">
+        <li><a href="#features">特長</a></li>
+        <li><a href="#voices">利用者の声</a></li>
+        <li><a href="#price">料金</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+    </nav>
+    <p class="fiction">「クモ労務」は、このページのために作った架空のサービスです。料金・機能・利用者の声もすべて架空のものです。<br><span class="latin">© Kumo Roumu (fictional)</span></p>
+  </div>
+</footer>
+
+</body>
+</html>

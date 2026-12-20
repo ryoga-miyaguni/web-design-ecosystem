@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="bold-color">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>うらそえ夜市 2027｜3月20日・21日 17:00〜22:00 浦添市の広場で開催</title>
+<meta name="description" content="2027年3月20日（土）・21日（日）17:00〜22:00、浦添市の広場で「うらそえ夜市 2027」を開催。屋台60店、作り手の市、夜のステージ。入場券は一般500円、小学生以下無料。（架空のイベントです）">
+<style>
+/* ===== web-design-jp tokens.css（そのまま） ===== */
+/*
+ * web-design-jp の土台トークン。
+ * 数値は優れた日本語サイト（MVP 161件）の分布から決めた（references/numbers.md）。
+ * <html data-taste="quiet-mono | bold-mono | quiet-color | bold-color"> でテイストを切り替える。
+ * 色（--accent など）はブランドに合わせて上書きしてよい。余白と文字の比率は下限を割らないこと。
+ */
+
+:root {
+  /* ---- 本文：差が出なかった「最低線」。どのテイストでも共通 ---- */
+  --font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-latin: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body-size: 16px;          /* 優れたサイトの中央値 15px、範囲 14〜16px */
+  --body-leading: 1.8;        /* 範囲 1.6〜1.9 */
+  --body-tracking: 0.04em;    /* 範囲 0〜0.05em */
+  --measure: 30em;            /* 本文1行は30字前後まで（中央値28字、75%点35字） */
+
+  /* ---- 色：テイストで上書き ---- */
+  --bg: #ffffff;
+  --bg-alt: #f5f5f3;
+  --text: #1a1a1a;            /* 本文コントラストは 4.5:1 以上（中央値 14:1） */
+  --text-muted: #5c5c5c;
+  --line: #e2e2e0;
+  --accent: #1a1a1a;
+  --on-accent: #ffffff;
+
+  /* ---- 見出し：ジャンプ率（本文の何倍か） ---- */
+  --h1-ratio: 4;              /* 主見出し。優れたサイトの中央値 4.3、下限 2.5 */
+  --h2-ratio: 2;
+  --h3-ratio: 1.25;
+  --h1: clamp(calc(var(--body-size) * 2.75), 7vw, calc(var(--body-size) * var(--h1-ratio)));
+  --h2: clamp(calc(var(--body-size) * 1.6), 3.6vw, calc(var(--body-size) * var(--h2-ratio)));
+  --h3: calc(var(--body-size) * var(--h3-ratio));
+  --heading-leading: 1.3;
+  --heading-weight: 700;
+
+  /* ---- 余白：近接とリズム。3段階を使い分ける ---- */
+  --space-s: 48px;            /* 同じ話題の中の区切り */
+  --space-m: 80px;            /* 通常のセクションの上下（範囲 40〜111px、中央値 66px） */
+  --space-l: 144px;           /* 章の切り替わり・最初と最後 */
+  --gutter: 24px;             /* スマホの左右余白（優れたサイトは約21px、普通は15px） */
+  --content: 720px;           /* 本文段の最大幅（中央値 700px、普通 898px） */
+  --wide: 1120px;             /* 写真・カード並びの最大幅 */
+
+  --radius: 999px;            /* ボタンは丸ボタン型が最多（43%） */
+  --radius-card: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --body-size: 15px;
+    --h1-ratio: 3;            /* スマホの中央値 2.9、範囲 2.1〜4.4 */
+    --h2-ratio: 1.7;
+    --space-s: 32px;
+    --space-m: 56px;          /* 範囲 33〜81px、中央値 49px */
+    --space-l: 96px;
+  }
+}
+
+/* ---- テイスト ---- */
+/* 静かなモノトーン：色を抑え、見出し・余白は控えめ。落ち着き・誠実 */
+[data-taste="quiet-mono"] {
+  --h1-ratio: 3;
+  --space-m: 64px;
+  --space-l: 112px;
+  --heading-weight: 600;
+  --bg-alt: #f6f5f2;
+}
+
+/* 大胆なモノトーン：色を抑え、大きな見出し・広い余白・動き。洗練・先進的 */
+[data-taste="bold-mono"] {
+  --h1-ratio: 7;
+  --h2-ratio: 2.6;
+  --h1: clamp(calc(var(--body-size) * 3), 9vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 96px;
+  --space-l: 160px;
+  --heading-leading: 1.15;
+  --bg-alt: #111111;
+}
+
+/* 色で見せる標準型：色・写真を効かせ、見出し・余白は標準。親しみ・にぎわい */
+[data-taste="quiet-color"] {
+  --h1-ratio: 3.25;
+  --space-m: 72px;
+  --space-l: 120px;
+  --accent: #e8452c;
+  --bg-alt: #fff4e8;
+  --radius-card: 16px;
+}
+
+/* 色も表現も大胆：色・大きな見出し・余白・動きを全部効かせる。華やか・遊び心 */
+[data-taste="bold-color"] {
+  --h1-ratio: 6;
+  --h2-ratio: 2.4;
+  --h1: clamp(calc(var(--body-size) * 3), 8.5vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 80px;
+  --space-l: 128px;
+  --heading-leading: 1.2;
+  --accent: #2f5bea;
+  --bg-alt: #eef2ff;
+  --radius-card: 24px;
+}
+
+@media (max-width: 767px) {
+  [data-taste="quiet-mono"] { --h1-ratio: 2.6; --space-m: 48px; --space-l: 80px; }
+  [data-taste="bold-mono"] { --h1-ratio: 4; --space-m: 56px; --space-l: 96px; }
+  [data-taste="quiet-color"] { --h1-ratio: 2.75; --space-m: 52px; --space-l: 88px; }
+  [data-taste="bold-color"] { --h1-ratio: 3.75; --space-m: 48px; --space-l: 88px; }
+}
+
+/* ---- 土台のスタイル ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  letter-spacing: var(--body-tracking);
+  font-feature-settings: "palt" 0;
+  text-align: left;               /* 本文は左揃え。中央揃えは .center を付けた見出し・キャッチ・ボタンだけ */
+}
+h1, h2, h3 {
+  line-height: var(--heading-leading); font-weight: var(--heading-weight); letter-spacing: 0.02em; margin: 0;
+  word-break: auto-phrase;        /* 日本語の見出しを文節で折り返す（「給与 / も、」のような泣き別れを防ぐ） */
+  text-wrap: balance;
+}
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+p { margin: 0; max-width: var(--measure); }
+p + p { margin-top: 1em; }
+img { display: block; max-width: 100%; height: auto; }
+/* ファーストビュー：全面の写真に見出しを重ねる型。優れたサイトは最初の画面を写真・映像で埋めている */
+.hero-cover { position: relative; min-height: min(100svh, 860px); display: grid; align-items: end; color: #fff; isolation: isolate; }
+.hero-cover > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+.hero-cover .eyebrow { color: rgba(255,255,255,.85); }
+/* 写真の枠。src を実際の写真に差し替える。写真が無いうちは単色のSVGを入れておく */
+.ph { width: 100%; height: 100%; object-fit: cover; background: var(--bg-alt); }
+a { color: inherit; transition: color 0.3s var(--ease), opacity 0.3s var(--ease); }
+a:hover { opacity: 0.7; }
+/* 押せるもの・カードには小さな動きを付ける（優れたサイトはトランジション付きの要素が約2倍） */
+.card, .button, details, summary { transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.3s var(--ease), opacity 0.3s var(--ease); }
+
+.section { padding-block: var(--space-m); }
+.section--lead, .section--chapter { padding-block: var(--space-l); }
+.section--tight { padding-block: var(--space-s); }
+.section--alt { background: var(--bg-alt); }
+.container { width: min(100% - var(--gutter) * 2, var(--wide)); margin-inline: auto; }
+.prose { max-width: var(--content); }
+.stack > * + * { margin-top: var(--space-s); }
+.center { text-align: center; }
+.eyebrow { font-family: var(--font-latin); font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+
+.button {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 0.9em 2em; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent);
+  text-decoration: none; font-weight: 700; letter-spacing: 0.06em;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-taste^="bold"] .reveal { animation: reveal 0.9s var(--ease) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}
+
+/* ===== ここから「うらそえ夜市 2027」のページ固有 ===== */
+[data-taste="bold-color"] {
+  --accent: #c42a6a;          /* 提灯の紅。白文字とのコントラスト 5.4:1 */
+  --accent-ink: #a81f58;      /* 白地の文字に使う紅（6.9:1） */
+  --night: #1c1f4a;           /* 夜の藍。白文字と 15:1 */
+  --lantern: #ffc845;         /* 灯りの黄。藍の上の文字飾りに（藍と 10:1） */
+  --bg-alt: #fdecf3;          /* 淡い桃の色面 */
+  --bg-yellow: #fff6d8;       /* 淡い黄の色面 */
+  --text: #1d1b2e;
+  --text-muted: #57536a;      /* 白地で 7.6:1、淡い桃の上で 6.7:1 */
+  --line: #ead9e1;
+}
+.latin { font-family: var(--font-latin); letter-spacing: 0; }
+
+/* ヘッダー */
+.site-header { position: absolute; inset: 0 0 auto 0; z-index: 10; color: #fff; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.125rem; letter-spacing: 0.06em; }
+.logo svg { width: 30px; height: 30px; flex: none; }
+.header-right { display: flex; align-items: center; gap: 32px; }
+.nav { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; font-weight: 600; }
+.nav a { text-decoration: none; }
+.button--small { padding: 0.6em 1.4em; font-size: 0.875rem; }
+.button--outline { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.button--outline:hover { background: rgba(255,255,255,.12); }
+.button--lantern { background: var(--lantern); color: var(--night); }
+
+/* ファーストビュー */
+.hero-cover { background: var(--night); }
+.hero-cover::before { background: linear-gradient(to top, rgba(20,16,50,.85), rgba(20,16,50,.1) 70%), linear-gradient(to bottom, rgba(20,16,50,.5), rgba(20,16,50,0) 25%); }
+.hero-cover .container { padding-block: 140px 72px; }
+.hero-cover .eyebrow { color: var(--lantern); font-weight: 700; }
+.hero-cover h1 { margin-top: 16px; font-weight: 800; letter-spacing: 0.01em; }
+.hero-cover h1 .latin { color: var(--lantern); letter-spacing: -0.02em; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 56px; margin-top: 40px; }
+.hero-date { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-latin); font-weight: 800; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.01em; }
+.hero-date .dow { font-family: var(--font-sans); font-size: 0.4em; font-weight: 700; background: #fff; color: var(--night); border-radius: var(--radius); padding: 4px 10px; letter-spacing: 0.04em; transform: translateY(-0.3em); }
+.hero-date .dash { font-weight: 400; opacity: .8; }
+.hero-facts { margin: 0; padding: 0; list-style: none; font-size: 1rem; line-height: 1.7; }
+.hero-facts .latin { font-weight: 700; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 40px; }
+
+/* 提灯の飾り（意味を持たない装飾） */
+.lanterns { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.lanterns::before { content: ""; position: absolute; left: -5%; right: -5%; top: 132px; height: 120px; border-top: 2px solid rgba(255,255,255,.35); border-radius: 50%; }
+.lanterns span { position: absolute; top: 140px; width: 34px; height: 46px; border-radius: 45%; background: var(--c, var(--lantern)); box-shadow: 0 0 32px 6px color-mix(in srgb, var(--c, var(--lantern)) 55%, transparent); transform-origin: 50% -20px; }
+.lanterns span::before { content: ""; position: absolute; left: 50%; top: -12px; width: 2px; height: 12px; background: rgba(255,255,255,.5); }
+.lanterns span:nth-child(1) { left: 8%;  top: 158px; --c: #ff6f9f; }
+.lanterns span:nth-child(2) { left: 24%; top: 176px; }
+.lanterns span:nth-child(3) { left: 42%; top: 184px; --c: #ff8a4c; }
+.lanterns span:nth-child(4) { left: 60%; top: 182px; --c: #ff6f9f; }
+.lanterns span:nth-child(5) { left: 77%; top: 172px; }
+.lanterns span:nth-child(6) { left: 92%; top: 154px; --c: #ff8a4c; }
+@media (prefers-reduced-motion: no-preference) {
+  .lanterns span { animation: sway 4s ease-in-out infinite alternate; }
+  .lanterns span:nth-child(even) { animation-duration: 5s; animation-delay: -1.5s; }
+  @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+}
+
+/* 見出しの組 */
+.section-head { margin-bottom: var(--space-s); }
+.section-head .eyebrow { margin: 0 0 12px; color: var(--accent-ink); font-weight: 700; }
+.section-head h2 + p { margin-top: 24px; }
+
+/* 概要 */
+.about { display: grid; grid-template-columns: 7fr 5fr; gap: 72px; align-items: start; }
+.about .prose > p { margin-top: 24px; }
+.facts { margin: 0; background: var(--bg-yellow); border-radius: var(--radius-card); padding: 40px; display: grid; gap: 20px; }
+.facts div { display: grid; grid-template-columns: 5em 1fr; gap: 16px; align-items: baseline; padding-bottom: 20px; border-bottom: 1px dashed #e3cf8e; }
+.facts div:last-child { padding-bottom: 0; border-bottom: 0; }
+.facts dt { font-size: 0.875rem; font-weight: 700; color: var(--accent-ink); }
+.facts dd { margin: 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; color: var(--text-muted); font-size: 0.8125rem; }
+.big-num { font-family: var(--font-latin); font-size: 2.25rem; font-weight: 800; line-height: 1; color: var(--accent-ink); margin-right: 4px; }
+
+/* 見どころ */
+.highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; margin: 0; padding: 0; }
+.highlight { background: #fff; border-radius: var(--radius-card); overflow: hidden; height: 100%; }
+.highlight:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 20px 40px rgba(196, 42, 106, .16); }
+.highlights li:nth-child(2) .highlight:hover { transform: translateY(-6px) rotate(0.6deg); }
+.highlight .ph { aspect-ratio: 4 / 3; border-radius: 0; }
+.highlight-body { padding: 28px 32px 36px; }
+.highlight .num { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-top: -60px; position: relative; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--font-latin); font-weight: 800; font-size: 1.25rem; box-shadow: 0 0 0 6px #fff; }
+.highlight h3 { margin-top: 16px; font-size: 1.5rem; }
+.highlight .sub { margin-top: 4px; font-size: 0.875rem; font-weight: 700; color: var(--accent-ink); }
+.highlight p:not(.sub) { margin-top: 16px; font-size: 0.9375rem; }
+
+/* タイムテーブル：藍の章 */
+.section--night { background: var(--night); color: #fff; }
+.section--night .section-head .eyebrow { color: var(--lantern); }
+.section--night .section-head p { color: #dcdcf0; }
+.days { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.day { background: rgba(255,255,255,.06); border-radius: var(--radius-card); padding: 36px 40px; }
+.day h3 { display: flex; align-items: baseline; gap: 12px; font-size: 1.25rem; }
+.day h3 .latin { font-size: 2.5rem; font-weight: 800; color: var(--lantern); line-height: 1; }
+.timetable { list-style: none; margin: 24px 0 0; padding: 0; }
+.timetable li { display: grid; grid-template-columns: 4.2em 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.14); }
+.timetable time { font-family: var(--font-latin); font-weight: 700; color: var(--lantern); }
+.timetable strong { display: block; font-weight: 700; }
+.timetable .place { display: inline-block; margin-top: 6px; font-size: 0.75rem; font-weight: 700; border-radius: var(--radius); padding: 1px 10px; background: rgba(255,255,255,.14); }
+.timetable .place--stage { background: var(--accent); }
+.tt-note { margin-top: 32px; font-size: 0.875rem; color: #dcdcf0; }
+
+/* 入場券 */
+.tickets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 920px; }
+.ticket { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; border-radius: var(--radius-card); padding: 36px 40px; background: var(--accent); color: #fff; }
+.ticket--free { background: var(--night); }
+.ticket::before, .ticket::after { content: ""; position: absolute; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: var(--bg); }
+.ticket::before { left: -14px; }
+.ticket::after { right: -14px; }
+.ticket h3 { font-size: 1.25rem; }
+.ticket p { margin-top: 6px; font-size: 0.875rem; color: rgba(255,255,255,.9); }
+.ticket .price { font-family: var(--font-latin); font-size: 3.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; padding-left: 24px; border-left: 2px dashed rgba(255,255,255,.5); }
+.ticket .price small { font-family: var(--font-sans); font-size: 1rem; margin-left: 4px; }
+.ticket--free .price { color: var(--lantern); font-family: var(--font-sans); font-size: 2.5rem; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: var(--space-s) 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; border-top: 3px solid var(--accent); padding-top: 20px; }
+.steps li::before { content: "STEP " counter(step); display: block; font-family: var(--font-latin); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; color: var(--accent-ink); }
+.steps strong { display: block; margin-top: 8px; font-size: 1.125rem; }
+.steps p { margin-top: 8px; font-size: 0.9375rem; color: var(--text-muted); }
+
+/* アクセス */
+.section--yellow { background: var(--bg-yellow); }
+.access { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; }
+.access .map { margin: 0; }
+.access .map .ph { aspect-ratio: 4 / 3; border-radius: var(--radius-card); }
+.access .map figcaption { margin-top: 12px; font-size: 0.875rem; color: var(--text-muted); }
+.info-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.info-table th, .info-table td { text-align: left; vertical-align: top; padding: 18px 0; border-bottom: 1px solid #ecd9a0; }
+.info-table th { width: 6.5em; padding-right: 16px; color: var(--accent-ink); font-weight: 700; }
+.info-table td small { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.8125rem; }
+.alert { margin-top: 24px; background: #fff; border-radius: 16px; padding: 18px 22px; font-size: 0.9375rem; max-width: none; }
+.alert strong { color: var(--accent-ink); }
+
+/* 主催・締め */
+.closing { background: var(--night); color: #fff; overflow: hidden; }
+.closing-catch { font-size: var(--h1); font-weight: 800; line-height: 1.2; }
+.closing-catch .latin { color: var(--lantern); }
+.closing .lead-date span { display: inline-block; margin-inline: 0.5em; }
+.closing .lead-date { margin: 32px auto 0; font-family: var(--font-latin); font-weight: 700; font-size: 1.25rem; color: #fff; }
+.closing .button { margin-top: 40px; }
+.organizer { margin: var(--space-l) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 1px solid rgba(255,255,255,.2); padding-top: var(--space-s); text-align: left; }
+.organizer dt { font-size: 0.8125rem; font-weight: 700; color: var(--lantern); letter-spacing: 0.08em; }
+.organizer dd { margin: 8px 0 0; }
+.organizer dd small { display: block; color: #cfcfe6; font-size: 0.8125rem; }
+
+/* フッター */
+.site-footer { background: #12143a; color: #cfcfe6; padding-block: 40px; font-size: 0.8125rem; }
+.site-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+.site-footer p { max-width: none; }
+
+@media (max-width: 1023px) {
+  .site-header .nav { display: none; }
+  .highlights { grid-template-columns: 1fr; max-width: 560px; }
+}
+@media (max-width: 767px) {
+  .site-header .container { padding-block: 14px; }
+  .logo { font-size: 1rem; }
+  .hero-cover .container { padding-block: 220px 48px; }
+  .hero-meta { margin-top: 28px; gap: 16px; }
+  .hero-actions { margin-top: 28px; }
+  .hero-actions .button { flex: 1 1 auto; justify-content: center; }
+  .lanterns::before { top: 84px; }
+  .lanterns span { width: 24px; height: 32px; }
+  .lanterns span:nth-child(1) { top: 104px; } .lanterns span:nth-child(2) { top: 118px; } .lanterns span:nth-child(3) { top: 124px; }
+  .lanterns span:nth-child(4) { top: 122px; } .lanterns span:nth-child(5) { top: 114px; } .lanterns span:nth-child(6) { top: 100px; }
+  .about, .access { grid-template-columns: 1fr; gap: 40px; }
+  .facts { padding: 28px 24px; }
+  .days, .tickets, .steps { grid-template-columns: 1fr; }
+  .day { padding: 28px 20px; }
+  .ticket { padding: 28px; gap: 16px; }
+  .ticket .price { font-size: 2.75rem; padding-left: 16px; }
+  .ticket--free .price { font-size: 2rem; }
+  .organizer { grid-template-columns: 1fr; gap: 24px; margin-top: var(--space-m); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="うらそえ夜市 2027 トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2v4" stroke="#fff" stroke-width="2"/><rect x="7" y="6" width="16" height="3" rx="1.5" fill="#fff"/><ellipse cx="15" cy="17" rx="9" ry="8" fill="#ffc845"/><path d="M8 14h14M7 18h16M8 22h14" stroke="#c42a6a" stroke-width="1.4"/><rect x="9" y="25" width="12" height="3" rx="1.5" fill="#fff"/></svg>
+      うらそえ夜市 <span class="latin">2027</span>
+    </a>
+    <div class="header-right">
+      <nav aria-label="メインメニュー">
+        <ul class="nav">
+          <li><a href="#about">概要</a></li>
+          <li><a href="#highlights">見どころ</a></li>
+          <li><a href="#timetable">タイムテーブル</a></li>
+          <li><a href="#access">アクセス</a></li>
+        </ul>
+      </nav>
+      <a class="button button--small" href="#ticket">入場券</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero-cover" aria-labelledby="hero-title">
+    <img class="ph" alt="夜の広場に提灯が連なり、屋台の明かりの下に人が集まるにぎわい（差し替え用の写真）"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%233a2f6b'/%3E%3C/svg%3E">
+    <div class="lanterns" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="container">
+      <p class="eyebrow">Urasoe Night Market 2027</p>
+      <h1 id="hero-title">うらそえ<br>夜市 <span class="latin">2027</span></h1>
+      <div class="hero-meta">
+        <p class="hero-date"><span>3.20</span><span class="dow">土</span><span class="dash">–</span><span>21</span><span class="dow">日</span></p>
+        <ul class="hero-facts">
+          <li><span class="latin">17:00–22:00</span>　浦添市 まちなか広場</li>
+          <li>屋台 <span class="latin">60</span> 店／入場 一般 <span class="latin">500</span> 円・小学生以下無料</li>
+        </ul>
+      </div>
+      <div class="hero-actions">
+        <a class="button" href="#ticket">入場券について</a>
+        <a class="button button--outline" href="#access">会場へのアクセス</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--lead" id="about" aria-labelledby="about-title">
+    <div class="container about">
+      <div class="prose reveal">
+        <p class="eyebrow" style="color:var(--accent-ink);font-weight:700">About</p>
+        <h2 id="about-title" style="margin-top:12px">60の屋台が、<br>夜の広場に灯る。</h2>
+        <p>春の入り口の土曜と日曜、浦添の広場がふた晩だけの夜市になります。沖縄そばや串焼き、島の果物のかき氷まで、市内外から集まった60の屋台がずらりと並びます。</p>
+        <p>広場の一角には、器や布小物をつくる作り手の市が。日が暮れたら、ステージからエイサーや島唄が聞こえてきます。食べて、選んで、聴いて。家族でも、仕事帰りにひとりでも、ふらりと立ち寄ってください。</p>
+      </div>
+      <dl class="facts reveal">
+        <div><dt>日程</dt><dd>2027年3月20日（土）・21日（日）</dd></div>
+        <div><dt>時間</dt><dd>17:00〜22:00<small>屋台のラストオーダーは21:30</small></dd></div>
+        <div><dt>会場</dt><dd>浦添市 まちなか広場<small>雨天決行・荒天中止</small></dd></div>
+        <div><dt>屋台</dt><dd><span class="big-num">60</span>店</dd></div>
+        <div><dt>入場券</dt><dd>一般 500円／小学生以下 無料</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--chapter section--alt" id="highlights" aria-labelledby="highlights-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Highlights</p>
+        <h2 id="highlights-title">3つの見どころ</h2>
+      </div>
+      <ul class="highlights">
+        <li class="reveal">
+          <article class="highlight card">
+            <img class="ph" alt="湯気の立つ屋台で、沖縄そばを手渡す店主（差し替え用の写真）"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23f2a96b'/%3E%3C/svg%3E">
+            <div class="highlight-body">
+              <span class="num">01</span>
+              <h3>屋台</h3>
+              <p class="sub">60店が並ぶ、食べ歩きの夜</p>
+              <p>沖縄そば、ソーキの串焼き、てびち、島野菜の天ぷら、マンゴーのかき氷。浦添の人気店から、夜市だけの限定メニューまで。</p>
+            </div>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="highlight card">
+            <img class="ph" alt="やちむんの器と紅型の布小物が並ぶ作り手のテント（差し替え用の写真）"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23e98bb0'/%3E%3C/svg%3E">
+            <div class="highlight-body">
+              <span class="num">02</span>
+              <h3>作り手の市</h3>
+              <p class="sub">器、布、木工。手しごとに出会う</p>
+              <p>やちむんの器や紅型の小物、木のカトラリーなど、県内の作り手が自分の作品を並べます。作った人と話しながら選べるのが夜市ならでは。</p>
+            </div>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="highlight card">
+            <img class="ph" alt="ライトに照らされた夜のステージで踊るエイサー（差し替え用の写真）"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23857bd1'/%3E%3C/svg%3E">
+            <div class="highlight-body">
+              <span class="num">03</span>
+              <h3>夜のステージ</h3>
+              <p class="sub">エイサー、島唄、ライブ</p>
+              <p>地域の青年会のエイサーで幕を開け、三線の島唄、バンドのライブへ。最後は会場みんなでカチャーシーを踊って締めくくります。</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--night" id="timetable" aria-labelledby="timetable-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Timetable</p>
+        <h2 id="timetable-title">タイムテーブル</h2>
+        <p>屋台は両日とも17:00から21:30まで。ステージの内容は日ごとに変わります。</p>
+      </div>
+      <div class="days">
+        <article class="day reveal">
+          <h3><span class="latin">3.20</span>土曜日</h3>
+          <ol class="timetable">
+            <li><time>17:00</time><div><strong>開場・屋台オープン</strong><span class="place">広場全体</span></div></li>
+            <li><time>17:30</time><div><strong>作り手の市 オープン</strong><span class="place">東側テント</span></div></li>
+            <li><time>18:30</time><div><strong>青年会のエイサー</strong><span class="place place--stage">ステージ</span></div></li>
+            <li><time>19:30</time><div><strong>三線と島唄のひととき</strong><span class="place place--stage">ステージ</span></div></li>
+            <li><time>20:30</time><div><strong>地元バンドのライブ</strong><span class="place place--stage">ステージ</span></div></li>
+            <li><time>21:30</time><div><strong>屋台ラストオーダー・作り手の市 終了</strong></div></li>
+            <li><time>22:00</time><div><strong>閉場</strong></div></li>
+          </ol>
+        </article>
+        <article class="day reveal">
+          <h3><span class="latin">3.21</span>日曜日</h3>
+          <ol class="timetable">
+            <li><time>17:00</time><div><strong>開場・屋台オープン</strong><span class="place">広場全体</span></div></li>
+            <li><time>17:30</time><div><strong>作り手の市 オープン</strong><span class="place">東側テント</span></div></li>
+            <li><time>18:00</time><div><strong>こども三線教室の発表</strong><span class="place place--stage">ステージ</span></div></li>
+            <li><time>19:00</time><div><strong>創作エイサー</strong><span class="place place--stage">ステージ</span></div></li>
+            <li><time>20:15</time><div><strong>島唄ライブ</strong><span class="place place--stage">ステージ</span></div></li>
+            <li><time>21:15</time><div><strong>みんなでカチャーシー</strong><span class="place place--stage">ステージ</span></div></li>
+            <li><time>22:00</time><div><strong>閉場</strong></div></li>
+          </ol>
+        </article>
+      </div>
+      <p class="tt-note">※ 出演の順番や時間は、当日の進み具合で変わることがあります。</p>
+    </div>
+  </section>
+
+  <section class="section" id="ticket" aria-labelledby="ticket-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Ticket</p>
+        <h2 id="ticket-title">入場券・参加方法</h2>
+        <p>入場券は当日、会場の入口で販売します。前売りはありません。両日とも同じ料金です。</p>
+      </div>
+      <div class="tickets">
+        <div class="ticket card reveal">
+          <div><h3>一般</h3><p>中学生以上</p></div>
+          <p class="price">500<small>円</small></p>
+        </div>
+        <div class="ticket ticket--free card reveal">
+          <div><h3>小学生以下</h3><p>保護者の方と一緒にご来場ください</p></div>
+          <p class="price">無料</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><strong>入口で入場券を買う</strong><p>会場の北側と南側、2か所の入口で販売します。現金のほか、電子マネーも使えます。</p></li>
+        <li class="reveal"><strong>リストバンドを付ける</strong><p>入場券と引き換えにリストバンドをお渡しします。その日のうちなら再入場できます。</p></li>
+        <li class="reveal"><strong>屋台は各店でお支払い</strong><p>飲食や買い物の代金は、それぞれの屋台・作り手のテントでお支払いください。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--yellow" id="access" aria-labelledby="access-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Access</p>
+        <h2 id="access-title">アクセス</h2>
+      </div>
+      <div class="access">
+        <div class="reveal">
+          <table class="info-table">
+            <tbody>
+              <tr><th scope="row">会場</th><td>浦添市 まちなか広場<small>沖縄県浦添市（会場名・所在地は架空です）</small></td></tr>
+              <tr><th scope="row">モノレール</th><td>ゆいレール 浦添前田駅から徒歩約15分</td></tr>
+              <tr><th scope="row">バス</th><td>「まちなか広場前」バス停から徒歩1分<small>当日は臨時便が増えます</small></td></tr>
+              <tr><th scope="row">お車</th><td>会場に駐車場はありません</td></tr>
+            </tbody>
+          </table>
+          <p class="alert"><strong>公共交通機関でお越しください。</strong>会場周辺は17:00から交通規制があり、近くの駐車場も大変混み合います。</p>
+        </div>
+        <figure class="map reveal">
+          <img class="ph" alt="浦添前田駅から会場の広場までの道順と、2か所の入口を示した地図（差し替え用の画像）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23f3dfa0'/%3E%3C/svg%3E">
+          <figcaption>入口は北側と南側の2か所です。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--lead closing" aria-labelledby="closing-title">
+    <div class="container">
+      <div class="center reveal">
+        <h2 id="closing-title" class="closing-catch">3月の夜、<br>広場で会おう。</h2>
+        <p class="lead-date"><span>2027.3.20 SAT – 21 SUN</span> <span>17:00–22:00</span></p>
+        <a class="button button--lantern" href="#ticket">入場券について見る</a>
+      </div>
+      <dl class="organizer reveal">
+        <div><dt>主催</dt><dd>うらそえ夜市実行委員会<small>地域の商店会と有志でつくる実行委員会です</small></dd></div>
+        <div><dt>お問い合わせ</dt><dd>info@example.com<small>平日 10:00〜17:00 にお返事します</small></dd></div>
+        <div><dt>出店について</dt><dd>2027年の出店受付は終了しました<small>次回の募集は、このページでお知らせします</small></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>「うらそえ夜市 2027」は、このページのために作った架空のイベントです。会場・出演・主催もすべて架空のものです。</p>
+    <p class="latin">© Urasoe Night Market Committee (fictional)</p>
+  </div>
+</footer>
+
+</body>
+</html>

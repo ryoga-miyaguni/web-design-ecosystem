@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クモ労務｜30人までの会社のための勤怠・給与クラウド</title>
+<meta name="description" content="クモ労務は、従業員30人までの会社向けの勤怠・給与クラウドソフトです。スマホ打刻、給与の自動計算、明細のオンライン配布。30日間無料でお試しいただけます。（架空のサービスです）">
+<style>
+  :root {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --ink: #0d1326;
+    --ink-2: #454c63;
+    --ink-3: #7b8197;
+    --line: #e3e6ef;
+    --primary: #3a4bf2;
+    --primary-deep: #2533c7;
+    --sky: #2fb6e9;
+    --mint: #18b58a;
+    --warn: #f0623c;
+    --grad: linear-gradient(120deg, #3a4bf2 0%, #5a63f6 45%, #2fb6e9 100%);
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "YuGothic", "Noto Sans JP", "Meiryo", system-ui, sans-serif;
+    --num: "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, var(--font);
+    --wrap: 1160px;
+    --gutter: clamp(20px, 5vw, 56px);
+    --radius: 20px;
+    --shadow: 0 1px 2px rgba(13,19,38,.04), 0 12px 32px -12px rgba(13,19,38,.14);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.8; letter-spacing: .02em; line-break: strict; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid rgba(58,75,242,.5); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+  .nowrap { white-space: nowrap; }
+  .sp-only { display: none; }
+  @media (max-width: 560px) { .sp-only { display: inline; } }
+  h1, h2, h3 { text-wrap: balance; }
+
+  /* buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer;
+    font: inherit; font-weight: 700; font-size: 15px; letter-spacing: .04em; text-decoration: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn--primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px -8px rgba(58,75,242,.7); }
+  .btn--primary:hover { background: var(--primary-deep); transform: translateY(-1px); box-shadow: 0 12px 24px -8px rgba(58,75,242,.75); }
+  .btn--ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
+  .btn--white { background: #fff; color: var(--primary-deep); }
+  .btn--white:hover { transform: translateY(-1px); }
+  .btn--lg { min-height: 60px; padding: 0 36px; font-size: 17px; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* header */
+  .header { position: sticky; top: 0; z-index: 40; background: rgba(247,248,251,.8); backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .header.is-scrolled { border-bottom-color: var(--line); }
+  .header__inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: .06em; }
+  .logo svg { width: 30px; height: 30px; }
+  .nav { display: flex; align-items: center; gap: 32px; }
+  .nav a:not(.btn) { text-decoration: none; font-size: 14px; color: var(--ink-2); font-weight: 600; }
+  .nav a:not(.btn):hover { color: var(--primary); }
+  .nav .btn { min-height: 42px; padding: 0 20px; font-size: 14px; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 112px) 0 clamp(72px, 9vw, 120px); }
+  .hero::before {
+    content: ""; position: absolute; inset: -30% -10% auto 40%; height: 900px; z-index: -1;
+    background: radial-gradient(closest-side, rgba(58,75,242,.16), transparent 70%), radial-gradient(closest-side at 70% 60%, rgba(47,182,233,.18), transparent 70%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; mask-image: linear-gradient(180deg, rgba(0,0,0,.5), transparent 70%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.5), transparent 70%);
+  }
+  .hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 5vw, 72px); align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .pill b { background: var(--grad); color: #fff; font-size: 11px; padding: 3px 10px; border-radius: 999px; letter-spacing: .06em; }
+  .hero h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.32; letter-spacing: .02em; font-weight: 800; margin: 24px 0 24px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero__lead { font-size: clamp(15px, 1.3vw, 18px); color: var(--ink-2); margin: 0 0 36px; max-width: 30em; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero__notes { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 24px 0 0; font-size: 13px; color: var(--ink-3); }
+  .hero__notes li { display: inline-flex; align-items: center; gap: 6px; }
+  .hero__notes svg { width: 16px; height: 16px; color: var(--mint); }
+
+  /* product mock */
+  .mock { position: relative; }
+  .mock__app { background: var(--surface); border-radius: 24px; box-shadow: 0 30px 80px -30px rgba(13,19,38,.35), 0 0 0 1px var(--line); padding: 20px; }
+  .mock__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .mock__dots { display: flex; gap: 6px; }
+  .mock__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .mock__tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+  .mock__tabs span { padding: 4px 12px; border-radius: 7px; color: var(--ink-3); }
+  .mock__tabs span.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .mock__kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: var(--bg); border-radius: 14px; padding: 12px 14px; }
+  .kpi small { display: block; font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .kpi strong { font-family: var(--num); font-size: 22px; font-weight: 700; letter-spacing: 0; }
+  .kpi strong span { font-size: 12px; margin-left: 2px; color: var(--ink-3); }
+  .mock__table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .mock__table th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 8px 6px; border-bottom: 1px solid var(--line); font-size: 11px; }
+  .mock__table td { padding: 10px 6px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .mock__table tr:last-child td { border-bottom: 0; }
+  .who { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .avatar { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #fff; font-weight: 700; flex: none; }
+  .status { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .status--ok { background: #e3f7f0; color: #0e8a68; }
+  .status--warn { background: #fff0ea; color: #c4421f; }
+  .mock__phone {
+    position: absolute; right: -24px; bottom: -48px; width: 172px; background: var(--ink); border-radius: 30px; padding: 10px;
+    box-shadow: 0 30px 60px -20px rgba(13,19,38,.5);
+  }
+  .mock__screen { background: linear-gradient(170deg, #1b2450, #0d1326); border-radius: 22px; padding: 22px 14px 16px; color: #fff; text-align: center; }
+  .mock__screen small { display: block; font-size: 10px; color: #a6b0d6; }
+  .mock__time { font-family: var(--num); font-size: 34px; font-weight: 700; letter-spacing: 0; line-height: 1.2; margin: 4px 0 2px; }
+  .mock__punch { margin: 16px auto 8px; width: 96px; height: 96px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font-weight: 800; font-size: 15px; box-shadow: 0 0 0 8px rgba(58,75,242,.25); }
+  .mock__toast { position: absolute; left: -32px; top: 46%; background: var(--surface); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow), 0 0 0 1px var(--line); display: flex; gap: 10px; align-items: center; font-size: 12.5px; font-weight: 600; }
+  .mock__toast i { width: 30px; height: 30px; border-radius: 10px; background: #e3f7f0; display: grid; place-items: center; color: var(--mint); }
+  .mock__toast i svg { width: 16px; height: 16px; }
+  .mock__toast small { display: block; color: var(--ink-3); font-weight: 500; font-size: 11px; }
+
+  /* sections */
+  .section { padding: clamp(80px, 10vw, 136px) 0; }
+  .section--white { background: var(--surface); }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .14em; color: var(--primary); margin-bottom: 14px; }
+  .sec-title { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.4; font-weight: 800; margin: 0 0 20px; letter-spacing: .02em; }
+  .sec-lead { color: var(--ink-2); max-width: 38em; margin: 0; font-size: 16.5px; }
+  .center { text-align: center; }
+  .center .sec-lead { margin: 0 auto; }
+
+  /* worries */
+  .worries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 56px 0 0; padding: 0; list-style: none; }
+  .worry { background: var(--surface); border-radius: var(--radius); padding: 28px 24px; box-shadow: 0 0 0 1px var(--line); position: relative; }
+  .worry__icon { width: 44px; height: 44px; border-radius: 14px; background: #fff0ea; color: var(--warn); display: grid; place-items: center; margin-bottom: 18px; }
+  .worry__icon svg { width: 22px; height: 22px; }
+  .worry h3 { font-size: 17px; line-height: 1.55; margin: 0 0 10px; }
+  .worry p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.75; }
+  .arrow-down { display: grid; place-items: center; margin: 48px 0; color: var(--primary); }
+  .arrow-down svg { width: 28px; height: 28px; }
+
+  /* solve */
+  .solve { background: var(--ink); color: #fff; border-radius: 32px; padding: clamp(40px, 6vw, 80px); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: center; position: relative; overflow: hidden; }
+  .solve::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; background: radial-gradient(closest-side, rgba(58,75,242,.55), transparent); }
+  .solve > * { position: relative; }
+  .solve .eyebrow { color: #8fa0ff; }
+  .solve .sec-title { color: #fff; }
+  .solve p { color: #c1c7dc; margin: 0; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .flow li { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 16px 20px; }
+  .flow__n { width: 48px; height: 48px; border-radius: 14px; background: var(--grad); display: grid; place-items: center; font-family: var(--num); font-weight: 800; font-size: 18px; }
+  .flow strong { display: block; font-size: 16px; }
+  .flow small { color: #a6b0d6; font-size: 13px; }
+  .flow em { font-style: normal; font-size: 12px; font-weight: 700; color: #7ee2c4; background: rgba(24,181,138,.15); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+
+  /* features */
+  .features { display: grid; gap: clamp(64px, 8vw, 112px); margin-top: 72px; }
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .feature:nth-child(even) .feature__visual { order: 2; }
+  .feature__num { font-family: var(--num); font-size: 14px; font-weight: 800; letter-spacing: .1em; color: var(--primary); display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .feature__num::after { content: ""; width: 40px; height: 2px; background: var(--grad); border-radius: 2px; }
+  .feature h3 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.45; margin: 0 0 18px; font-weight: 800; }
+  .feature p { color: var(--ink-2); margin: 0 0 24px; }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15px; font-weight: 600; }
+  .checks li { display: flex; gap: 10px; align-items: flex-start; }
+  .checks svg { width: 20px; height: 20px; flex: none; margin-top: 3px; color: var(--primary); }
+  .feature__visual { background: linear-gradient(160deg, #eef0ff, #e6f6fd); border-radius: 28px; padding: clamp(28px, 4vw, 48px); min-height: 360px; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .card { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow), 0 0 0 1px var(--line); padding: 20px; width: 100%; max-width: 380px; }
+  .card__head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+  .card__head small { color: var(--ink-3); font-weight: 600; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .row:last-child { border-bottom: 0; }
+  .row span:first-child { color: var(--ink-2); }
+  .row--total { border-top: 2px solid var(--ink); border-bottom: 0; margin-top: 6px; padding-top: 14px; font-weight: 800; font-size: 16px; }
+  .row--total span:first-child { color: var(--ink); }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 96px; margin: 8px 0 4px; }
+  .bars i { flex: 1; border-radius: 6px 6px 2px 2px; background: #dfe3ff; }
+  .bars i.on { background: var(--grad); }
+  .bars-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); }
+  .phones { display: flex; gap: 16px; align-items: flex-end; }
+  .phone { width: 150px; background: var(--ink); border-radius: 26px; padding: 8px; box-shadow: var(--shadow); }
+  .phone__screen { background: var(--surface); border-radius: 19px; padding: 16px 12px; min-height: 240px; font-size: 11px; }
+  .phone__screen b { display: block; font-size: 12px; margin-bottom: 10px; }
+  .slip { background: var(--bg); border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .slip span { color: var(--ink-3); }
+  .slip strong { font-family: var(--num); font-size: 13px; }
+  .slip--new { background: #eef0ff; box-shadow: inset 0 0 0 1px #c9cfff; }
+  .badge-new { font-size: 9px; background: var(--primary); color: #fff; padding: 1px 6px; border-radius: 999px; margin-left: 4px; font-weight: 700; }
+  .feature__visual .floating { position: absolute; background: var(--surface); border-radius: 12px; padding: 10px 14px; font-size: 12px; font-weight: 700; box-shadow: var(--shadow), 0 0 0 1px var(--line); display: flex; gap: 8px; align-items: center; }
+  .feature__visual .floating i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(24,181,138,.2); }
+
+  /* voices */
+  .voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .voice { background: var(--bg); border-radius: var(--radius); padding: 32px 28px; display: flex; flex-direction: column; }
+  .voice__metric { font-size: 13px; font-weight: 700; color: var(--primary); background: #eef0ff; padding: 4px 12px; border-radius: 999px; align-self: flex-start; margin-bottom: 18px; }
+  .voice blockquote { margin: 0 0 28px; font-size: 15.5px; line-height: 1.9; flex: 1; }
+  .voice figcaption { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .voice figcaption img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  .voice figcaption strong { display: block; font-size: 14px; }
+  .voice figcaption small { color: var(--ink-3); font-size: 12.5px; }
+
+  /* pricing */
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); justify-content: center; gap: 24px; margin-top: 56px; }
+  .plan { background: var(--surface); border-radius: 28px; padding: 40px 36px; box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; position: relative; }
+  .plan--rec { box-shadow: 0 0 0 2px var(--primary), 0 30px 60px -30px rgba(58,75,242,.45); }
+  .plan__rec { position: absolute; top: -14px; left: 36px; background: var(--grad); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 14px; border-radius: 999px; letter-spacing: .06em; }
+  .plan h3 { font-size: 20px; margin: 0 0 6px; }
+  .plan__for { color: var(--ink-3); font-size: 14px; margin: 0 0 24px; }
+  .price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+  .price strong { font-family: var(--num); font-size: 56px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  .price span { font-size: 15px; font-weight: 700; }
+  .price__note { font-size: 13px; color: var(--ink-3); margin: 0 0 28px; }
+  .plan .checks { margin-bottom: 32px; font-weight: 500; font-size: 14.5px; flex: 1; }
+  .checks .off { color: var(--ink-3); }
+  .checks .off svg { color: var(--line); }
+  .plan .btn { width: 100%; }
+
+  .calc { max-width: 904px; margin: 32px auto 0; background: var(--surface); border-radius: 20px; box-shadow: 0 0 0 1px var(--line); padding: 24px 32px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; align-items: center; }
+  .calc label { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .calc label output { font-family: var(--num); color: var(--primary); font-size: 18px; }
+  .calc input[type=range] { width: 100%; accent-color: var(--primary); }
+  .calc__res small { display: block; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .calc__res strong { font-family: var(--num); font-size: 26px; font-weight: 800; }
+  .calc__res strong span { font-size: 13px; margin-left: 2px; }
+
+  /* faq */
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; padding: 24px 48px 24px 0; position: relative; font-weight: 700; font-size: 16.5px; display: flex; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "Q"; font-family: var(--num); color: var(--primary); font-weight: 800; }
+  .faq summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 12px; height: 12px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: translateY(-75%) rotate(45deg); transition: transform .25s; }
+  .faq details[open] summary::after { transform: translateY(-25%) rotate(-135deg); }
+  .faq details p { margin: 0; padding: 0 0 24px 32px; color: var(--ink-2); font-size: 15px; }
+
+  /* cta */
+  .cta { padding: 0 0 clamp(80px, 10vw, 120px); }
+  .cta__box { background: var(--grad); border-radius: 36px; padding: clamp(48px, 7vw, 96px) clamp(24px, 5vw, 64px); text-align: center; color: #fff; position: relative; overflow: hidden; }
+  .cta__box::before, .cta__box::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.12); }
+  .cta__box::before { width: 360px; height: 360px; left: -120px; bottom: -200px; }
+  .cta__box::after { width: 240px; height: 240px; right: -60px; top: -100px; }
+  .cta__box > * { position: relative; }
+  .cta__box h2 { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.4; margin: 0 0 16px; font-weight: 800; }
+  .cta__box p { margin: 0 0 36px; color: rgba(255,255,255,.88); }
+  .cta__box .hero__notes { justify-content: center; color: rgba(255,255,255,.88); }
+  .cta__box .hero__notes svg { color: #fff; }
+
+  /* footer */
+  .footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: 13px; color: var(--ink-3); }
+  .footer__inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .footer .logo { font-size: 16px; color: var(--ink); }
+  .footer .logo svg { width: 24px; height: 24px; }
+  .footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer nav a { text-decoration: none; }
+  .footer nav a:hover { color: var(--ink); }
+  .fiction { width: 100%; margin: 8px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+
+  /* mobile sticky cta */
+  .sticky-cta { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+    .mock__toast { animation: float 5s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+  }
+
+  @media (max-width: 1024px) {
+    .worries { grid-template-columns: repeat(2, 1fr); }
+    .nav a:not(.btn) { display: none; }
+  }
+  @media (max-width: 880px) {
+    .hero__grid, .solve, .feature, .faq-grid { grid-template-columns: 1fr; }
+    .feature:nth-child(even) .feature__visual { order: 0; }
+    .mock { margin: 0 12px 48px 0; }
+    .mock__phone { right: -12px; bottom: -40px; width: 136px; }
+    .mock__time { font-size: 26px; }
+    .mock__punch { width: 72px; height: 72px; font-size: 13px; }
+    .mock__toast { left: -8px; top: auto; bottom: 24px; }
+    .voices { grid-template-columns: 1fr; }
+    .plans { grid-template-columns: 1fr; }
+    .calc { grid-template-columns: 1fr 1fr; }
+    .calc__input { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 15px; }
+    .header__inner { height: 60px; }
+    .nav .btn { min-height: 38px; padding: 0 14px; font-size: 13px; }
+    .hero h1 { font-size: 33px; }
+    .hero__actions .btn { width: 100%; }
+    .mock__app { padding: 14px; border-radius: 18px; }
+    .mock__kpis { grid-template-columns: repeat(2, 1fr); }
+    .mock__kpis .kpi:nth-child(3) { display: none; }
+    .mock__table .hide-sm { display: none; }
+    .mock__phone { width: 116px; border-radius: 24px; padding: 7px; bottom: -36px; }
+    .mock__screen { border-radius: 18px; padding: 14px 8px 10px; }
+    .mock__punch { width: 60px; height: 60px; font-size: 12px; box-shadow: 0 0 0 5px rgba(58,75,242,.25); }
+    .mock__toast { display: none; }
+    .worries { grid-template-columns: 1fr; }
+    .worry { display: grid; grid-template-columns: 44px 1fr; gap: 0 16px; padding: 22px 20px; }
+    .worry__icon { grid-row: span 2; margin: 0; }
+    .flow li { grid-template-columns: 40px 1fr; padding: 14px 16px; }
+    .flow__n { width: 40px; height: 40px; font-size: 16px; }
+    .flow em { grid-column: 2; justify-self: start; }
+    .feature__visual { min-height: 0; padding: 28px 20px; }
+    .phone { width: 128px; }
+    .phone__screen { min-height: 210px; }
+    .feature__visual .floating { display: none; }
+    .plan { padding: 36px 24px; }
+    .calc { grid-template-columns: 1fr 1fr; padding: 20px; gap: 16px; }
+    .calc__res strong { font-size: 22px; }
+    .faq summary { font-size: 15.5px; }
+    .cta__box { border-radius: 24px; }
+    .cta__box .btn { width: 100%; }
+    .sticky-cta { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; transform: translateY(140%); transition: transform .3s; }
+    .sticky-cta.is-show { transform: none; }
+    .sticky-cta .btn { width: 100%; box-shadow: 0 12px 30px -8px rgba(13,19,38,.5); }
+    .footer { padding-bottom: 96px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".14"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 16 16"><path d="M3 8.5l3 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="#top" aria-label="クモ労務 トップへ">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4bf2"/><stop offset="1" stop-color="#2fb6e9"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M10 21.5h12.2a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 12.2 13 4.25 4.25 0 0 0 10 21.5z" fill="#fff"/></svg>
+      クモ労務
+    </a>
+    <nav class="nav" aria-label="ページ内ナビゲーション">
+      <a href="#features">特長</a>
+      <a href="#voices">導入事例</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">よくある質問</a>
+      <a class="btn btn--primary" href="#trial">無料で試す</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="reveal">
+        <span class="pill"><b>30人まで</b>小さな会社のための勤怠・給与クラウド</span>
+        <h1 id="hero-title">勤怠から明細まで、<br><span class="grad-text">月末の労務を、<br class="sp-only">30分に。</span></h1>
+        <p class="hero__lead">クモ労務は、スマホで打刻した勤怠データから給与を自動で計算し、明細をそのままオンラインで届けるクラウドソフトです。紙もExcelも、もう要りません。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#trial">30日間無料で試す<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="#features">機能を見る</a>
+        </div>
+        <ul class="hero__notes">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>クレジットカード登録不要</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>最短1分で利用開始</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>自動で有料に切り替わりません</li>
+        </ul>
+      </div>
+
+      <div class="mock reveal" role="img" aria-label="クモ労務の管理画面とスマホ打刻画面のイメージ">
+        <div class="mock__app" aria-hidden="true">
+          <div class="mock__bar">
+            <div class="mock__dots"><i></i><i></i><i></i></div>
+            <div class="mock__tabs"><span class="on">勤怠</span><span>給与</span><span>明細</span></div>
+          </div>
+          <div class="mock__kpis">
+            <div class="kpi"><small>本日の出勤</small><strong>18<span>/ 22人</span></strong></div>
+            <div class="kpi"><small>今月の残業</small><strong>42.5<span>h</span></strong></div>
+            <div class="kpi"><small>給与確定まで</small><strong>3<span>日</span></strong></div>
+          </div>
+          <table class="mock__table">
+            <thead><tr><th>スタッフ</th><th>出勤</th><th class="hide-sm">退勤</th><th>状態</th></tr></thead>
+            <tbody>
+              <tr><td><span class="who"><span class="avatar" style="background:#3a4bf2">比</span>比嘉 さくら</span></td><td>8:58</td><td class="hide-sm">—</td><td><span class="status status--ok">勤務中</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#18b58a">玉</span>玉城 健</span></td><td>9:02</td><td class="hide-sm">—</td><td><span class="status status--ok">勤務中</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#f0623c">金</span>金城 葵</span></td><td>—</td><td class="hide-sm">—</td><td><span class="status status--warn">未打刻</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#2fb6e9">宮</span>宮城 陸</span></td><td>7:30</td><td class="hide-sm">16:31</td><td><span class="status status--ok">退勤済</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mock__phone" aria-hidden="true">
+          <div class="mock__screen">
+            <small>12月20日（日）</small>
+            <div class="mock__time">8:58</div>
+            <small>那覇本店</small>
+            <div class="mock__punch">出勤</div>
+          </div>
+        </div>
+        <div class="mock__toast" aria-hidden="true"><i><svg><use href="#i-tick"/></svg></i><div>12月分の給与を計算しました<small>22人分・エラー0件</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="problems" aria-labelledby="problems-title">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">PROBLEMS</span>
+        <h2 class="sec-title" id="problems-title">小さな会社の労務、<br class="sp-only">こんなことで困っていませんか？</h2>
+        <p class="sec-lead">専任の担当者がいない会社ほど、勤怠と給与の作業は社長や事務スタッフの「本業のすきま」に積み上がっていきます。</p>
+      </div>
+      <ul class="worries">
+        <li class="worry reveal">
+          <span class="worry__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h3>タイムカードの集計に<br>毎月まる1日かかる</h3>
+          <p>紙のカードを1枚ずつ見てExcelに手入力。打刻漏れの確認だけでも一苦労。</p>
+        </li>
+        <li class="worry reveal">
+          <span class="worry__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <h3>残業代や社会保険料の<br>計算が合っているか不安</h3>
+          <p>法改正や料率の変更に気づかず、計算ミスがあとから見つかることも。</p>
+        </li>
+        <li class="worry reveal">
+          <span class="worry__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <h3>明細の印刷・封入・<br>手渡しが地味に重い</h3>
+          <p>シフト勤務のスタッフには会えない日も多く、渡しそびれが毎月発生。</p>
+        </li>
+        <li class="worry reveal">
+          <span class="worry__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <h3>大きな会社向けのソフトは<br>高くて複雑すぎる</h3>
+          <p>使わない機能ばかりで、初期費用も月額も小さな会社には見合わない。</p>
+        </li>
+      </ul>
+      <div class="arrow-down" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 4v20M6 16l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="solve reveal" aria-labelledby="solve-title">
+        <div>
+          <span class="eyebrow">SOLUTION</span>
+          <h2 class="sec-title" id="solve-title">打刻した瞬間から、<br>給与明細まで一本の線で。</h2>
+          <p>クモ労務が解決するのは「転記」と「確認」の手間です。勤怠・給与・明細をひとつのデータでつなぐので、同じ数字を二度入力することがなくなります。</p>
+        </div>
+        <ol class="flow">
+          <li><span class="flow__n">1</span><div><strong>スタッフがスマホで打刻</strong><small>勤怠データが自動で集まる</small></div><em>集計 0分</em></li>
+          <li><span class="flow__n">2</span><div><strong>締め日に給与を自動計算</strong><small>残業代・保険料・税額まで</small></div><em>ミスを防ぐ</em></li>
+          <li><span class="flow__n">3</span><div><strong>明細をオンラインで配布</strong><small>スタッフのスマホに届く</small></div><em>印刷 0枚</em></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">FEATURES</span>
+        <h2 class="sec-title" id="features-title">必要なのは、この3つだけ。</h2>
+        <p class="sec-lead">機能を絞り込んだぶん、はじめての方でも迷わず使えます。</p>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <div class="feature__visual" role="img" aria-label="スマホの打刻画面と、打刻が管理画面に反映された通知のイメージ">
+            <div class="phones" aria-hidden="true">
+              <div class="phone"><div class="phone__screen" style="text-align:center">
+                <b style="text-align:left">打刻</b>
+                <div style="font-family:var(--num);font-size:30px;font-weight:800;margin:12px 0 0">17:32</div>
+                <div style="color:var(--ink-3)">位置情報：浦添店</div>
+                <div style="margin:18px auto 0;width:84px;height:84px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px">退勤</div>
+              </div></div>
+              <div class="phone" style="margin-bottom:32px"><div class="phone__screen">
+                <b>今月の勤務</b>
+                <div class="bars"><i style="height:60%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:95%"></i><i class="on" style="height:85%"></i></div>
+                <div class="bars-label"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span></div>
+                <div class="slip" style="margin-top:12px"><span>合計</span><strong>128.5h</strong></div>
+              </div></div>
+            </div>
+            <div class="floating" style="top:28px;right:28px" aria-hidden="true"><i></i>打刻が反映されました</div>
+          </div>
+          <div>
+            <div class="feature__num">FEATURE 01</div>
+            <h3>スマホひとつで、<br>どこからでも打刻。</h3>
+            <p>スタッフは自分のスマホでボタンを押すだけ。アプリのインストールは不要で、ブラウザから使えます。直行直帰や複数店舗の勤務もそのまま記録できます。</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>位置情報つきで打刻場所を記録</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>打刻漏れはスタッフに自動でお知らせ</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>店舗に置いたタブレットでの共有打刻にも対応</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature__visual" role="img" aria-label="自動計算された給与の内訳カードのイメージ">
+            <div class="card" aria-hidden="true">
+              <div class="card__head">玉城 健 さん／12月分<small>自動計算済み</small></div>
+              <div class="row"><span>基本給</span><span>220,000円</span></div>
+              <div class="row"><span>残業手当（12.5h）</span><span>21,484円</span></div>
+              <div class="row"><span>通勤手当</span><span>8,000円</span></div>
+              <div class="row"><span>社会保険料</span><span>−36,105円</span></div>
+              <div class="row"><span>所得税・住民税</span><span>−14,920円</span></div>
+              <div class="row row--total"><span>差引支給額</span><span>198,459円</span></div>
+            </div>
+            <div class="floating" style="bottom:28px;left:28px" aria-hidden="true"><i></i>最新の料率で計算</div>
+          </div>
+          <div>
+            <div class="feature__num">FEATURE 02</div>
+            <h3>給与は、締め日に<br>自動で計算されます。</h3>
+            <p>勤怠データをもとに、残業代や深夜・休日手当、社会保険料、源泉所得税までを自動で計算。保険料率や税額表が変わっても、クモ労務側で更新されるので安心です。</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>時給・月給・日給が混ざっていてもOK</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>法改正・料率の変更に自動で対応</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>振込用データや賃金台帳もワンクリックで出力</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature__visual" role="img" aria-label="スタッフのスマホに届いた給与明細一覧のイメージ">
+            <div class="phones" aria-hidden="true">
+              <div class="phone" style="width:190px"><div class="phone__screen">
+                <b>給与明細</b>
+                <div class="slip slip--new"><span>2026年12月<span class="badge-new">NEW</span></span><strong>198,459</strong></div>
+                <div class="slip"><span>2026年11月</span><strong>187,230</strong></div>
+                <div class="slip"><span>2026年10月</span><strong>191,804</strong></div>
+                <div class="slip"><span>2026年 冬賞与</span><strong>250,000</strong></div>
+                <div class="slip"><span>源泉徴収票</span><strong>PDF</strong></div>
+              </div></div>
+            </div>
+            <div class="floating" style="top:36px;left:28px" aria-hidden="true"><i></i>22人に配布しました</div>
+          </div>
+          <div>
+            <div class="feature__num">FEATURE 03</div>
+            <h3>明細は、スタッフの<br>スマホに直接届く。</h3>
+            <p>給与を確定すると、明細がオンラインで全員に配布されます。印刷も封入も手渡しも不要。スタッフはいつでも過去の明細や源泉徴収票を見返せます。</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>配布したらメールとLINEでお知らせ</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>誰が明細を見たか、閲覧状況がわかる</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>退職後もスタッフが明細を確認できる</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="voices" aria-labelledby="voices-title">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">VOICES</span>
+        <h2 class="sec-title" id="voices-title">導入した会社の声</h2>
+        <p class="sec-lead">飲食・小売・事務所など、さまざまな小さなチームで使われています。</p>
+      </div>
+      <div class="voices">
+        <figure class="voice reveal">
+          <span class="voice__metric">集計作業 1日 → 30分</span>
+          <blockquote>3店舗分のタイムカードを月末に集めて計算するのが、本当に苦痛でした。今はスタッフがスマホで打刻するだけなので、締め日に数字を確認してボタンを押すだけです。</blockquote>
+          <figcaption>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='100%25' height='100%25' fill='%23c9cff5'/%3E%3C/svg%3E" width="96" height="96" alt="写真：飲食店オーナーの顔写真">
+            <div><strong>飲食店オーナー</strong><small>スタッフ24名／那覇市</small></div>
+          </figcaption>
+        </figure>
+        <figure class="voice reveal">
+          <span class="voice__metric">明細の印刷 0枚に</span>
+          <blockquote>パートさんが多いので、明細を手渡しするために出勤日を合わせるのが大変でした。オンライン配布にしてから「いつでも見られて便利」とスタッフからも好評です。</blockquote>
+          <figcaption>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='100%25' height='100%25' fill='%23bfe7f5'/%3E%3C/svg%3E" width="96" height="96" alt="写真：雑貨店の事務担当者の顔写真">
+            <div><strong>雑貨店 事務担当</strong><small>スタッフ15名／浦添市</small></div>
+          </figcaption>
+        </figure>
+        <figure class="voice reveal">
+          <span class="voice__metric">計算ミスの不安がゼロに</span>
+          <blockquote>社労士さんに頼むほどの規模ではないけれど、計算が合っているかずっと不安でした。料率の更新を自動でやってくれるのが一番ありがたいです。設定も1日で終わりました。</blockquote>
+          <figcaption>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='100%25' height='100%25' fill='%23c4ecdf'/%3E%3C/svg%3E" width="96" height="96" alt="写真：設計事務所の代表の顔写真">
+            <div><strong>設計事務所 代表</strong><small>スタッフ7名／宜野湾市</small></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">PRICING</span>
+        <h2 class="sec-title" id="pricing-title">使う人数分だけの、シンプルな料金。</h2>
+        <p class="sec-lead">初期費用・最低利用期間はありません。どちらのプランも30日間無料でお試しいただけます。</p>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>勤怠プラン</h3>
+          <p class="plan__for">まずは打刻と勤怠管理だけを楽にしたい会社に</p>
+          <div class="price"><strong>300</strong><span>円</span></div>
+          <p class="price__note">1人あたり／月（税抜）</p>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>スマホ・タブレット打刻</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>勤怠の自動集計・打刻漏れ通知</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>シフト・休暇の管理</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>勤怠データのCSV出力</li>
+            <li class="off"><svg aria-hidden="true"><use href="#i-check"/></svg>給与の自動計算</li>
+            <li class="off"><svg aria-hidden="true"><use href="#i-check"/></svg>明細のオンライン配布</li>
+          </ul>
+          <a class="btn btn--ghost" href="#trial">勤怠プランを無料で試す</a>
+        </article>
+        <article class="plan plan--rec reveal">
+          <span class="plan__rec">おすすめ</span>
+          <h3>勤怠＋給与プラン</h3>
+          <p class="plan__for">打刻から給与明細まで、まとめて任せたい会社に</p>
+          <div class="price"><strong>600</strong><span>円</span></div>
+          <p class="price__note">1人あたり／月（税抜）</p>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>勤怠プランのすべての機能</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>給与・賞与の自動計算</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>法改正・料率変更への自動対応</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>明細のオンライン配布・閲覧確認</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>振込データ・賃金台帳の出力</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>チャットでの導入サポート</li>
+          </ul>
+          <a class="btn btn--primary" href="#trial">勤怠＋給与プランを無料で試す</a>
+        </article>
+      </div>
+      <div class="calc reveal" aria-labelledby="calc-title">
+        <div class="calc__input">
+          <label for="people" id="calc-title">従業員数 <output id="people-out" for="people">10人</output></label>
+          <input id="people" type="range" min="1" max="30" value="10">
+        </div>
+        <div class="calc__res"><small>勤怠プラン</small><strong id="p1">3,000<span>円/月</span></strong></div>
+        <div class="calc__res"><small>勤怠＋給与プラン</small><strong id="p2">6,000<span>円/月</span></strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="sec-title" id="faq-title">よくある質問</h2>
+        <p class="sec-lead">ここにない疑問は、無料トライアル中のチャットサポートでもお気軽にどうぞ。</p>
+      </div>
+      <div class="faq reveal">
+        <details open><summary>無料期間が終わると、自動で料金がかかりますか？</summary><p>いいえ。無料期間の終了後に自動で有料プランへ切り替わることはありません。続けてご利用になる場合のみ、管理画面からお支払い方法を登録してください。</p></details>
+        <details><summary>従業員が31人以上になったら使えなくなりますか？</summary><p>すぐに使えなくなることはありません。クモ労務は30人までの会社に最適化していますが、超えた場合もご相談のうえで引き続きご利用いただけます。</p></details>
+        <details><summary>途中でプランを変更できますか？</summary><p>はい、いつでも管理画面から変更できます。変更した月の料金は日割りで計算されます。</p></details>
+        <details><summary>今使っているExcelやタイムカードのデータは移せますか？</summary><p>スタッフ情報や給与の設定はCSVで一括登録できます。トライアル中はサポート担当が移行のお手伝いをします。</p></details>
+        <details><summary>スタッフがスマホを持っていない場合は？</summary><p>店舗や事務所に置いたタブレット・パソコンで、複数のスタッフが共有して打刻できます。明細はパソコンや、紙に印刷してお渡しすることもできます。</p></details>
+        <details><summary>データのセキュリティは大丈夫ですか？</summary><p>通信はすべて暗号化され、データは国内のデータセンターで毎日バックアップしています。管理者ごとに見られる情報の範囲も設定できます。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="trial" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta__box reveal">
+        <h2 id="cta-title">今月の締め日から、<br>労務を軽くしよう。</h2>
+        <p>メールアドレスだけで、すべての機能を30日間お試しいただけます。</p>
+        <a class="btn btn--white btn--lg" href="#trial">30日間無料で試す<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <ul class="hero__notes">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>クレジットカード登録不要</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>自動で有料に切り替わりません</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3a4bf2"/><path d="M10 21.5h12.2a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 12.2 13 4.25 4.25 0 0 0 10 21.5z" fill="#fff"/></svg>
+      クモ労務
+    </a>
+    <nav aria-label="フッターナビゲーション">
+      <a href="#features">特長</a><a href="#pricing">料金</a><a href="#faq">よくある質問</a><a href="#top">運営会社</a><a href="#top">プライバシーポリシー</a>
+    </nav>
+    <p class="fiction">※「クモ労務」はデザインサンプルのための架空のサービスです。掲載している画面・利用者の声・金額はすべて架空のものです。&nbsp;&copy; 2026 Kumo Roumu</p>
+  </div>
+</footer>
+
+<div class="sticky-cta" aria-hidden="true"><a class="btn btn--primary btn--lg" href="#trial" tabindex="-1">30日間無料で試す</a></div>
+
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    var header = document.querySelector('.header');
+    var sticky = document.querySelector('.sticky-cta');
+    var hero = document.querySelector('.hero');
+    var cta = document.getElementById('trial');
+    function onScroll() {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+      var heroBottom = hero.getBoundingClientRect().bottom;
+      var ctaTop = cta.getBoundingClientRect().top;
+      sticky.classList.toggle('is-show', heroBottom < 0 && ctaTop > window.innerHeight);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    var range = document.getElementById('people');
+    var out = document.getElementById('people-out');
+    var p1 = document.getElementById('p1');
+    var p2 = document.getElementById('p2');
+    function fmt(n) { return n.toLocaleString('ja-JP') + '<span>円/月</span>'; }
+    function update() {
+      var n = Number(range.value);
+      out.textContent = n + '人';
+      p1.innerHTML = fmt(n * 300);
+      p2.innerHTML = fmt(n * 600);
+    }
+    range.addEventListener('input', update); update();
+
+    var els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    } else { els.forEach(function (el) { el.classList.add('is-in'); }); }
+  })();
+</script>
+</body>
+</html>

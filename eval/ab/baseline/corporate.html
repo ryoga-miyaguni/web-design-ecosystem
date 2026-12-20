@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株式会社ミナト設計｜沖縄県浦添市の建築設計事務所</title>
+<meta name="description" content="株式会社ミナト設計は、沖縄県浦添市の建築設計事務所です。注文住宅の設計、改修とリノベーション、小さな店舗の設計を手がけています。（架空の会社です）">
+<style>
+  :root {
+    --bg: #f5f2ec;
+    --bg-2: #ebe6dc;
+    --paper: #fbfaf7;
+    --ink: #24231f;
+    --ink-2: #57544c;
+    --ink-3: #8a857a;
+    --line: #d6d0c3;
+    --accent: #1f4a5a;
+    --accent-2: #3b6d7c;
+    --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "BIZ UDPMincho", serif;
+    --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", "Meiryo", sans-serif;
+    --wrap: 1200px;
+    --gutter: clamp(20px, 5vw, 64px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: .04em;
+    line-break: strict;
+    font-feature-settings: "palt" 0;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 8px 16px; z-index: 100; }
+  .skip:focus { left: 8px; top: 8px; }
+
+  /* ---------- header ---------- */
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(245, 242, 236, .92);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid transparent;
+  }
+  .header.is-scrolled { border-bottom-color: var(--line); }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+  .logo__mark { width: 28px; height: 28px; align-self: center; }
+  .logo__ja { font-family: var(--serif); font-size: 20px; letter-spacing: .14em; font-weight: 600; }
+  .logo__en { font-size: 10px; letter-spacing: .28em; color: var(--ink-3); }
+  .nav ul { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; align-items: center; }
+  .nav a { text-decoration: none; font-size: 14px; letter-spacing: .12em; color: var(--ink-2); transition: color .2s; }
+  .nav a:hover { color: var(--accent); }
+  .nav .nav__cta a {
+    display: inline-block; padding: 10px 22px; border: 1px solid var(--ink); color: var(--ink);
+    transition: background .2s, color .2s;
+  }
+  .nav .nav__cta a:hover { background: var(--ink); color: var(--paper); }
+  .menu-btn { display: none; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 48px 0 0; }
+  .hero__grid { display: grid; grid-template-columns: 5fr 7fr; gap: 0; align-items: end; }
+  .hero__copy { padding: 0 48px 96px 0; }
+  .hero__label { font-size: 12px; letter-spacing: .3em; color: var(--ink-3); margin: 0 0 40px; display: flex; align-items: center; gap: 14px; }
+  .hero__label::before { content: ""; width: 40px; height: 1px; background: var(--ink-3); }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(30px, 3.6vw, 52px); line-height: 1.6; letter-spacing: .12em; margin: 0 0 36px;
+  }
+  .hero__lead { color: var(--ink-2); font-size: 15px; line-height: 2.2; margin: 0; max-width: 26em; }
+  .hero__media { position: relative; }
+  .hero__media img { width: 100%; aspect-ratio: 7 / 6; object-fit: cover; }
+  .hero__caption {
+    position: absolute; left: -1px; bottom: 0; background: var(--bg); padding: 18px 28px 0 0;
+    font-size: 12px; color: var(--ink-3); letter-spacing: .12em;
+  }
+  .hero__scroll {
+    position: absolute; right: calc(var(--gutter) * -1 + 20px); bottom: 24px;
+    writing-mode: vertical-rl; font-size: 11px; letter-spacing: .3em; color: var(--ink-3);
+  }
+
+  /* ---------- section common ---------- */
+  .section { padding: clamp(88px, 11vw, 160px) 0; }
+  .section--paper { background: var(--paper); }
+  .section--deep { background: var(--accent); color: #eef2f2; }
+  .sec-head { display: flex; align-items: baseline; gap: 24px; margin: 0 0 56px; }
+  .sec-head__en { font-size: 12px; letter-spacing: .32em; color: var(--accent-2); text-transform: uppercase; }
+  .sec-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); letter-spacing: .14em; margin: 0; line-height: 1.5; }
+  .section--deep .sec-head__en { color: #a9c6cc; }
+
+  /* ---------- message ---------- */
+  .message__grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(40px, 7vw, 112px); align-items: start; }
+  .message__title {
+    font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.9; letter-spacing: .14em; margin: 0;
+  }
+  .message__body p { margin: 0 0 1.6em; color: var(--ink-2); }
+  .message__sign { margin-top: 40px; display: flex; align-items: center; gap: 20px; }
+  .message__sign img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+  .message__sign small { display: block; font-size: 12px; color: var(--ink-3); letter-spacing: .1em; }
+  .message__sign strong { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .2em; }
+
+  /* ---------- about ---------- */
+  .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .about__media { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: end; }
+  .about__media img:first-child { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+  .about__media img:last-child { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; margin-bottom: 48px; }
+  .about__text > p { color: var(--ink-2); margin: 0 0 40px; }
+  .profile { margin: 0; border-top: 1px solid var(--line); }
+  .profile div { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .profile dt { color: var(--ink-3); letter-spacing: .12em; }
+  .profile dd { margin: 0; }
+
+  /* ---------- services ---------- */
+  .services__intro { max-width: 36em; color: var(--ink-2); margin: -24px 0 64px; }
+  .services__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); }
+  .service img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 28px; }
+  .service__num { font-family: var(--serif); font-size: 13px; color: var(--accent-2); letter-spacing: .2em; display: block; margin-bottom: 8px; }
+  .service h3 { font-family: var(--serif); font-weight: 500; font-size: 21px; letter-spacing: .12em; margin: 0 0 16px; line-height: 1.6; }
+  .service p { margin: 0 0 20px; font-size: 14.5px; color: var(--ink-2); }
+  .service ul { margin: 0; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .service ul li::before { content: "— "; }
+
+  /* ---------- numbers ---------- */
+  .numbers__grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 48px; align-items: end; }
+  .numbers__lead p { margin: 0; color: #cfdcde; font-size: 15px; }
+  .numbers__lead h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: .14em; line-height: 1.7; margin: 16px 0 24px; color: #fff; }
+  .stat { border-top: 1px solid rgba(255,255,255,.3); padding-top: 28px; }
+  .stat dt { font-size: 13px; letter-spacing: .2em; color: #a9c6cc; margin-bottom: 8px; }
+  .stat dd { margin: 0; font-family: var(--serif); color: #fff; line-height: 1; }
+  .stat__num { font-size: clamp(64px, 7vw, 104px); letter-spacing: 0; font-weight: 400; }
+  .stat__unit { font-size: 22px; letter-spacing: .1em; margin-left: 6px; }
+  .stat__note { display: block; font-family: var(--sans); font-size: 13px; color: #cfdcde; margin-top: 16px; letter-spacing: .06em; line-height: 1.8; }
+
+  /* ---------- news ---------- */
+  .news__grid { display: grid; grid-template-columns: 280px 1fr; gap: 48px; }
+  .news__grid .sec-head { flex-direction: column; gap: 10px; margin-bottom: 32px; }
+  .more { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; letter-spacing: .12em; text-decoration: none; color: var(--ink); }
+  .more::after { content: ""; width: 32px; height: 1px; background: currentColor; transition: width .25s; }
+  .more:hover::after { width: 48px; }
+  .news__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .news__list a {
+    display: grid; grid-template-columns: 7.5em 7em 1fr 24px; gap: 20px; align-items: center;
+    padding: 28px 8px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .2s;
+  }
+  .news__list a:hover { background: var(--bg-2); }
+  .news__list time { font-size: 14px; color: var(--ink-3); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .tag { font-size: 11px; letter-spacing: .14em; border: 1px solid var(--line); padding: 2px 10px; text-align: center; color: var(--ink-2); justify-self: start; }
+  .news__title { font-size: 15px; }
+  .news__arrow { width: 16px; height: 16px; color: var(--ink-3); justify-self: end; }
+
+  /* ---------- recruit ---------- */
+  .recruit { position: relative; }
+  .recruit__grid { display: grid; grid-template-columns: 7fr 5fr; align-items: center; }
+  .recruit__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .recruit__card { background: var(--paper); padding: clamp(36px, 5vw, 72px); margin-left: -96px; position: relative; box-shadow: 0 1px 0 var(--line); }
+  .recruit__card h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: .14em; line-height: 1.7; margin: 12px 0 20px; }
+  .recruit__card p { color: var(--ink-2); font-size: 14.5px; margin: 0 0 28px; }
+  .recruit__jobs { list-style: none; margin: 0 0 36px; padding: 0; font-size: 14px; }
+  .recruit__jobs li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .recruit__jobs span { color: var(--ink-3); font-size: 13px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+    min-height: 56px; padding: 0 36px; background: var(--ink); color: var(--paper);
+    text-decoration: none; font-size: 14px; letter-spacing: .16em; transition: background .2s;
+  }
+  .btn:hover { background: var(--accent); }
+  .btn svg { width: 16px; height: 16px; }
+  .btn--light { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn--light:hover { background: var(--ink); color: var(--paper); }
+
+  /* ---------- contact ---------- */
+  .contact { border-top: 1px solid var(--line); }
+  .contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .contact__lead { font-family: var(--serif); font-size: clamp(20px, 2vw, 26px); letter-spacing: .12em; line-height: 1.9; margin: 0 0 20px; }
+  .contact__text { color: var(--ink-2); margin: 0; }
+  .contact__ways { display: grid; gap: 16px; }
+  .way { display: block; background: var(--paper); border: 1px solid var(--line); padding: 28px 32px; text-decoration: none; transition: border-color .2s; }
+  .way:hover { border-color: var(--ink); }
+  .way small { display: block; font-size: 12px; color: var(--ink-3); letter-spacing: .16em; margin-bottom: 4px; }
+  .way strong { font-family: var(--serif); font-weight: 500; font-size: 26px; letter-spacing: .08em; }
+  .way span { display: block; font-size: 13px; color: var(--ink-3); }
+  .way--form { background: var(--ink); color: var(--paper); border-color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+  .way--form:hover { background: var(--accent); border-color: var(--accent); }
+  .way--form small { color: #b7b3aa; }
+  .way--form strong { font-size: 20px; }
+  .way--form svg { width: 22px; height: 22px; flex: none; }
+
+  /* ---------- footer ---------- */
+  .footer { background: #1c1b18; color: #c9c4b8; padding: 80px 0 40px; font-size: 13px; }
+  .footer__top { display: grid; grid-template-columns: 1fr auto; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid #3a3833; }
+  .footer .logo__ja { color: #f3efe6; }
+  .footer address { font-style: normal; margin-top: 20px; line-height: 2; }
+  .footer nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto); gap: 10px 48px; }
+  .footer nav a { text-decoration: none; }
+  .footer nav a:hover { color: #fff; }
+  .footer__bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 28px; color: #8f8a7f; font-size: 12px; }
+  .fiction { color: #c9c4b8; }
+
+  /* ---------- reveal ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform .9s ease; }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1080px) {
+    .nav ul { gap: 24px; }
+    .numbers__grid { grid-template-columns: 1fr 1fr; }
+    .numbers__lead { grid-column: 1 / -1; }
+  }
+  @media (max-width: 900px) {
+    body { font-size: 15px; line-height: 1.95; }
+    .header__inner { height: 64px; }
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 8px 0;
+      font: inherit; font-size: 12px; letter-spacing: .2em; color: var(--ink); cursor: pointer;
+    }
+    .menu-btn__bars { width: 22px; height: 10px; position: relative; }
+    .menu-btn__bars::before, .menu-btn__bars::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: currentColor; transition: transform .25s, top .25s; }
+    .menu-btn__bars::before { top: 0; }
+    .menu-btn__bars::after { top: 9px; }
+    .menu-btn[aria-expanded="true"] .menu-btn__bars::before { top: 5px; transform: rotate(20deg); }
+    .menu-btn[aria-expanded="true"] .menu-btn__bars::after { top: 5px; transform: rotate(-20deg); }
+    .nav { position: fixed; inset: 64px 0 auto 0; background: var(--bg); border-bottom: 1px solid var(--line); display: none; }
+    .nav.is-open { display: block; }
+    .nav ul { flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 28px; }
+    .nav li a { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .nav .nav__cta { margin-top: 20px; }
+    .nav .nav__cta a { text-align: center; border-bottom: 1px solid var(--ink); }
+
+    .hero { padding-top: 24px; }
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__copy { padding: 16px 0 48px; order: 2; }
+    .hero__media { order: 1; margin: 0 calc(var(--gutter) * -1); }
+    .hero__media img { aspect-ratio: 4 / 3; }
+    .hero__caption { left: var(--gutter); padding: 12px 16px 0 0; }
+    .hero__label { margin: 24px 0 24px; }
+    .hero__scroll { display: none; }
+
+    .sec-head { flex-direction: column; gap: 6px; margin-bottom: 40px; }
+    .message__grid, .about__grid, .contact__grid, .news__grid { grid-template-columns: 1fr; }
+    .about__media { order: -1; }
+    .services__intro { margin: -16px 0 48px; }
+    .services__list { grid-template-columns: 1fr; gap: 64px; }
+    .service img { aspect-ratio: 3 / 2; }
+    .numbers__grid { grid-template-columns: 1fr; gap: 40px; }
+    .news__grid { gap: 0; }
+    .news__grid .sec-head { margin-bottom: 32px; }
+    .news__more { order: 2; margin-top: 32px; }
+    .news__list a { grid-template-columns: auto 1fr 20px; grid-template-areas: "date tag arrow" "title title arrow"; gap: 8px 16px; padding: 22px 4px; }
+    .news__list time { grid-area: date; }
+    .news__list .tag { grid-area: tag; }
+    .news__title { grid-area: title; }
+    .news__arrow { grid-area: arrow; }
+    .recruit__grid { grid-template-columns: 1fr; }
+    .recruit__media { margin: 0 calc(var(--gutter) * -1); }
+    .recruit__card { margin: -48px 0 0; }
+    .footer__top { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 27px; letter-spacing: .08em; }
+    .message__title { font-size: 22px; }
+    .profile div { grid-template-columns: 6em 1fr; }
+    .recruit__card { padding: 32px 24px; }
+    .btn { width: 100%; }
+    .way { padding: 24px; }
+    .way strong { font-size: 22px; }
+    .footer__bottom { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="header" id="top">
+  <div class="wrap header__inner">
+    <a class="logo" href="#top" aria-label="株式会社ミナト設計 トップへ">
+      <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 14 14 3l12 11" fill="none" stroke="#24231f" stroke-width="1.4"/><path d="M6 12v13h16V12" fill="none" stroke="#24231f" stroke-width="1.4"/><path d="M2 21c4-2.5 8-2.5 12 0s8 2.5 12 0" fill="none" stroke="#1f4a5a" stroke-width="1.4"/></svg>
+      <span class="logo__ja">ミナト設計</span>
+      <span class="logo__en">MINATO ARCHITECTS</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="global-nav"><span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">MENU</span></button>
+    <nav class="nav" id="global-nav" aria-label="グローバルナビゲーション">
+      <ul>
+        <li><a href="#message">メッセージ</a></li>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#services">事業内容</a></li>
+        <li><a href="#news">お知らせ</a></li>
+        <li><a href="#recruit">採用情報</a></li>
+        <li class="nav__cta"><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="hero__label">URASOE, OKINAWA — SINCE 2008</p>
+        <h1 id="hero-title">風と光の通り道を、<br>暮らしの<br>まんなかに。</h1>
+        <p class="hero__lead">株式会社ミナト設計は、沖縄県浦添市の建築設計事務所です。この島の強い日差しと潮風、そして住まう人の毎日に寄り添いながら、長く愛される建築をていねいに設計しています。</p>
+      </div>
+      <div class="hero__media">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1200'%3E%3Crect width='100%25' height='100%25' fill='%23bdb3a3'/%3E%3C/svg%3E" width="1400" height="1200" alt="写真：中庭に木漏れ日が落ちる、白い塗り壁の平屋住宅の外観">
+        <p class="hero__caption">港川の家／2026</p>
+      </div>
+    </div>
+    <span class="hero__scroll" aria-hidden="true">SCROLL</span>
+  </section>
+
+  <section class="section" id="message" aria-labelledby="message-title">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-head__en">Message</span><h2 id="message-title">メッセージ</h2></div>
+      <div class="message__grid">
+        <p class="message__title reveal">図面を描く前に、<br>まず、話を聴くこと。</p>
+        <div class="message__body reveal">
+          <p>家や店をつくるということは、そこで過ごす何十年もの時間をつくることだと考えています。だから私たちは、図面を描き始める前に、できるだけ多くの話を聴くことから始めます。朝はどの窓から光が入ってほしいか、台風の夜をどう過ごしたいか、10年後に家族の形はどう変わっていそうか。</p>
+          <p>沖縄の建築には、日差しや湿気、塩害、台風といった、この土地ならではの条件があります。創業から18年、240件を超える設計に携わるなかで積み重ねてきた知見を生かし、美しさと丈夫さ、そして予算のバランスを、お施主さまと一緒に誠実に探っていきます。</p>
+          <p>完成した日がゴールではなく、住みはじめてからが本当のはじまり。引き渡しのあとも、気軽に相談できる「まちの設計事務所」であり続けたいと思っています。</p>
+          <div class="message__sign">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='100%25' height='100%25' fill='%23a59c8c'/%3E%3C/svg%3E" width="160" height="160" alt="写真：代表 比嘉透の顔写真">
+            <div><small>代表取締役／一級建築士</small><strong>比嘉 透</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="about" aria-labelledby="about-title">
+    <div class="wrap about__grid">
+      <div class="about__text reveal">
+        <div class="sec-head"><span class="sec-head__en">About us</span><h2 id="about-title">私たちについて</h2></div>
+        <p>浦添市の港川で、建築士5名を含む9名のスタッフが働いています。住宅から小さな店舗まで、規模の大小にかかわらず一つひとつの計画を担当者が最初から最後まで見届ける体制をとっています。地元の工務店や職人さんとも長く信頼関係を築いてきました。</p>
+        <dl class="profile">
+          <div><dt>会社名</dt><dd>株式会社ミナト設計</dd></div>
+          <div><dt>所在地</dt><dd>沖縄県浦添市港川（架空の所在地）</dd></div>
+          <div><dt>創業</dt><dd>2008年</dd></div>
+          <div><dt>代表者</dt><dd>代表取締役 比嘉 透</dd></div>
+          <div><dt>スタッフ</dt><dd>9名（うち一級建築士3名・二級建築士2名）</dd></div>
+          <div><dt>登録</dt><dd>一級建築士事務所</dd></div>
+        </dl>
+      </div>
+      <div class="about__media reveal">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23c8bfb0'/%3E%3C/svg%3E" width="600" height="800" alt="写真：模型と図面が並ぶ事務所の打ち合わせテーブル">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23aeb9b6'/%3E%3C/svg%3E" width="600" height="600" alt="写真：港川の外人住宅街にある事務所の入り口">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-head__en">Services</span><h2 id="services-title">事業内容</h2></div>
+      <p class="services__intro reveal">敷地を読み、暮らしを聴き、かたちにする。新築・改修・店舗のいずれも、ご相談から設計、工事中の監理、完成後のアフターフォローまで一貫してお手伝いします。</p>
+      <ol class="services__list">
+        <li class="service reveal">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'%3E%3Crect width='100%25' height='100%25' fill='%23c4b9a6'/%3E%3C/svg%3E" width="800" height="1000" alt="写真：深い軒と縁側のある木造の注文住宅">
+          <span class="service__num">01</span>
+          <h3>注文住宅の設計</h3>
+          <p>深い軒、風の抜ける間取り、台風に負けない構造。沖縄の気候に合った住まいを、ご家族の暮らし方と予算に合わせて一から設計します。</p>
+          <ul><li>新築住宅</li><li>二世帯住宅</li><li>平屋</li></ul>
+        </li>
+        <li class="service reveal">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'%3E%3Crect width='100%25' height='100%25' fill='%23b3b2a6'/%3E%3C/svg%3E" width="800" height="1000" alt="写真：築40年のコンクリート住宅をリノベーションした明るいリビング">
+          <span class="service__num">02</span>
+          <h3>改修とリノベーション</h3>
+          <p>築年数を重ねたRC住宅や外人住宅も、構造と劣化の状態をきちんと調べたうえで、性能と心地よさを取り戻す改修をご提案します。</p>
+          <ul><li>全面改修</li><li>耐震・塩害対策</li><li>間取り変更</li></ul>
+        </li>
+        <li class="service reveal">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'%3E%3Crect width='100%25' height='100%25' fill='%23a9b4b4'/%3E%3C/svg%3E" width="800" height="1000" alt="写真：木のカウンターがある小さなパン屋の店内">
+          <span class="service__num">03</span>
+          <h3>小さな店舗の設計</h3>
+          <p>カフェ、パン屋、美容室、事務所など、まちに開いた小さな店づくり。限られた面積と予算のなかで、店主の想いが伝わる空間を考えます。</p>
+          <ul><li>飲食店</li><li>物販・サロン</li><li>店舗併用住宅</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--deep" aria-labelledby="numbers-title">
+    <div class="wrap numbers__grid">
+      <div class="numbers__lead reveal">
+        <span class="sec-head__en" style="font-size:12px;letter-spacing:.32em;color:#a9c6cc;">NUMBERS</span>
+        <h2 id="numbers-title">浦添から、<br>沖縄の暮らしを設計して。</h2>
+        <p>浦添市・宜野湾市・那覇市を中心に、沖縄本島の各地で設計を担当してきました。</p>
+      </div>
+      <dl class="stat reveal">
+        <dt>創業から</dt>
+        <dd><span class="stat__num">18</span><span class="stat__unit">年</span><span class="stat__note">2008年、浦添市港川で開設。</span></dd>
+      </dl>
+      <dl class="stat reveal">
+        <dt>これまでの設計</dt>
+        <dd><span class="stat__num">240</span><span class="stat__unit">件以上</span><span class="stat__note">注文住宅・改修・店舗の累計。</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="news-title">
+    <div class="wrap news__grid">
+      <div>
+        <div class="sec-head"><span class="sec-head__en">News</span><h2 id="news-title">お知らせ</h2></div>
+        <a class="more news__more" href="#news">一覧を見る</a>
+      </div>
+      <ul class="news__list">
+        <li><a href="#news">
+          <time datetime="2026-12-10">2026.12.10</time><span class="tag">お知らせ</span>
+          <span class="news__title">年末年始休業のお知らせ（12月28日〜1月4日）</span>
+          <svg class="news__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a></li>
+        <li><a href="#news">
+          <time datetime="2026-11-20">2026.11.20</time><span class="tag">実績</span>
+          <span class="news__title">浦添市「港川の家」が完成しました</span>
+          <svg class="news__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a></li>
+        <li><a href="#news">
+          <time datetime="2026-10-05">2026.10.05</time><span class="tag">採用</span>
+          <span class="news__title">2027年度の設計スタッフ募集を開始しました</span>
+          <svg class="news__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper recruit" id="recruit" aria-labelledby="recruit-title">
+    <div class="wrap recruit__grid">
+      <div class="recruit__media reveal">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='750'%3E%3Crect width='100%25' height='100%25' fill='%23b9afa0'/%3E%3C/svg%3E" width="1200" height="750" alt="写真：建設中の現場で図面を見ながら話し合うスタッフ">
+      </div>
+      <div class="recruit__card reveal">
+        <span class="sec-head__en">Recruit</span>
+        <h2 id="recruit-title">一緒に、<br>まちの設計事務所を。</h2>
+        <p>お施主さまの声を聴き、現場に足を運び、最後まで責任をもつ。そんな仕事を一緒にしてくれる仲間を探しています。経験よりも、建築とひとへの誠実さを大切にしています。</p>
+        <ul class="recruit__jobs">
+          <li>設計スタッフ<span>正社員／経験者</span></li>
+          <li>設計アシスタント<span>正社員／未経験可</span></li>
+        </ul>
+        <a class="btn" href="#recruit">採用情報を見る<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact__grid">
+      <div class="reveal">
+        <div class="sec-head"><span class="sec-head__en">Contact</span><h2 id="contact-title">お問い合わせ</h2></div>
+        <p class="contact__lead">まだ何も決まっていなくても、<br>どうぞお気軽に。</p>
+        <p class="contact__text">土地探しの段階のご相談や、「この家は直せる？」といった小さなご質問も歓迎です。初回のご相談は無料で、事務所でもオンラインでも承ります。</p>
+      </div>
+      <div class="contact__ways reveal">
+        <a class="way" href="tel:0980000000">
+          <small>お電話でのお問い合わせ</small>
+          <strong>098-000-0000</strong>
+          <span>受付 9:00〜18:00（土日祝を除く）</span>
+        </a>
+        <a class="way way--form" href="#contact">
+          <div><small>24時間受付</small><strong>お問い合わせフォーム</strong></div>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="logo" href="#top"><span class="logo__ja">ミナト設計</span><span class="logo__en">MINATO ARCHITECTS</span></a>
+        <address>株式会社ミナト設計<br>沖縄県浦添市港川（架空の所在地）<br>TEL 098-000-0000</address>
+      </div>
+      <nav aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="#message">メッセージ</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#about">私たちについて</a></li>
+          <li><a href="#recruit">採用情報</a></li>
+          <li><a href="#services">事業内容</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p class="fiction">※このサイトは架空の会社「株式会社ミナト設計」のデザインサンプルです。実在の会社・人物とは関係ありません。</p>
+      <p><small>&copy; 2026 Minato Architects</small></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    var header = document.querySelector('.header');
+    var btn = document.querySelector('.menu-btn');
+    var nav = document.getElementById('global-nav');
+    function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.querySelector('.menu-btn__label').textContent = open ? 'MENU' : 'CLOSE';
+      nav.classList.toggle('is-open', !open);
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) { btn.setAttribute('aria-expanded', 'false'); btn.querySelector('.menu-btn__label').textContent = 'MENU'; nav.classList.remove('is-open'); }
+    });
+    var els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    } else { els.forEach(function (el) { el.classList.add('is-in'); }); }
+  })();
+</script>
+</body>
+</html>
