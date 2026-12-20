@@ -234,8 +234,14 @@ def taste_axes(df: pd.DataFrame, viewport: str = "desktop") -> dict:
         # 代表は象限の中でも軸から離れた（特徴がはっきりした）サイト
         strength = (g["color_score"] - d["color_score"].median()).abs() + (g["expression_score"] - d["expression_score"].median()).abs()
         reps = g.loc[strength.sort_values(ascending=False).index[:6], "url"].tolist()
+        # 系統ごとの範囲（25〜75%点）。スマホは同じサイトの mobile の計測から出す
+        ranges = {}
+        for vp in ["desktop", "mobile"]:
+            rows = df[(df.viewport == vp) & (df.label == "excellent") & df["url"].isin(g["url"])]
+            ranges[vp] = {c: [float(rows[c].quantile(.25)), float(rows[c].quantile(.75))]
+                          for c in feature_cols(rows) if rows[c].notna().sum() >= 10}
         out["quadrants"].append({
-            "id": qid, "name": name, "description": desc, "size": int(len(g)),
+            "id": qid, "name": name, "description": desc, "size": int(len(g)), "ranges": ranges,
             "medians": {c: float(g[c].median()) for c in feature_cols(d) if c in g},
             "categories": g["category"].value_counts().to_dict(),
             "modern_tech_mean": float(g["meta_modern_tech_score"].mean()) if "meta_modern_tech_score" in g else None,

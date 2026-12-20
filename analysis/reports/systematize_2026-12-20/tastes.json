@@ -1,6 +1,6 @@
 {
  "viewport": "desktop",
- "n": 159,
+ "n": 163,
  "axes": {
   "color": [
    "mean_saturation",
@@ -20,118 +20,688 @@
    "name": "静かなモノトーン",
    "description": "色を抑え、文字と余白は控えめ。落ち着いた・誠実な印象",
    "size": 47,
+   "ranges": {
+    "desktop": {
+     "body_font_size_px": [
+      14.0,
+      16.0
+     ],
+     "body_line_height_ratio": [
+      1.45,
+      1.8250000000000002
+     ],
+     "body_letter_spacing_em": [
+      0.0,
+      0.057
+     ],
+     "heading_to_body_ratio": [
+      2.0,
+      4.31
+     ],
+     "font_size_levels": [
+      5.0,
+      10.0
+     ],
+     "font_family_count": [
+      1.0,
+      2.5
+     ],
+     "body_chars_per_line": [
+      18.75,
+      40.75
+     ],
+     "color_count_95": [
+      4.5,
+      89.0
+     ],
+     "bg_lightness": [
+      0.97,
+      0.999
+     ],
+     "mean_saturation": [
+      0.015,
+      0.058499999999999996
+     ],
+     "accent_area_ratio": [
+      0.001,
+      0.0175
+     ],
+     "body_contrast_ratio": [
+      7.65,
+      19.21
+     ],
+     "fv_whitespace_ratio": [
+      0.0,
+      0.3405
+     ],
+     "content_max_width_px": [
+      418.0,
+      705.5
+     ],
+     "section_count": [
+      2.0,
+      7.0
+     ],
+     "section_space_mean_px": [
+      24.1,
+      73.32499999999999
+     ],
+     "section_space_std_px": [
+      26.2,
+      74.525
+     ],
+     "center_align_ratio": [
+      0.018500000000000003,
+      0.316
+     ],
+     "image_area_ratio": [
+      0.23399999999999999,
+      0.4855
+     ],
+     "radius_distinct_count": [
+      0.0,
+      2.0
+     ],
+     "radius_mode_is_pill": [
+      0.0,
+      1.0
+     ],
+     "motion_element_count": [
+      0.0,
+      1.0
+     ],
+     "transition_element_ratio": [
+      0.08549999999999999,
+      0.28700000000000003
+     ]
+    },
+    "mobile": {
+     "body_font_size_px": [
+      13.0,
+      15.0
+     ],
+     "body_line_height_ratio": [
+      1.5,
+      1.8
+     ],
+     "body_letter_spacing_em": [
+      0.0,
+      0.06
+     ],
+     "heading_to_body_ratio": [
+      1.86,
+      2.77
+     ],
+     "font_size_levels": [
+      6.0,
+      9.0
+     ],
+     "font_family_count": [
+      1.0,
+      2.0
+     ],
+     "body_chars_per_line": [
+      18.5,
+      25.1
+     ],
+     "color_count_95": [
+      18.0,
+      148.0
+     ],
+     "bg_lightness": [
+      0.972,
+      0.999
+     ],
+     "mean_saturation": [
+      0.035,
+      0.072
+     ],
+     "accent_area_ratio": [
+      0.009,
+      0.037
+     ],
+     "body_contrast_ratio": [
+      7.3325,
+      20.725
+     ],
+     "fv_whitespace_ratio": [
+      0.0,
+      0.282
+     ],
+     "content_max_width_px": [
+      291.0,
+      348.0
+     ],
+     "section_count": [
+      2.0,
+      7.0
+     ],
+     "section_space_mean_px": [
+      22.625,
+      55.474999999999994
+     ],
+     "section_space_std_px": [
+      22.875,
+      52.425
+     ],
+     "center_align_ratio": [
+      0.025,
+      0.283
+     ],
+     "image_area_ratio": [
+      0.319,
+      0.501
+     ],
+     "radius_distinct_count": [
+      0.0,
+      2.0
+     ],
+     "radius_mode_is_pill": [
+      0.0,
+      1.0
+     ],
+     "motion_element_count": [
+      0.0,
+      1.0
+     ],
+     "transition_element_ratio": [
+      0.078,
+      0.264
+     ]
+    }
+   },
    "medians": {
     "body_font_size_px": 15.0,
     "body_line_height_ratio": 1.7,
     "body_letter_spacing_em": 0.0,
-    "heading_to_body_ratio": 2.86,
+    "heading_to_body_ratio": 2.93,
     "font_size_levels": 9.0,
     "font_family_count": 2.0,
-    "body_chars_per_line": 30.9,
-    "color_count_95": 51.0,
-    "bg_lightness": 0.994,
-    "mean_saturation": 0.037,
-    "accent_area_ratio": 0.012,
+    "body_chars_per_line": 31.0,
+    "color_count_95": 40.0,
+    "bg_lightness": 0.995,
+    "mean_saturation": 0.034,
+    "accent_area_ratio": 0.009,
     "body_contrast_ratio": 14.5,
-    "fv_whitespace_ratio": 0.05,
+    "fv_whitespace_ratio": 0.006,
     "content_max_width_px": 526.0,
     "section_count": 4.0,
-    "section_space_mean_px": 46.9,
-    "section_space_std_px": 46.6,
-    "center_align_ratio": 0.089,
-    "image_area_ratio": 0.369,
+    "section_space_mean_px": 43.8,
+    "section_space_std_px": 44.0,
+    "center_align_ratio": 0.088,
+    "image_area_ratio": 0.36,
     "radius_distinct_count": 1.0,
     "radius_mode_is_pill": 0.0,
     "motion_element_count": 0.0,
-    "transition_element_ratio": 0.197
+    "transition_element_ratio": 0.194
    },
    "categories": {
-    "corporate": 23,
+    "corporate": 24,
     "lp_store": 12,
-    "lp_service": 11,
+    "lp_service": 10,
     "lp_event": 1
    },
-   "modern_tech_mean": 1.4680851063829787,
+   "modern_tech_mean": 1.4893617021276595,
    "representatives": [
+    "http://www.tanka.in/",
     "https://the-tawaraya.jp/",
     "https://true-towel.com/",
     "https://www.shiseido.co.jp/recipist/",
     "https://factfashion.jp/",
-    "http://www.asahi-kasei.co.jp/saran/products/frosch/frosch.html",
-    "https://weekend.jp/aroma-diffuser/"
+    "http://www.asahi-kasei.co.jp/saran/products/frosch/frosch.html"
    ]
   },
   {
    "id": "bold_mono",
    "name": "大胆なモノトーン",
    "description": "色を抑え、大きな見出し・広い余白・動きで見せる。洗練・先進的な印象",
-   "size": 33,
+   "size": 35,
+   "ranges": {
+    "desktop": {
+     "body_font_size_px": [
+      14.0,
+      16.0
+     ],
+     "body_line_height_ratio": [
+      1.67,
+      2.0
+     ],
+     "body_letter_spacing_em": [
+      0.0,
+      0.053000000000000005
+     ],
+     "heading_to_body_ratio": [
+      3.775,
+      12.485
+     ],
+     "font_size_levels": [
+      7.0,
+      10.0
+     ],
+     "font_family_count": [
+      2.0,
+      3.0
+     ],
+     "body_chars_per_line": [
+      21.200000000000003,
+      33.85
+     ],
+     "color_count_95": [
+      19.5,
+      72.0
+     ],
+     "bg_lightness": [
+      0.661,
+      0.999
+     ],
+     "mean_saturation": [
+      0.031,
+      0.07300000000000001
+     ],
+     "accent_area_ratio": [
+      0.0045000000000000005,
+      0.0245
+     ],
+     "body_contrast_ratio": [
+      11.075,
+      21.0
+     ],
+     "fv_whitespace_ratio": [
+      0.0,
+      0.198
+     ],
+     "content_max_width_px": [
+      456.5,
+      622.5
+     ],
+     "section_count": [
+      3.0,
+      8.0
+     ],
+     "section_space_mean_px": [
+      64.60000000000001,
+      210.775
+     ],
+     "section_space_std_px": [
+      64.57499999999999,
+      254.0
+     ],
+     "center_align_ratio": [
+      0.024,
+      0.1345
+     ],
+     "image_area_ratio": [
+      0.237,
+      0.4255
+     ],
+     "radius_distinct_count": [
+      1.0,
+      4.0
+     ],
+     "radius_mode_is_pill": [
+      0.0,
+      1.0
+     ],
+     "motion_element_count": [
+      0.5,
+      9.5
+     ],
+     "transition_element_ratio": [
+      0.0985,
+      0.3265
+     ]
+    },
+    "mobile": {
+     "body_font_size_px": [
+      13.0,
+      15.0
+     ],
+     "body_line_height_ratio": [
+      1.5750000000000002,
+      1.99
+     ],
+     "body_letter_spacing_em": [
+      0.0,
+      0.038
+     ],
+     "heading_to_body_ratio": [
+      2.665,
+      5.98
+     ],
+     "font_size_levels": [
+      7.0,
+      9.5
+     ],
+     "font_family_count": [
+      2.0,
+      3.0
+     ],
+     "body_chars_per_line": [
+      20.0,
+      25.55
+     ],
+     "color_count_95": [
+      21.0,
+      122.5
+     ],
+     "bg_lightness": [
+      0.7195,
+      0.9975
+     ],
+     "mean_saturation": [
+      0.038000000000000006,
+      0.10250000000000001
+     ],
+     "accent_area_ratio": [
+      0.007,
+      0.0405
+     ],
+     "body_contrast_ratio": [
+      11.6,
+      21.0
+     ],
+     "fv_whitespace_ratio": [
+      0.0,
+      0.248
+     ],
+     "content_max_width_px": [
+      310.0,
+      343.0
+     ],
+     "section_count": [
+      3.0,
+      8.0
+     ],
+     "section_space_mean_px": [
+      44.6,
+      158.625
+     ],
+     "section_space_std_px": [
+      34.675,
+      159.0
+     ],
+     "center_align_ratio": [
+      0.027999999999999997,
+      0.14450000000000002
+     ],
+     "image_area_ratio": [
+      0.2405,
+      0.452
+     ],
+     "radius_distinct_count": [
+      1.0,
+      4.0
+     ],
+     "radius_mode_is_pill": [
+      0.0,
+      1.0
+     ],
+     "motion_element_count": [
+      0.0,
+      8.5
+     ],
+     "transition_element_ratio": [
+      0.10400000000000001,
+      0.3105
+     ]
+    }
+   },
    "medians": {
     "body_font_size_px": 15.0,
     "body_line_height_ratio": 1.8,
-    "body_letter_spacing_em": 0.01,
+    "body_letter_spacing_em": 0.02,
     "heading_to_body_ratio": 7.62,
     "font_size_levels": 8.0,
     "font_family_count": 3.0,
     "body_chars_per_line": 28.6,
-    "color_count_95": 36.0,
-    "bg_lightness": 0.974,
-    "mean_saturation": 0.054,
-    "accent_area_ratio": 0.007,
-    "body_contrast_ratio": 14.535,
-    "fv_whitespace_ratio": 0.053,
+    "color_count_95": 41.0,
+    "bg_lightness": 0.976,
+    "mean_saturation": 0.057,
+    "accent_area_ratio": 0.009,
+    "body_contrast_ratio": 14.955,
+    "fv_whitespace_ratio": 0.006,
     "content_max_width_px": 546.0,
     "section_count": 6.0,
-    "section_space_mean_px": 126.4,
+    "section_space_mean_px": 126.35,
     "section_space_std_px": 115.45,
     "center_align_ratio": 0.073,
-    "image_area_ratio": 0.347,
+    "image_area_ratio": 0.335,
     "radius_distinct_count": 2.0,
     "radius_mode_is_pill": 0.0,
-    "motion_element_count": 2.0,
-    "transition_element_ratio": 0.228
+    "motion_element_count": 3.0,
+    "transition_element_ratio": 0.232
    },
    "categories": {
     "corporate": 20,
     "lp_store": 7,
-    "lp_service": 4,
-    "lp_event": 2
+    "lp_service": 5,
+    "lp_event": 3
    },
-   "modern_tech_mean": 2.272727272727273,
+   "modern_tech_mean": 2.2,
    "representatives": [
-    "https://3rd-inc.jp/",
+    "https://ace-industry.co.jp/danikuru/",
     "https://giftee-biz-10th.com/",
-    "https://tattoo-rays.com/",
+    "https://3rd-inc.jp/",
+    "https://www.rgf-professional.jp/",
     "https://smarthr.jp/smarthr-10th-anniversary/",
-    "https://45rpm.jp/ja/",
-    "https://www.rgf-professional.jp/"
+    "https://tattoo-rays.com/"
    ]
   },
   {
    "id": "quiet_color",
    "name": "色で見せる標準型",
    "description": "色や写真を効かせ、見出しや余白は標準的。親しみ・にぎわいの印象",
-   "size": 33,
+   "size": 35,
+   "ranges": {
+    "desktop": {
+     "body_font_size_px": [
+      14.0,
+      16.0
+     ],
+     "body_line_height_ratio": [
+      1.5,
+      1.8
+     ],
+     "body_letter_spacing_em": [
+      0.0,
+      0.05
+     ],
+     "heading_to_body_ratio": [
+      2.0,
+      3.46
+     ],
+     "font_size_levels": [
+      6.0,
+      8.5
+     ],
+     "font_family_count": [
+      1.0,
+      2.0
+     ],
+     "body_chars_per_line": [
+      18.95,
+      33.0
+     ],
+     "color_count_95": [
+      134.0,
+      276.0
+     ],
+     "bg_lightness": [
+      0.977,
+      0.9975
+     ],
+     "mean_saturation": [
+      0.1075,
+      0.2425
+     ],
+     "accent_area_ratio": [
+      0.052,
+      0.159
+     ],
+     "body_contrast_ratio": [
+      11.625,
+      18.85
+     ],
+     "fv_whitespace_ratio": [
+      0.0,
+      0.201
+     ],
+     "content_max_width_px": [
+      394.5,
+      614.0
+     ],
+     "section_count": [
+      4.0,
+      9.0
+     ],
+     "section_space_mean_px": [
+      23.6,
+      66.05000000000001
+     ],
+     "section_space_std_px": [
+      25.3,
+      57.65
+     ],
+     "center_align_ratio": [
+      0.026000000000000002,
+      0.3095
+     ],
+     "image_area_ratio": [
+      0.333,
+      0.6185
+     ],
+     "radius_distinct_count": [
+      1.0,
+      3.0
+     ],
+     "radius_mode_is_pill": [
+      0.0,
+      1.0
+     ],
+     "motion_element_count": [
+      0.0,
+      0.0
+     ],
+     "transition_element_ratio": [
+      0.08399999999999999,
+      0.3325
+     ]
+    },
+    "mobile": {
+     "body_font_size_px": [
+      13.0,
+      14.0
+     ],
+     "body_line_height_ratio": [
+      1.5,
+      1.71
+     ],
+     "body_letter_spacing_em": [
+      0.0,
+      0.05
+     ],
+     "heading_to_body_ratio": [
+      1.64,
+      2.86
+     ],
+     "font_size_levels": [
+      6.0,
+      9.0
+     ],
+     "font_family_count": [
+      1.0,
+      2.0
+     ],
+     "body_chars_per_line": [
+      18.775000000000002,
+      25.15
+     ],
+     "color_count_95": [
+      150.0,
+      305.0
+     ],
+     "bg_lightness": [
+      0.984,
+      0.998
+     ],
+     "mean_saturation": [
+      0.107,
+      0.222
+     ],
+     "accent_area_ratio": [
+      0.069,
+      0.176
+     ],
+     "body_contrast_ratio": [
+      11.96,
+      19.41
+     ],
+     "fv_whitespace_ratio": [
+      0.02,
+      0.241
+     ],
+     "content_max_width_px": [
+      304.0,
+      343.0
+     ],
+     "section_count": [
+      3.0,
+      9.0
+     ],
+     "section_space_mean_px": [
+      25.8,
+      51.8
+     ],
+     "section_space_std_px": [
+      20.5,
+      42.2
+     ],
+     "center_align_ratio": [
+      0.032,
+      0.282
+     ],
+     "image_area_ratio": [
+      0.311,
+      0.545
+     ],
+     "radius_distinct_count": [
+      1.0,
+      3.0
+     ],
+     "radius_mode_is_pill": [
+      0.0,
+      1.0
+     ],
+     "motion_element_count": [
+      0.0,
+      0.0
+     ],
+     "transition_element_ratio": [
+      0.076,
+      0.316
+     ]
+    }
+   },
    "medians": {
     "body_font_size_px": 15.0,
     "body_line_height_ratio": 1.66,
-    "body_letter_spacing_em": 0.0,
-    "heading_to_body_ratio": 2.57,
+    "body_letter_spacing_em": 0.009,
+    "heading_to_body_ratio": 2.5,
     "font_size_levels": 7.0,
     "font_family_count": 2.0,
-    "body_chars_per_line": 26.9,
+    "body_chars_per_line": 26.7,
     "color_count_95": 189.0,
-    "bg_lightness": 0.993,
-    "mean_saturation": 0.156,
-    "accent_area_ratio": 0.107,
-    "body_contrast_ratio": 13.875,
-    "fv_whitespace_ratio": 0.139,
-    "content_max_width_px": 500.0,
+    "bg_lightness": 0.991,
+    "mean_saturation": 0.148,
+    "accent_area_ratio": 0.093,
+    "body_contrast_ratio": 15.115,
+    "fv_whitespace_ratio": 0.119,
+    "content_max_width_px": 497.0,
     "section_count": 6.0,
-    "section_space_mean_px": 49.3,
-    "section_space_std_px": 35.0,
+    "section_space_mean_px": 50.2,
+    "section_space_std_px": 36.6,
     "center_align_ratio": 0.098,
-    "image_area_ratio": 0.432,
+    "image_area_ratio": 0.427,
     "radius_distinct_count": 2.0,
     "radius_mode_is_pill": 0.0,
     "motion_element_count": 0.0,
@@ -140,17 +710,17 @@
    "categories": {
     "corporate": 18,
     "lp_store": 10,
-    "lp_service": 3,
+    "lp_service": 5,
     "lp_event": 2
    },
-   "modern_tech_mean": 1.3636363636363635,
+   "modern_tech_mean": 1.4,
    "representatives": [
     "https://tokyo-festival.jp/2021/",
-    "http://ringo-applepie.com/",
     "https://flyingcat.jp/",
+    "http://ringo-applepie.com/",
     "https://www.hankyu.co.jp/",
     "http://www.hunterboots.jp/hunter/",
-    "https://www.backdrophome.com/"
+    "https://panasonic.co.jp/design/"
    ]
   },
   {
@@ -158,45 +728,235 @@
    "name": "色も表現も大胆",
    "description": "色・大きな見出し・余白・動きを全部効かせる。華やか・遊び心の印象",
    "size": 46,
+   "ranges": {
+    "desktop": {
+     "body_font_size_px": [
+      14.0,
+      16.0
+     ],
+     "body_line_height_ratio": [
+      1.6,
+      1.975
+     ],
+     "body_letter_spacing_em": [
+      0.0,
+      0.05
+     ],
+     "heading_to_body_ratio": [
+      4.4175,
+      9.647499999999999
+     ],
+     "font_size_levels": [
+      8.0,
+      10.0
+     ],
+     "font_family_count": [
+      2.0,
+      4.0
+     ],
+     "body_chars_per_line": [
+      23.05,
+      32.349999999999994
+     ],
+     "color_count_95": [
+      79.25,
+      232.5
+     ],
+     "bg_lightness": [
+      0.9295,
+      0.998
+     ],
+     "mean_saturation": [
+      0.12675,
+      0.219
+     ],
+     "accent_area_ratio": [
+      0.06175,
+      0.19775
+     ],
+     "body_contrast_ratio": [
+      3.8575,
+      17.2075
+     ],
+     "fv_whitespace_ratio": [
+      0.0,
+      0.11875
+     ],
+     "content_max_width_px": [
+      404.25,
+      604.25
+     ],
+     "section_count": [
+      4.0,
+      8.0
+     ],
+     "section_space_mean_px": [
+      63.175,
+      104.52499999999999
+     ],
+     "section_space_std_px": [
+      50.125,
+      86.6
+     ],
+     "center_align_ratio": [
+      0.03425,
+      0.18675
+     ],
+     "image_area_ratio": [
+      0.334,
+      0.574
+     ],
+     "radius_distinct_count": [
+      2.0,
+      5.0
+     ],
+     "radius_mode_is_pill": [
+      0.0,
+      1.0
+     ],
+     "motion_element_count": [
+      1.0,
+      16.0
+     ],
+     "transition_element_ratio": [
+      0.11925,
+      0.25025
+     ]
+    },
+    "mobile": {
+     "body_font_size_px": [
+      12.0,
+      14.0
+     ],
+     "body_line_height_ratio": [
+      1.6,
+      1.8450000000000002
+     ],
+     "body_letter_spacing_em": [
+      0.0,
+      0.05375
+     ],
+     "heading_to_body_ratio": [
+      2.94,
+      5.2675
+     ],
+     "font_size_levels": [
+      7.0,
+      10.0
+     ],
+     "font_family_count": [
+      2.0,
+      4.0
+     ],
+     "body_chars_per_line": [
+      19.75,
+      24.6
+     ],
+     "color_count_95": [
+      89.75,
+      238.5
+     ],
+     "bg_lightness": [
+      0.9295,
+      0.998
+     ],
+     "mean_saturation": [
+      0.12175,
+      0.244
+     ],
+     "accent_area_ratio": [
+      0.064,
+      0.23775
+     ],
+     "body_contrast_ratio": [
+      5.17,
+      16.675
+     ],
+     "fv_whitespace_ratio": [
+      0.0,
+      0.2255
+     ],
+     "content_max_width_px": [
+      304.25,
+      347.75
+     ],
+     "section_count": [
+      4.0,
+      7.75
+     ],
+     "section_space_mean_px": [
+      39.349999999999994,
+      72.45
+     ],
+     "section_space_std_px": [
+      32.6,
+      63.375
+     ],
+     "center_align_ratio": [
+      0.053250000000000006,
+      0.19875
+     ],
+     "image_area_ratio": [
+      0.32825,
+      0.578
+     ],
+     "radius_distinct_count": [
+      2.0,
+      5.0
+     ],
+     "radius_mode_is_pill": [
+      0.0,
+      1.0
+     ],
+     "motion_element_count": [
+      2.0,
+      14.25
+     ],
+     "transition_element_ratio": [
+      0.08275,
+      0.24775
+     ]
+    }
+   },
    "medians": {
-    "body_font_size_px": 15.0,
+    "body_font_size_px": 14.5,
     "body_line_height_ratio": 1.8,
-    "body_letter_spacing_em": 0.0275,
-    "heading_to_body_ratio": 6.67,
+    "body_letter_spacing_em": 0.024,
+    "heading_to_body_ratio": 6.625,
     "font_size_levels": 9.0,
     "font_family_count": 3.0,
     "body_chars_per_line": 26.9,
     "color_count_95": 140.0,
-    "bg_lightness": 0.9944999999999999,
-    "mean_saturation": 0.175,
-    "accent_area_ratio": 0.1215,
-    "body_contrast_ratio": 12.63,
+    "bg_lightness": 0.992,
+    "mean_saturation": 0.16849999999999998,
+    "accent_area_ratio": 0.1125,
+    "body_contrast_ratio": 11.885000000000002,
     "fv_whitespace_ratio": 0.0,
-    "content_max_width_px": 523.5,
+    "content_max_width_px": 520.0,
     "section_count": 6.0,
     "section_space_mean_px": 83.6,
-    "section_space_std_px": 67.15,
-    "center_align_ratio": 0.0815,
-    "image_area_ratio": 0.4015,
+    "section_space_std_px": 66.35,
+    "center_align_ratio": 0.0865,
+    "image_area_ratio": 0.4255,
     "radius_distinct_count": 3.0,
     "radius_mode_is_pill": 0.0,
     "motion_element_count": 5.0,
-    "transition_element_ratio": 0.179
+    "transition_element_ratio": 0.1855
    },
    "categories": {
-    "corporate": 23,
+    "corporate": 24,
     "lp_store": 12,
     "lp_service": 7,
-    "lp_event": 4
+    "lp_event": 3
    },
-   "modern_tech_mean": 2.1739130434782608,
+   "modern_tech_mean": 2.130434782608696,
    "representatives": [
     "https://yoneshima-shuzo.co.jp/",
     "https://shop.fruoats.jp/",
     "https://www.gunze.co.jp/130th/",
     "https://school.kawa-sui.com/",
     "https://karada-camp.com/",
-    "https://www.positive.co.jp/"
+    "https://cybozu.co.jp/sodelab/"
    ]
   }
  ]

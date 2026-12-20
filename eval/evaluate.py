@@ -65,8 +65,10 @@ def measure(paths: list[Path], out_dir: Path) -> pd.DataFrame:
     return df
 
 
-def judge(value, entry) -> str:
+def judge(value, entry, taste_range=None) -> str:
     ex = entry["excellent"]
+    if taste_range and "share" not in ex:
+        ex = {"p25": taste_range[0], "p75": taste_range[1]}
     if value is None or (isinstance(value, float) and np.isnan(value)):
         return "-"
     if "share" in ex:
@@ -91,9 +93,21 @@ def train(ref: pd.DataFrame, cols: list[str]) -> dict:
     return models
 
 
-def report(samples: pd.DataFrame, g: dict, models: dict) -> tuple[str, list[dict]]:
+# 系統ごとの範囲で判定する特徴（表現の強さの軸に入っていて、テイストで目安が変わるもの）
+TASTE_FEATURES = {"heading_to_body_ratio", "section_space_mean_px", "section_space_std_px"}
+
+
+def page_taste(url: str) -> str | None:
+    import re
+    from urllib.parse import unquote, urlsplit
+    html = Path(unquote(urlsplit(url).path)).read_text(encoding="utf-8", errors="ignore")[:4000]
+    m = re.search(r'<html[^>]*data-taste="([a-z-]+)"', html)
+    return m.group(1).replace("-", "_") if m else None
+
+
+def report(samples: pd.DataFrame, g: dict, models: dict, tastes: dict | None = None) -> tuple[str, list[dict]]:
     lines = ["# スキル出力の評価", "",
-             "採点する特徴はスキルの指示に対応するもの。◎ 優れたサイトの25〜75%点に入る／○ 範囲外だが普通のサイトより優れた側／× 普通のサイト側。",
+             "採点する特徴はスキルの指示に対応するもの。ページに data-taste があれば、見出しの比と余白はその系統の優れたサイトの範囲で判定する。◎ 優れたサイトの25〜75%点に入る／○ 範囲外だが普通のサイトより優れた側／× 普通のサイト側。",
              "確率は「優れたサイトである確率」（MVPの優れた／普通のサイトで学習したロジスティック回帰）。", ""]
     summary = []
     for vp, d in samples.groupby("viewport"):
@@ -107,13 +121,15 @@ def report(samples: pd.DataFrame, g: dict, models: dict) -> tuple[str, list[dict
         for (_, row), prob in zip(d.iterrows(), probs):
             cells = []
             hits = 0
+            q = (tastes or {}).get(page_taste(row["url"]))
             for c in key:
-                j = judge(row.get(c), feats[c])
+                tr = q["ranges"].get(vp, {}).get(c) if q and c in TASTE_FEATURES else None
+                j = judge(row.get(c), feats[c], tr)
                 hits += j == "◎"
                 cells.append(f"{fmt(row.get(c))} {j}")
             floor_ng = [LABELS_JA[c] for c, (lo, hi) in FLOORS.items()
                         if pd.notna(row.get(c)) and ((lo is not None and row[c] < lo) or (hi is not None and row[c] > hi))]
-            lines.append(f"| {row['name']} | " + " | ".join(cells) + f" | {'OK' if not floor_ng else '× ' + '・'.join(floor_ng)} | {prob:.0%} |")
+            lines.append(f"| {row['name']}{'（' + q['name'] + '）' if q else ''} | " + " | ".join(cells) + f" | {'OK' if not floor_ng else '× ' + '・'.join(floor_ng)} | {prob:.0%} |")
             summary.append({"name": row["name"], "viewport": vp, "in_range": hits, "key": len(key),
                             "floor_ok": not floor_ng, "p_excellent": float(prob)})
         lines.append("")
@@ -132,7 +148,9 @@ def main(argv=None) -> int:
     models = train(ref, cols)
     args.out.mkdir(parents=True, exist_ok=True)
     samples = measure(args.pages, args.out)
-    md, summary = report(samples, g, models)
+    from analysis.systematize import taste_axes
+    tastes = {q["id"]: q for q in taste_axes(ref)["quadrants"]}
+    md, summary = report(samples, g, models, tastes)
     (args.out / "report.md").write_text(md, encoding="utf-8")
     (args.out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     samples.to_csv(args.out / "features.csv", index=False)
