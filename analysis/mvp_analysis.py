@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 
 import numpy as np
@@ -67,7 +68,7 @@ def load_from_export(path: Path) -> pd.DataFrame:
     meas = meas.drop_duplicates(["site_id", "viewport"], keep="first")
     meas = meas[meas["status"] == "ok"].reset_index(drop=True)
     feats = pd.json_normalize(meas["features"].tolist())
-    feats = feats[[c for c in feats.columns if not c.startswith("_")]]
+    feats.columns = [c.replace("_meta.", "meta_") for c in feats.columns]
     return pd.concat([meas[["site_id", "url", "label", "viewport"]], feats], axis=1)
 
 
@@ -94,6 +95,29 @@ def load_from_supabase() -> pd.DataFrame:
     feats = feats[[c for c in feats.columns if not c.startswith("_")]]
     meas = pd.concat([meas[["site_id", "viewport"]].reset_index(drop=True), feats], axis=1)
     return meas.merge(scores, on="site_id")
+
+
+# ---------------------------------------------------------------- 品質チェック
+# 正しく測れていない計測を分析から外す（2026-12-20 の MVP 計測で見つかったもの）
+ERROR_TITLE = re.compile(
+    r"^(403|404|500|502|503)\b|forbidden|not found|^sorry$|リニューアルのお知らせ|ページが見つかりません|"
+    r"お探しのページ|サイト移転|閉鎖|公開を終了|終了しました",
+    re.I,
+)
+
+
+def quality_filter(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(残す行, 外した行と理由)。_meta 列（meta_title, meta_page_height, meta_viewport_height）があるときだけ判定する。"""
+    reasons = pd.Series("", index=df.index)
+    if "meta_title" in df.columns:
+        err = df["meta_title"].fillna("").str.strip().apply(lambda t: bool(ERROR_TITLE.search(t)))
+        reasons[err] = "エラーページ（閉鎖・移転など）"
+    if {"meta_page_height", "meta_viewport_height"} <= set(df.columns):
+        # ページの高さが画面1枚分しかない：内側の箱がスクロールする作りで、最初の画面しか測れていない
+        one = (df["meta_page_height"] <= df["meta_viewport_height"] + 10) & (reasons == "")
+        reasons[one] = "1画面分しか測れていない（内側の箱がスクロールする作り）"
+    dropped = df[reasons != ""].assign(reason=reasons[reasons != ""])
+    return df[reasons == ""], dropped
 
 
 # ---------------------------------------------------------------- 統計
@@ -183,8 +207,13 @@ def fmt(v, d=3):
     return "" if pd.isna(v) else f"{v:.{d}g}" if isinstance(v, float) else str(v)
 
 
-def write_report(out_dir: Path, by_vp: dict) -> str:
+def write_report(out_dir: Path, by_vp: dict, dropped: pd.DataFrame | None = None) -> str:
     lines = ["# MVP分析レポート", ""]
+    if dropped is not None and not dropped.empty:
+        lines += ["## 分析から外した計測", "", "| 画面幅 | ラベル | 理由 | 件数 |", "| --- | --- | --- | --- |"]
+        for (vp, lab, why), n in dropped.groupby(["viewport", "label", "reason"]).size().items():
+            lines.append(f"| {vp} | {lab} | {why} | {n} |")
+        lines += ["", "一覧は excluded.csv。", ""]
     for vp, (tests, auc, auc_sd, coef, n_ex, n_od) in by_vp.items():
         n_medium = int(tests["medium_or_larger"].sum())
         go = n_medium >= PROCEED_MIN_FEATURES
@@ -215,6 +244,10 @@ def write_report(out_dir: Path, by_vp: dict) -> str:
 
 def run(df: pd.DataFrame, out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
+    df, dropped = quality_filter(df)
+    if not dropped.empty:
+        cols_keep = [c for c in ["viewport", "label", "url", "meta_title", "reason"] if c in dropped.columns]
+        dropped[cols_keep].to_csv(out_dir / "excluded.csv", index=False)
     df, cols = prepare(df)
     results = {}
     for vp, part in df.groupby("viewport"):
@@ -223,7 +256,7 @@ def run(df: pd.DataFrame, out_dir: Path) -> dict:
         tests.to_csv(out_dir / f"feature_tests_{vp}.csv", index=False)
         coef.to_csv(out_dir / f"logistic_coefficients_{vp}.csv", index=False)
         results[vp] = (tests, auc, sd, coef, int((part.label == "excellent").sum()), int((part.label == "ordinary").sum()))
-    write_report(out_dir, results)
+    write_report(out_dir, results, dropped)
     return results
 
 
