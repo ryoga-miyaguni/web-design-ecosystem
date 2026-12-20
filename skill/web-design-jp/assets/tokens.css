@@ -56,11 +56,6 @@
     --space-m: 56px;          /* 範囲 33〜81px、中央値 49px */
     --space-l: 96px;
   }
-  /* スマホは倍率をそのまま使う（PCの clamp の下限で倍率が打ち消されないように） */
-  :root, [data-taste] {
-    --h1: calc(var(--body-size) * var(--h1-ratio));
-    --h2: calc(var(--body-size) * var(--h2-ratio));
-  }
 }
 
 /* ---- テイスト ---- */
@@ -112,6 +107,16 @@
   [data-taste="bold-mono"] { --h1-ratio: 4; --space-m: 56px; --space-l: 96px; }
   [data-taste="quiet-color"] { --h1-ratio: 2.75; --space-m: 52px; --space-l: 88px; }
   [data-taste="bold-color"] { --h1-ratio: 3.75; --space-m: 48px; --space-l: 88px; }
+}
+
+/* スマホは倍率をそのまま使う。テイストの --h1 / --h2（clamp）より後ろに置いて、必ずこちらが効くようにする。
+   色や倍率を上書きするときも、スマホの値は @media の中で、このブロックより前に書く */
+@media (max-width: 767px) {
+  :root[data-taste], :root {
+    --h1: calc(var(--body-size) * var(--h1-ratio));
+    --h2: calc(var(--body-size) * var(--h2-ratio));
+  }
+  [data-taste^="bold"] { --h2-ratio: 1.8; }
 }
 
 /* ---- 土台のスタイル ---- */

@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="quiet-mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株式会社ミナト設計｜沖縄・浦添の建築設計事務所</title>
+<meta name="description" content="沖縄県浦添市の建築設計事務所、株式会社ミナト設計。注文住宅の設計、改修とリノベーション、小さな店舗の設計を手がけています。">
+<style>
+/*
+ * web-design-jp の土台トークン。
+ * 数値は優れた日本語サイト（MVP 161件）の分布から決めた（references/numbers.md）。
+ * <html data-taste="quiet-mono | bold-mono | quiet-color | bold-color"> でテイストを切り替える。
+ * 色（--accent など）はブランドに合わせて上書きしてよい。余白と文字の比率は下限を割らないこと。
+ */
+
+:root {
+  /* ---- 本文：差が出なかった「最低線」。どのテイストでも共通 ---- */
+  --font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-latin: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body-size: 16px;          /* 優れたサイトの中央値 15px、範囲 14〜16px */
+  --body-leading: 1.8;        /* 範囲 1.6〜1.9 */
+  --body-tracking: 0.04em;    /* 範囲 0〜0.05em */
+  --measure: 30em;            /* 本文1行は30字前後まで（中央値28字、75%点35字） */
+
+  /* ---- 色：テイストで上書き ---- */
+  --bg: #ffffff;
+  --bg-alt: #f5f5f3;
+  --text: #1a1a1a;            /* 本文コントラストは 4.5:1 以上（中央値 14:1） */
+  --text-muted: #5c5c5c;
+  --line: #e2e2e0;
+  --accent: #1a1a1a;
+  --on-accent: #ffffff;
+
+  /* ---- 見出し：ジャンプ率（本文の何倍か） ---- */
+  --h1-ratio: 4;              /* 主見出し。優れたサイトの中央値 4.3、下限 2.5 */
+  --h2-ratio: 2;
+  --h3-ratio: 1.25;
+  --h1: clamp(calc(var(--body-size) * 2.75), 7vw, calc(var(--body-size) * var(--h1-ratio)));
+  --h2: clamp(calc(var(--body-size) * 1.6), 3.6vw, calc(var(--body-size) * var(--h2-ratio)));
+  --h3: calc(var(--body-size) * var(--h3-ratio));
+  --heading-leading: 1.3;
+  --heading-weight: 700;
+
+  /* ---- 余白：近接とリズム。3段階を使い分ける ---- */
+  --space-s: 48px;            /* 同じ話題の中の区切り */
+  --space-m: 80px;            /* 通常のセクションの上下（範囲 40〜111px、中央値 66px） */
+  --space-l: 144px;           /* 章の切り替わり・最初と最後 */
+  --gutter: 24px;             /* スマホの左右余白（優れたサイトは約21px、普通は15px） */
+  --content: 720px;           /* 本文段の最大幅（中央値 700px、普通 898px） */
+  --wide: 1120px;             /* 写真・カード並びの最大幅 */
+
+  --radius: 999px;            /* ボタンは丸ボタン型が最多（43%） */
+  --radius-card: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --body-size: 15px;
+    --h1-ratio: 3;            /* スマホの中央値 2.9、範囲 2.1〜4.4 */
+    --h2-ratio: 1.7;
+    --space-s: 32px;
+    --space-m: 56px;          /* 範囲 33〜81px、中央値 49px */
+    --space-l: 96px;
+  }
+  /* スマホは倍率をそのまま使う（PCの clamp の下限で倍率が打ち消されないように） */
+  :root, [data-taste] {
+    --h1: calc(var(--body-size) * var(--h1-ratio));
+    --h2: calc(var(--body-size) * var(--h2-ratio));
+  }
+}
+
+/* ---- テイスト ---- */
+/* 静かなモノトーン：色を抑え、見出し・余白は控えめ。落ち着き・誠実 */
+[data-taste="quiet-mono"] {
+  --h1-ratio: 3;
+  --space-m: 64px;
+  --space-l: 112px;
+  --heading-weight: 600;
+  --bg-alt: #f6f5f2;
+}
+
+/* 大胆なモノトーン：色を抑え、大きな見出し・広い余白・動き。洗練・先進的 */
+[data-taste="bold-mono"] {
+  --h1-ratio: 7;
+  --h2-ratio: 2.6;
+  --h1: clamp(calc(var(--body-size) * 3), 9vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 96px;
+  --space-l: 160px;
+  --heading-leading: 1.15;
+  --bg-alt: #f2f2f0;
+}
+
+/* 色で見せる標準型：色・写真を効かせ、見出し・余白は標準。親しみ・にぎわい */
+[data-taste="quiet-color"] {
+  --h1-ratio: 3.25;
+  --space-m: 72px;
+  --space-l: 120px;
+  --accent: #e8452c;
+  --bg-alt: #fff4e8;
+  --radius-card: 16px;
+}
+
+/* 色も表現も大胆：色・大きな見出し・余白・動きを全部効かせる。華やか・遊び心 */
+[data-taste="bold-color"] {
+  --h1-ratio: 6;
+  --h2-ratio: 2.4;
+  --h1: clamp(calc(var(--body-size) * 3), 8.5vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 80px;
+  --space-l: 128px;
+  --heading-leading: 1.2;
+  --accent: #2f5bea;
+  --bg-alt: #eef2ff;
+  --radius-card: 24px;
+}
+
+@media (max-width: 767px) {
+  [data-taste="quiet-mono"] { --h1-ratio: 2.6; --space-m: 48px; --space-l: 80px; }
+  [data-taste="bold-mono"] { --h1-ratio: 4; --space-m: 56px; --space-l: 96px; }
+  [data-taste="quiet-color"] { --h1-ratio: 2.75; --space-m: 52px; --space-l: 88px; }
+  [data-taste="bold-color"] { --h1-ratio: 3.75; --space-m: 48px; --space-l: 88px; }
+}
+
+/* ---- 土台のスタイル ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  letter-spacing: var(--body-tracking);
+  font-feature-settings: "palt" 0;
+  text-align: left;               /* 本文は左揃え。中央揃えは .center を付けた見出し・キャッチ・ボタンだけ */
+}
+h1, h2, h3 {
+  line-height: var(--heading-leading); font-weight: var(--heading-weight); letter-spacing: 0.02em; margin: 0;
+  word-break: auto-phrase;        /* 日本語の見出しを文節で折り返す（「給与 / も、」のような泣き別れを防ぐ） */
+  text-wrap: balance;
+}
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+p { margin: 0; }
+main p { max-width: var(--measure); }   /* 本文の段落だけ。注記を横長にしたいときは .no-measure */
+.no-measure { max-width: none !important; }
+p + p { margin-top: 1em; }
+img { display: block; max-width: 100%; height: auto; }
+/* ファーストビュー：全面の写真に見出しを重ねる型。優れたサイトは最初の画面を写真・映像で埋めている */
+.hero-cover { position: relative; min-height: min(100svh, 860px); display: grid; align-items: end; color: #fff; isolation: isolate; }
+.hero-cover > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.15) 70%); }
+.hero-cover h1, .hero-cover p { text-shadow: 0 1px 24px rgba(0,0,0,.25); }  /* 明るい写真でも白文字が読めるように */
+.hero-cover .eyebrow { color: rgba(255,255,255,.85); }
+/* 写真の枠。src を実際の写真に差し替える。写真が無いうちは単色のSVGを入れておく */
+.ph { width: 100%; height: 100%; object-fit: cover; background: var(--bg-alt); }
+a { color: inherit; transition: color 0.3s var(--ease), opacity 0.3s var(--ease); }
+a:hover { opacity: 0.7; }
+/* 押せるもの・カードには小さな動きを付ける（優れたサイトはトランジション付きの要素が約2倍） */
+.card, .button, details, summary { transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.3s var(--ease), opacity 0.3s var(--ease); }
+
+.section { padding-block: var(--space-m); }
+.section--lead, .section--chapter { padding-block: var(--space-l); }
+.section--tight { padding-block: var(--space-s); }   /* 帯・流れる文字・短い告知など、内容が1行程度のものだけ */
+.section--alt { background: var(--bg-alt); }
+/* 黒地（暗い色面）の章。文字色・線の色も一緒に切り替わる */
+.section--dark { background: var(--dark, #111); color: #f2f2f2; --text: #f2f2f2; --text-muted: #a8a8a8; --line: #2e2e2e; --accent: #f2f2f2; --on-accent: #111; }
+.container { width: min(100% - var(--gutter) * 2, var(--wide)); margin-inline: auto; }
+.prose { max-width: var(--content); }
+.stack > * + * { margin-top: var(--space-s); }
+.center { text-align: center; }
+.eyebrow { font-family: var(--font-latin); font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+
+.button {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 0.9em 2em; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent);
+  text-decoration: none; font-weight: 700; letter-spacing: 0.06em;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-taste^="bold"] .reveal { animation: reveal 0.9s var(--ease) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}
+
+/* 動きを減らす設定のときは、出現・ホバー・自分で足した動きを全部止める */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ================================================================
+   ミナト設計：ページ固有のスタイル（quiet-mono をブランドに合わせて調整）
+   ================================================================ */
+[data-taste="quiet-mono"] {
+  --text: #1e1e1c;
+  --text-muted: #57574f;
+  --line: #dcd9d1;
+  --bg-alt: #f4f2ed;
+  --accent: #2e4a43;          /* ごく小さなアクセント：深い福木の緑 */
+  --on-accent: #ffffff;
+  --radius-card: 4px;
+}
+h1, h2 { font-family: var(--font-serif); font-weight: 600; }
+.latin { font-family: var(--font-latin); }
+.eyebrow { display: block; margin-bottom: 16px; }
+.eyebrow::before { content: ""; display: inline-block; width: 24px; height: 1px; margin-right: 12px; vertical-align: middle; background: var(--accent); }
+.section--dark .eyebrow::before, .hero-cover .eyebrow::before { background: currentColor; }
+.muted { color: var(--text-muted); }
+.lead-text { font-size: 17px; }
+
+/* ---- ヘッダー（写真に重ねる） ---- */
+.site-header { position: absolute; inset: 0 0 auto; z-index: 20; color: #fff; }
+.site-header__inner { display: flex; align-items: center; gap: 40px; height: 88px; padding-inline: clamp(20px, 4vw, 56px); }
+.logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; line-height: 1.2; }
+.logo svg { flex: none; }
+.logo__name { font-family: var(--font-serif); font-size: 19px; font-weight: 600; letter-spacing: 0.14em; }
+.logo__sub { display: block; font-family: var(--font-latin); font-size: 10px; letter-spacing: 0.24em; opacity: 0.85; margin-top: 2px; }
+.gnav { margin-left: auto; }
+.gnav ul { display: flex; gap: 32px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.gnav a { text-decoration: none; padding-block: 8px; }
+.button--line { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.75); padding: 0.7em 1.6em; font-size: 14px; }
+.button--line:hover { background: #fff; color: var(--text); opacity: 1; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu__panel { position: absolute; top: 56px; right: 0; width: min(78vw, 300px); background: #fff; color: var(--text); border-radius: 12px; padding: 8px 24px; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+.menu__panel a { display: block; padding: 14px 0; text-decoration: none; border-bottom: 1px solid var(--line); font-size: 15px; }
+.menu__panel li:last-child a { border-bottom: 0; }
+.menu__panel ul { list-style: none; margin: 0; padding: 0; }
+
+/* ---- ファーストビュー（A 全面写真） ---- */
+.hero-cover .container { padding-block: 160px 72px; }
+.hero h1 { font-size: var(--h1); letter-spacing: 0.08em; line-height: 1.45; }
+.hero__lead { margin-top: 28px; max-width: 30em; font-size: 16px; }
+.hero__foot { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.35); font-size: 12px; letter-spacing: 0.12em; }
+.hero__foot span { opacity: 0.9; }
+.scroll-cue { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-latin); }
+.scroll-cue::after { content: ""; width: 48px; height: 1px; background: currentColor; }
+
+/* ---- メッセージ：縦書きの見出しと、風の通り道の断面スケッチ ---- */
+.message__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(48px, 9vw, 128px); align-items: start; }
+.message h2 { writing-mode: vertical-rl; font-size: var(--h2); line-height: 1.9; letter-spacing: 0.16em; min-height: 9em; }
+.message .prose p { font-size: 16px; }
+.signature { margin-top: 32px; font-size: 14px; color: var(--text-muted); }
+.signature strong { display: inline-block; margin-left: 12px; font-family: var(--font-serif); font-size: 18px; color: var(--text); font-weight: 600; letter-spacing: 0.12em; }
+.drawing { margin: var(--space-s) 0 0; padding: clamp(20px, 4vw, 48px); border-radius: var(--radius-card);
+  background-color: #fbfaf7;
+  background-image: linear-gradient(#ebe8e1 1px, transparent 1px), linear-gradient(90deg, #ebe8e1 1px, transparent 1px);
+  background-size: 24px 24px; }
+.drawing svg { display: block; width: 100%; height: auto; }
+.drawing figcaption { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin-top: 32px; }
+.drawing__item { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 14px; line-height: 1.7; }
+.drawing__num { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--text); display: grid; place-items: center; font-family: var(--font-latin); font-size: 13px; }
+.drawing__item b { display: block; font-size: 15px; margin-bottom: 2px; }
+
+/* ---- 私たちについて ---- */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 96px); align-items: center; }
+.split__photo img { aspect-ratio: 4 / 5; border-radius: var(--radius-card); }
+.split .prose > h2 { margin-bottom: 32px; }
+.facts { display: grid; grid-template-columns: 7em 1fr; margin: 40px 0 0; max-width: 30em; font-size: 15px; }
+.facts dt, .facts dd { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--text-muted); }
+
+/* ---- 事業 ---- */
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: var(--space-s); }
+.section-head p { color: var(--text-muted); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+.card { display: block; text-decoration: none; }
+.card:hover { opacity: 1; }
+.card__photo { overflow: hidden; border-radius: var(--radius-card); }
+.card__photo img { aspect-ratio: 4 / 3; transition: transform 0.6s var(--ease); }
+.card:hover .card__photo img { transform: scale(1.04); }
+.card__num { display: block; margin-top: 24px; font-family: var(--font-latin); font-size: 13px; letter-spacing: 0.16em; color: var(--accent); }
+.card h3 { margin-top: 8px; font-family: var(--font-serif); font-size: 21px; font-weight: 600; }
+.card p { margin-top: 12px; font-size: 15px; color: var(--text-muted); }
+.more { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 14px; font-weight: 600; }
+.more::after { content: ""; width: 24px; height: 1px; background: currentColor; transition: width 0.4s var(--ease); }
+.card:hover .more::after, a.more:hover::after { width: 40px; }
+
+/* ---- 数字 ---- */
+.numbers { background-color: var(--bg-alt);
+  background-image: linear-gradient(rgba(30,30,28,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(30,30,28,.05) 1px, transparent 1px);
+  background-size: 24px 24px; }
+.numbers__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(40px, 7vw, 96px); align-items: end; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.stat { background: #fff; border-radius: var(--radius-card); padding: 32px 32px 28px; }
+.stat__label { font-size: 14px; color: var(--text-muted); }
+.stat__value { margin-top: 8px; font-family: var(--font-serif); font-size: 46px; font-weight: 600; line-height: 1.1; letter-spacing: 0.02em; }
+.stat__value small { font-size: 18px; margin-left: 4px; letter-spacing: 0.06em; }
+.stat__note { margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.years { margin-top: var(--space-s); }
+.years__bar { position: relative; display: grid; grid-template-columns: repeat(19, 1fr); height: 28px; border-bottom: 1px solid var(--text); }
+.years__bar span { border-left: 1px solid rgba(30,30,28,.35); height: 10px; align-self: end; }
+.years__bar span:first-child, .years__bar span:last-child { height: 28px; border-left-color: var(--accent); border-left-width: 2px; }
+.years__labels { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; color: var(--text-muted); }
+.years__labels b { color: var(--text); font-family: var(--font-latin); font-weight: 600; margin-right: 6px; }
+
+/* ---- お知らせ ---- */
+.news { list-style: none; margin: 0; padding: 0; max-width: 880px; border-top: 1px solid var(--line); }
+.news a { display: grid; grid-template-columns: 7.5em 6em 1fr auto; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.news a:hover { opacity: 1; background: linear-gradient(90deg, var(--bg-alt), transparent); }
+.news time { font-family: var(--font-latin); font-size: 14px; color: var(--text-muted); letter-spacing: 0.06em; }
+.tag { display: inline-block; justify-self: start; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--text-muted); }
+.news__title { font-size: 15px; }
+.news a::after { content: "→"; font-family: var(--font-latin); color: var(--text-muted); transition: transform 0.4s var(--ease); }
+.news a:hover::after { transform: translateX(4px); }
+
+/* ---- 採用 ---- */
+.recruit { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 96px); align-items: center; }
+.recruit img { aspect-ratio: 3 / 2; border-radius: var(--radius-card); }
+.recruit .prose > h2 { margin-bottom: 28px; }
+.recruit .button { margin-top: 36px; }
+.positions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding: 0; list-style: none; }
+.positions li { padding: 4px 14px; border-radius: 999px; background: #fff; font-size: 13px; }
+
+/* ---- お問い合わせ ---- */
+.section--dark { --dark: #22302c; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: center; }
+.contact h2 { margin-bottom: 28px; }
+.contact__box { display: grid; gap: 16px; }
+.contact__item { display: block; padding: 28px 32px; border: 1px solid rgba(255,255,255,.22); border-radius: var(--radius-card); text-decoration: none; }
+.contact__item:hover { opacity: 1; background: rgba(255,255,255,.06); }
+.contact__label { font-size: 13px; color: var(--text-muted); }
+.contact__tel { display: block; margin-top: 4px; font-family: var(--font-latin); font-size: 30px; letter-spacing: 0.06em; font-weight: 500; }
+.contact__go { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 18px; font-weight: 600; }
+.contact__go::after { content: "→"; font-family: var(--font-latin); transition: transform 0.4s var(--ease); }
+.contact__item:hover .contact__go::after { transform: translateX(6px); }
+
+/* ---- フッター ---- */
+.site-footer { padding-block: 64px 40px; font-size: 13px; color: var(--text-muted); }
+.site-footer__top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+.site-footer .logo { color: var(--text); }
+.site-footer address { font-style: normal; margin-top: 16px; line-height: 1.8; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; padding: 0; list-style: none; }
+.site-footer a { text-decoration: none; }
+.site-footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; }
+
+/* ---- スマホ ---- */
+@media (max-width: 900px) {
+  .gnav { display: none; }
+  .menu { display: block; margin-left: auto; }
+  .site-header__inner { gap: 12px; height: 72px; }
+  .site-header .button--line { padding: 0.6em 1.1em; font-size: 13px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .drawing figcaption { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .logo__sub { display: none; }
+  .hero-cover .container { padding-block: 120px 40px; }
+  .hero h1 { letter-spacing: 0.04em; }
+  .hero__lead { font-size: 15px; }
+  .hero__foot { margin-top: 40px; }
+  .hero__foot .scroll-cue { display: none; }
+  .message__grid { grid-template-columns: 1fr; gap: 32px; }
+  .message h2 { writing-mode: horizontal-tb; min-height: 0; line-height: 1.6; letter-spacing: 0.06em; }
+  .split, .numbers__grid, .recruit, .contact { grid-template-columns: 1fr; }
+  .split__photo img { aspect-ratio: 4 / 3; }
+  .cards { grid-template-columns: 1fr; gap: 48px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { padding: 20px; }
+  .stat__value { font-size: 36px; }
+  .stat__value small { font-size: 15px; }
+  .section-head { flex-direction: column; align-items: start; gap: 16px; }
+  .news a { grid-template-columns: auto 1fr; gap: 8px 16px; padding: 20px 0; }
+  .news__title { grid-column: 1 / -1; }
+  .news a::after { display: none; }
+  .contact__item { padding: 24px; }
+  .contact__tel { font-size: 26px; }
+}
+
+/* ヘッダー：ナビを畳んだら、行動ボタンをメニューボタンの隣（右端）へ */
+@media (max-width: 900px) { .site-header__inner > .button { margin-left: auto; } .site-header__inner > .menu { margin-left: 0; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="#top" aria-label="株式会社ミナト設計 トップへ">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 16 L15 5 L28 16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 14 V26 H23 V14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 21 C10 18, 18 24, 26 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/></svg>
+      <span><span class="logo__name">ミナト設計</span><span class="logo__sub">MINATO ARCHITECTS</span></span>
+    </a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#service">事業</a></li>
+        <li><a href="#numbers">実績</a></li>
+        <li><a href="#news">お知らせ</a></li>
+        <li><a href="#recruit">採用</a></li>
+      </ul>
+    </nav>
+    <a class="button button--line" href="#contact">お問い合わせ</a>
+    <details class="menu">
+      <summary aria-label="メニューを開く">
+        <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.5"/></svg>
+      </summary>
+      <nav class="menu__panel" aria-label="メインメニュー（スマホ）">
+        <ul>
+          <li><a href="#about">私たちについて</a></li>
+          <li><a href="#service">事業</a></li>
+          <li><a href="#numbers">実績</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#recruit">採用</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ファーストビュー：A 全面写真 -->
+  <section class="hero hero-cover" aria-labelledby="hero-title">
+    <img class="ph" alt="夕方の光に包まれた、深い軒のある平屋の外観（差し替え用の写真）"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23564f46'/%3E%3C/svg%3E">
+    <div class="container">
+      <span class="eyebrow">Architects in Urasoe, Okinawa</span>
+      <h1 id="hero-title">風と光が<br>通りぬける家を。</h1>
+      <p class="hero__lead">沖縄県浦添市の建築設計事務所です。島の気候と、そこに住む人の暮らしを読みとき、長く心地よく使える住まいと店をつくります。</p>
+      <div class="hero__foot">
+        <span>設計例｜港川の平屋（2024）</span>
+        <span class="scroll-cue">Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- メッセージ -->
+  <section class="section section--lead message" aria-labelledby="message-title">
+    <div class="container">
+      <div class="message__grid">
+        <h2 id="message-title">島の暮らしに、<br>ちょうどいい<br>家を。</h2>
+        <div>
+          <span class="eyebrow">Message</span>
+          <div class="prose">
+            <p class="lead-text">強い日差し、湿った空気、台風。沖縄の家には、本土とは違う工夫が要ります。</p>
+            <p>私たちは、図面を引く前に、敷地に立って風の向きと陽の動きを確かめることから始めます。深い軒、風が抜ける窓の位置、熱を逃がす高窓。昔の民家が持っていた知恵を、今の暮らしに合う形で取り入れています。</p>
+            <p>派手さよりも、十年後、二十年後に「この家でよかった」と思っていただけること。その一点を大切に、一軒ずつ丁寧に向き合っています。</p>
+          </div>
+          <p class="signature">株式会社ミナト設計 代表<strong>新垣 透</strong></p>
+        </div>
+      </div>
+
+      <figure class="drawing">
+        <svg viewBox="0 0 960 340" role="img" aria-labelledby="drawing-title">
+          <title id="drawing-title">風の通り道を示した平屋の断面スケッチ。深い軒が日差しをさえぎり、南の窓から入った風が北の窓へ抜け、こもった熱は高窓から逃げる。</title>
+          <g fill="none" stroke="#1e1e1c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <!-- 地面 -->
+            <path d="M30 290 H930"/>
+            <path d="M40 300 l-10 10 M80 300 l-10 10 M120 300 l-10 10 M160 300 l-10 10 M200 300 l-10 10 M760 300 l-10 10 M800 300 l-10 10 M840 300 l-10 10 M880 300 l-10 10 M920 300 l-10 10" stroke-width="1" stroke="#8a877f"/>
+            <!-- 基礎と床 -->
+            <path d="M240 290 V272 H720 V290"/>
+            <!-- 壁（窓の開口つき） -->
+            <path d="M250 272 V256 M250 178 V170"/>
+            <path d="M710 272 V256 M710 178 V170"/>
+            <path d="M250 256 H262 M250 178 H262 M698 256 H710 M698 178 H710" stroke-width="1.2"/>
+            <!-- 屋根（深い軒と高窓） -->
+            <path d="M140 186 L440 98 V80 H520 V98 L820 186"/>
+            <path d="M150 190 L440 106 M810 190 L520 106" stroke-width="1" stroke="#8a877f"/>
+            <path d="M448 84 V98 M512 84 V98" stroke-width="1.2"/>
+            <!-- 室内の天井 -->
+            <path d="M250 170 L440 114 M710 170 L520 114" stroke-width="1" stroke="#b9b5ab"/>
+            <!-- 木（福木） -->
+            <circle cx="870" cy="214" r="38"/>
+            <circle cx="846" cy="236" r="24"/>
+            <path d="M870 252 V290"/>
+            <!-- 太陽 -->
+            <circle cx="80" cy="56" r="20"/>
+            <path d="M80 22 V12 M80 100 V90 M46 56 H36 M124 56 H114 M56 32 l-7 -7 M104 80 l7 7 M104 32 l7 -7 M56 80 l-7 7" stroke-width="1.5"/>
+          </g>
+          <!-- 日差しの線：軒の先で止まる -->
+          <path d="M98 74 L142 184 L178 290" fill="none" stroke="#8a877f" stroke-width="1.5" stroke-dasharray="6 6"/>
+          <!-- 風の通り道 -->
+          <g fill="none" stroke="#2e4a43" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="10 8">
+            <path d="M40 230 C140 226, 200 220, 256 218 S 460 196, 560 210 S 700 222, 760 216 S 860 196, 920 160"/>
+            <path d="M470 236 C470 190, 484 150, 480 92 C478 70, 500 50, 560 36"/>
+          </g>
+          <g fill="#2e4a43">
+            <path d="M920 160 l-16 2 l10 12 z"/>
+            <path d="M560 36 l-16 -4 l4 14 z"/>
+          </g>
+          <!-- 番号 -->
+          <g font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="24" text-anchor="middle">
+            <circle cx="168" cy="146" r="20" fill="#fff" stroke="#1e1e1c" stroke-width="1.5"/><text x="168" y="154">1</text>
+            <circle cx="360" cy="246" r="20" fill="#fff" stroke="#1e1e1c" stroke-width="1.5"/><text x="360" y="254">2</text>
+            <circle cx="600" cy="56" r="20" fill="#fff" stroke="#1e1e1c" stroke-width="1.5"/><text x="600" y="64">3</text>
+          </g>
+        </svg>
+        <figcaption>
+          <div class="drawing__item"><span class="drawing__num">1</span><span><b>深い軒</b>夏の高い日差しをさえぎり、雨の日も窓を開けておけます。</span></div>
+          <div class="drawing__item"><span class="drawing__num">2</span><span><b>風の通り道</b>南から入った風を、まっすぐ北の窓へ抜けさせます。</span></div>
+          <div class="drawing__item"><span class="drawing__num">3</span><span><b>高窓</b>天井にたまった熱を、上から外へ逃がします。</span></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 私たちについて -->
+  <section class="section section--alt" id="about" aria-labelledby="about-title">
+    <div class="container split">
+      <div class="split__photo">
+        <img class="ph" alt="模型と図面が並ぶ、事務所の打ち合わせスペース（差し替え用の写真）"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Crect width='4' height='5' fill='%23cfc9bd'/%3E%3C/svg%3E">
+      </div>
+      <div class="prose">
+        <span class="eyebrow">About us</span>
+        <h2 id="about-title">私たちについて</h2>
+        <p>ミナト設計は、2008年に浦添市港川で生まれた、建築士を中心とした小さな設計事務所です。</p>
+        <p>住まい手の話をじっくり聞き、模型と図面で何度も確かめながら形にしていきます。工事が始まってからも現場に通い、職人さんと一緒に細部を決めていきます。</p>
+        <dl class="facts">
+          <dt>所在地</dt><dd>沖縄県浦添市港川</dd>
+          <dt>創業</dt><dd>2008年</dd>
+          <dt>体制</dt><dd>一級建築士を含む設計スタッフ</dd>
+          <dt>対応地域</dt><dd>沖縄本島を中心に、離島もご相談ください</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 事業 -->
+  <section class="section section--chapter" id="service" aria-labelledby="service-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Service</span>
+          <h2 id="service-title">事業内容</h2>
+        </div>
+        <p style="max-width:22em">新しく建てる家から、今ある建物を生かす改修、街角の小さな店まで手がけています。</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="#contact">
+          <div class="card__photo"><img class="ph" alt="木の天井と大きな開口のある、注文住宅のリビング（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23c8c0b2'/%3E%3C/svg%3E"></div>
+          <span class="card__num">01 — Custom house</span>
+          <h3>注文住宅の設計</h3>
+          <p>敷地の風と光を読み、家族の暮らし方に合わせて一から設計します。土地探しの段階からご相談いただけます。</p>
+          <span class="more">詳しく見る</span>
+        </a>
+        <a class="card" href="#contact">
+          <div class="card__photo"><img class="ph" alt="外人住宅を改修した、白い壁の住まい（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23bdbab2'/%3E%3C/svg%3E"></div>
+          <span class="card__num">02 — Renovation</span>
+          <h3>改修とリノベーション</h3>
+          <p>築年数を重ねた住宅や外人住宅を、構造と設備から見直します。残すものと変えるものを一緒に選びます。</p>
+          <span class="more">詳しく見る</span>
+        </a>
+        <a class="card" href="#contact">
+          <div class="card__photo"><img class="ph" alt="通りに面した、小さなカフェの店構え（差し替え用の写真）"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23a9a397'/%3E%3C/svg%3E"></div>
+          <span class="card__num">03 — Small shop</span>
+          <h3>小さな店舗の設計</h3>
+          <p>カフェや雑貨店、美容室など、10坪前後の店づくり。限られた予算と広さの中で、店の個性を形にします。</p>
+          <span class="more">詳しく見る</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数字 -->
+  <section class="section numbers" id="numbers" aria-labelledby="numbers-title">
+    <div class="container">
+      <div class="numbers__grid">
+        <div class="prose">
+          <span class="eyebrow">Numbers</span>
+          <h2 id="numbers-title">数字で見る<br>ミナト設計</h2>
+          <p style="margin-top:24px">浦添で事務所を開いてから、住まいと店の設計を少しずつ積み重ねてきました。</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <p class="stat__label">創業から</p>
+            <p class="stat__value latin">18<small>年</small></p>
+            <p class="stat__note">2008年、浦添市港川で創業</p>
+          </div>
+          <div class="stat">
+            <p class="stat__label">これまでの設計</p>
+            <p class="stat__value latin">240<small>件以上</small></p>
+            <p class="stat__note">住宅・改修・店舗の合計</p>
+          </div>
+        </div>
+      </div>
+      <div class="years" aria-hidden="true">
+        <div class="years__bar"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="years__labels"><span><b>2008</b>創業</span><span><b>2026</b>現在</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お知らせ -->
+  <section class="section" id="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">News</span>
+          <h2 id="news-title">お知らせ</h2>
+        </div>
+        <a class="more" href="#news">一覧を見る</a>
+      </div>
+      <ul class="news">
+        <li><a href="#news"><time datetime="2026-12-10">2026.12.10</time><span class="tag">お知らせ</span><span class="news__title">年末年始の休業日のお知らせ（12月28日〜1月4日）</span></a></li>
+        <li><a href="#news"><time datetime="2026-11-20">2026.11.20</time><span class="tag">実績</span><span class="news__title">「港川の平屋」を設計実績に追加しました</span></a></li>
+        <li><a href="#news"><time datetime="2026-10-05">2026.10.05</time><span class="tag">採用</span><span class="news__title">2027年度の設計スタッフの募集を始めました</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 採用 -->
+  <section class="section section--alt" id="recruit" aria-labelledby="recruit-title">
+    <div class="container recruit">
+      <img class="ph" alt="図面を囲んで話し合う、設計スタッフの様子（差し替え用の写真）"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23c3bdb1'/%3E%3C/svg%3E">
+      <div class="prose">
+        <span class="eyebrow">Recruit</span>
+        <h2 id="recruit-title">一緒に設計する<br>仲間を探しています</h2>
+        <p>一つの家を、最初の打ち合わせから引き渡しまで担当します。沖縄の気候と暮らしに向き合う設計に、じっくり取り組みたい方を待っています。</p>
+        <ul class="positions" aria-label="募集職種">
+          <li>設計スタッフ</li>
+          <li>設計アシスタント</li>
+          <li>新卒・既卒</li>
+        </ul>
+        <a class="button" href="#recruit">採用情報を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section class="section section--chapter section--dark" id="contact" aria-labelledby="contact-title">
+    <div class="container contact">
+      <div class="prose">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contact-title">設計のご相談は、<br>お気軽に。</h2>
+        <p>土地探しの前でも、まだ形になっていない思いつきでもかまいません。最初のご相談は無料です。事務所でも、現地でもお話をうかがいます。</p>
+      </div>
+      <div class="contact__box">
+        <a class="contact__item" href="tel:0980000000">
+          <span class="contact__label">お電話（平日 9:00〜18:00）</span>
+          <span class="contact__tel">098-000-0000</span>
+        </a>
+        <a class="contact__item" href="#contact">
+          <span class="contact__label">24時間受付・2営業日以内にお返事します</span>
+          <span class="contact__go">フォームで相談する</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div>
+        <a class="logo" href="#top">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 16 L15 5 L28 16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 14 V26 H23 V14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="logo__name">株式会社ミナト設計</span>
+        </a>
+        <address>〒901-2100 沖縄県浦添市港川（架空の住所）<br>TEL 098-000-0000　平日 9:00〜18:00</address>
+      </div>
+      <nav aria-label="フッターメニュー">
+        <ul>
+          <li><a href="#about">私たちについて</a></li>
+          <li><a href="#service">事業</a></li>
+          <li><a href="#numbers">実績</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#recruit">採用</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>※株式会社ミナト設計は、デザイン制作のための架空の会社です。</span>
+      <small class="latin">© 2026 Minato Architects</small>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

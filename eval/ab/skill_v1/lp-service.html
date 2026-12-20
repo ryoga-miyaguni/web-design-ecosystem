@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="bold-mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クモ労務｜30人までの会社のための勤怠・給与クラウド</title>
+<meta name="description" content="スマホで打刻すれば、給与の計算と明細の配布まで自動で。従業員30人までの会社のための勤怠・給与クラウド「クモ労務」。30日間無料でお試しいただけます。">
+<style>
+/*
+ * web-design-jp の土台トークン。
+ * 数値は優れた日本語サイト（MVP 161件）の分布から決めた（references/numbers.md）。
+ * <html data-taste="quiet-mono | bold-mono | quiet-color | bold-color"> でテイストを切り替える。
+ * 色（--accent など）はブランドに合わせて上書きしてよい。余白と文字の比率は下限を割らないこと。
+ */
+
+:root {
+  /* ---- 本文：差が出なかった「最低線」。どのテイストでも共通 ---- */
+  --font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-latin: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body-size: 16px;          /* 優れたサイトの中央値 15px、範囲 14〜16px */
+  --body-leading: 1.8;        /* 範囲 1.6〜1.9 */
+  --body-tracking: 0.04em;    /* 範囲 0〜0.05em */
+  --measure: 30em;            /* 本文1行は30字前後まで（中央値28字、75%点35字） */
+
+  /* ---- 色：テイストで上書き ---- */
+  --bg: #ffffff;
+  --bg-alt: #f5f5f3;
+  --text: #1a1a1a;            /* 本文コントラストは 4.5:1 以上（中央値 14:1） */
+  --text-muted: #5c5c5c;
+  --line: #e2e2e0;
+  --accent: #1a1a1a;
+  --on-accent: #ffffff;
+
+  /* ---- 見出し：ジャンプ率（本文の何倍か） ---- */
+  --h1-ratio: 4;              /* 主見出し。優れたサイトの中央値 4.3、下限 2.5 */
+  --h2-ratio: 2;
+  --h3-ratio: 1.25;
+  --h1: clamp(calc(var(--body-size) * 2.75), 7vw, calc(var(--body-size) * var(--h1-ratio)));
+  --h2: clamp(calc(var(--body-size) * 1.6), 3.6vw, calc(var(--body-size) * var(--h2-ratio)));
+  --h3: calc(var(--body-size) * var(--h3-ratio));
+  --heading-leading: 1.3;
+  --heading-weight: 700;
+
+  /* ---- 余白：近接とリズム。3段階を使い分ける ---- */
+  --space-s: 48px;            /* 同じ話題の中の区切り */
+  --space-m: 80px;            /* 通常のセクションの上下（範囲 40〜111px、中央値 66px） */
+  --space-l: 144px;           /* 章の切り替わり・最初と最後 */
+  --gutter: 24px;             /* スマホの左右余白（優れたサイトは約21px、普通は15px） */
+  --content: 720px;           /* 本文段の最大幅（中央値 700px、普通 898px） */
+  --wide: 1120px;             /* 写真・カード並びの最大幅 */
+
+  --radius: 999px;            /* ボタンは丸ボタン型が最多（43%） */
+  --radius-card: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --body-size: 15px;
+    --h1-ratio: 3;            /* スマホの中央値 2.9、範囲 2.1〜4.4 */
+    --h2-ratio: 1.7;
+    --space-s: 32px;
+    --space-m: 56px;          /* 範囲 33〜81px、中央値 49px */
+    --space-l: 96px;
+  }
+  /* スマホは倍率をそのまま使う（PCの clamp の下限で倍率が打ち消されないように） */
+  :root, [data-taste] {
+    --h1: calc(var(--body-size) * var(--h1-ratio));
+    --h2: calc(var(--body-size) * var(--h2-ratio));
+  }
+}
+
+/* ---- テイスト ---- */
+/* 静かなモノトーン：色を抑え、見出し・余白は控えめ。落ち着き・誠実 */
+[data-taste="quiet-mono"] {
+  --h1-ratio: 3;
+  --space-m: 64px;
+  --space-l: 112px;
+  --heading-weight: 600;
+  --bg-alt: #f6f5f2;
+}
+
+/* 大胆なモノトーン：色を抑え、大きな見出し・広い余白・動き。洗練・先進的 */
+[data-taste="bold-mono"] {
+  --h1-ratio: 7;
+  --h2-ratio: 2.6;
+  --h1: clamp(calc(var(--body-size) * 3), 9vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 96px;
+  --space-l: 160px;
+  --heading-leading: 1.15;
+  --bg-alt: #f2f2f0;
+}
+
+/* 色で見せる標準型：色・写真を効かせ、見出し・余白は標準。親しみ・にぎわい */
+[data-taste="quiet-color"] {
+  --h1-ratio: 3.25;
+  --space-m: 72px;
+  --space-l: 120px;
+  --accent: #e8452c;
+  --bg-alt: #fff4e8;
+  --radius-card: 16px;
+}
+
+/* 色も表現も大胆：色・大きな見出し・余白・動きを全部効かせる。華やか・遊び心 */
+[data-taste="bold-color"] {
+  --h1-ratio: 6;
+  --h2-ratio: 2.4;
+  --h1: clamp(calc(var(--body-size) * 3), 8.5vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 80px;
+  --space-l: 128px;
+  --heading-leading: 1.2;
+  --accent: #2f5bea;
+  --bg-alt: #eef2ff;
+  --radius-card: 24px;
+}
+
+@media (max-width: 767px) {
+  [data-taste="quiet-mono"] { --h1-ratio: 2.6; --space-m: 48px; --space-l: 80px; }
+  [data-taste="bold-mono"] { --h1-ratio: 4; --space-m: 56px; --space-l: 96px; }
+  [data-taste="quiet-color"] { --h1-ratio: 2.75; --space-m: 52px; --space-l: 88px; }
+  [data-taste="bold-color"] { --h1-ratio: 3.75; --space-m: 48px; --space-l: 88px; }
+}
+
+/* ---- 土台のスタイル ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  letter-spacing: var(--body-tracking);
+  font-feature-settings: "palt" 0;
+  text-align: left;               /* 本文は左揃え。中央揃えは .center を付けた見出し・キャッチ・ボタンだけ */
+}
+h1, h2, h3 {
+  line-height: var(--heading-leading); font-weight: var(--heading-weight); letter-spacing: 0.02em; margin: 0;
+  word-break: auto-phrase;        /* 日本語の見出しを文節で折り返す（「給与 / も、」のような泣き別れを防ぐ） */
+  text-wrap: balance;
+}
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+p { margin: 0; }
+main p { max-width: var(--measure); }   /* 本文の段落だけ。注記を横長にしたいときは .no-measure */
+.no-measure { max-width: none !important; }
+p + p { margin-top: 1em; }
+img { display: block; max-width: 100%; height: auto; }
+/* ファーストビュー：全面の写真に見出しを重ねる型。優れたサイトは最初の画面を写真・映像で埋めている */
+.hero-cover { position: relative; min-height: min(100svh, 860px); display: grid; align-items: end; color: #fff; isolation: isolate; }
+.hero-cover > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.15) 70%); }
+.hero-cover h1, .hero-cover p { text-shadow: 0 1px 24px rgba(0,0,0,.25); }  /* 明るい写真でも白文字が読めるように */
+.hero-cover .eyebrow { color: rgba(255,255,255,.85); }
+/* 写真の枠。src を実際の写真に差し替える。写真が無いうちは単色のSVGを入れておく */
+.ph { width: 100%; height: 100%; object-fit: cover; background: var(--bg-alt); }
+a { color: inherit; transition: color 0.3s var(--ease), opacity 0.3s var(--ease); }
+a:hover { opacity: 0.7; }
+/* 押せるもの・カードには小さな動きを付ける（優れたサイトはトランジション付きの要素が約2倍） */
+.card, .button, details, summary { transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.3s var(--ease), opacity 0.3s var(--ease); }
+
+.section { padding-block: var(--space-m); }
+.section--lead, .section--chapter { padding-block: var(--space-l); }
+.section--tight { padding-block: var(--space-s); }   /* 帯・流れる文字・短い告知など、内容が1行程度のものだけ */
+.section--alt { background: var(--bg-alt); }
+/* 黒地（暗い色面）の章。文字色・線の色も一緒に切り替わる */
+.section--dark { background: var(--dark, #111); color: #f2f2f2; --text: #f2f2f2; --text-muted: #a8a8a8; --line: #2e2e2e; --accent: #f2f2f2; --on-accent: #111; }
+.container { width: min(100% - var(--gutter) * 2, var(--wide)); margin-inline: auto; }
+.prose { max-width: var(--content); }
+.stack > * + * { margin-top: var(--space-s); }
+.center { text-align: center; }
+.eyebrow { font-family: var(--font-latin); font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+
+.button {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 0.9em 2em; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent);
+  text-decoration: none; font-weight: 700; letter-spacing: 0.06em;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-taste^="bold"] .reveal { animation: reveal 0.9s var(--ease) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}
+
+/* 動きを減らす設定のときは、出現・ホバー・自分で足した動きを全部止める */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ================================================================
+   クモ労務：ページ固有のスタイル（bold-mono）
+   ================================================================ */
+[data-taste="bold-mono"] {
+  --text: #0e0e0e;
+  --text-muted: #555553;
+  --line: #e1e1de;
+  --bg-alt: #f2f2f0;
+  --accent: #0e0e0e;
+  --on-accent: #ffffff;
+  --signal: #b5f23d;         /* 状態を示す点だけに使う。文字色には使わない */
+  --radius-card: 20px;
+  --dark: #0e0e0e;
+}
+.latin { font-family: var(--font-latin); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; font-weight: 600; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.section--dark .eyebrow::before { background: var(--signal); }
+h2 { letter-spacing: 0.01em; }
+.sub { margin-top: 24px; color: var(--text-muted); font-size: 17px; }
+.button { gap: 0.75em; }
+.button::after { content: "→"; font-family: var(--font-latin); transition: transform 0.4s var(--ease); }
+.button:hover::after { transform: translateX(4px); }
+.button--plain { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.button--plain::after { content: "↓"; }
+.button--plain:hover::after { transform: translateY(3px); }
+
+/* ---- ヘッダー ---- */
+.site-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid rgba(0,0,0,.06); }
+.site-header__inner { display: flex; align-items: center; gap: 40px; height: 72px; padding-inline: clamp(20px, 4vw, 48px); }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: 0.06em; }
+.gnav { margin-left: auto; }
+.gnav ul { display: flex; gap: 32px; margin: 0; padding: 0; list-style: none; font-size: 14px; font-weight: 500; }
+.gnav a { text-decoration: none; }
+.site-header .button { padding: 0.7em 1.5em; font-size: 14px; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu__panel { position: absolute; top: 54px; right: 0; width: min(80vw, 300px); background: #fff; border-radius: 16px; padding: 8px 24px; box-shadow: 0 16px 48px rgba(0,0,0,.16); }
+.menu__panel ul { list-style: none; margin: 0; padding: 0; }
+.menu__panel a { display: block; padding: 14px 0; text-decoration: none; border-bottom: 1px solid var(--line); }
+.menu__panel li:last-child a { border-bottom: 0; }
+
+/* ---- ファーストビュー：B 分割（見出し × CSSで描いた製品画面） ---- */
+.hero { padding-block: 72px 96px; overflow: hidden; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 40px; align-items: center; }
+.hero h1 { letter-spacing: -0.01em; }
+.hero__lead { margin-top: 32px; font-size: 17px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.hero__note { margin-top: 16px; font-size: 13px; color: var(--text-muted); }
+
+.visual { position: relative; height: 620px; }
+.device { position: absolute; right: 24px; top: 0; width: 300px; height: 612px; padding: 12px; border-radius: 48px; background: #0e0e0e; box-shadow: 0 40px 80px -24px rgba(0,0,0,.35); }
+.screen { height: 100%; border-radius: 38px; background: #fafaf8; padding: 20px 22px; display: flex; flex-direction: column; overflow: hidden; }
+.screen__bar { display: flex; justify-content: space-between; font-family: var(--font-latin); font-size: 12px; font-weight: 600; }
+.screen__hello { margin-top: 24px; font-size: 13px; color: var(--text-muted); }
+.screen__clock { margin-top: 4px; font-family: var(--font-latin); font-size: 52px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.screen__date { font-size: 13px; color: var(--text-muted); }
+.punch { margin: 28px auto 0; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; background: #0e0e0e; color: #fff; font-weight: 700; font-size: 18px; letter-spacing: 0.1em; position: relative; }
+.punch::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(0,0,0,.14); }
+.punch small { display: block; font-family: var(--font-latin); font-size: 11px; letter-spacing: 0.16em; opacity: .7; text-align: center; font-weight: 500; }
+.month { margin-top: auto; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 0 0 1px rgba(0,0,0,.05); font-size: 12px; }
+.month__row { display: flex; justify-content: space-between; align-items: baseline; }
+.month__row b { font-family: var(--font-latin); font-size: 20px; }
+.meter { height: 6px; margin-top: 10px; border-radius: 99px; background: #ebebe8; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 72%; background: #0e0e0e; border-radius: inherit; }
+
+.slip { position: absolute; left: -16px; bottom: -28px; width: 268px; padding: 20px 22px; border-radius: 18px; background: #fff; box-shadow: 0 24px 60px -16px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.05); font-size: 12px; }
+.slip__head { display: flex; justify-content: space-between; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; background: #0e0e0e; color: #fff; font-size: 11px; font-weight: 600; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); }
+.slip__total { margin-top: 12px; color: var(--text-muted); }
+.slip__total b { display: block; color: var(--text); font-family: var(--font-latin); font-size: 28px; letter-spacing: -0.01em; }
+.slip dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
+.slip dt { color: var(--text-muted); }
+.slip dd { margin: 0; font-family: var(--font-latin); font-variant-numeric: tabular-nums; }
+.toast { position: absolute; right: -12px; top: -22px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #0e0e0e; color: #fff; font-size: 12px; box-shadow: 0 16px 40px -12px rgba(0,0,0,.4); }
+.toast::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slip { animation: float 6s var(--ease) infinite alternate; }
+  .toast { animation: float 5s var(--ease) 1s infinite alternate-reverse; }
+  @keyframes float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+}
+
+/* ---- 流れる文字（業務の流れ） ---- */
+.ticker { overflow: hidden; background: #0e0e0e; color: #fff; }
+.ticker__track { display: flex; width: max-content; gap: 48px; white-space: nowrap; font-size: 18px; font-weight: 600; letter-spacing: 0.06em; }
+.ticker__track span { display: inline-flex; align-items: center; gap: 48px; }
+.ticker__track span::after { content: "→"; font-family: var(--font-latin); color: var(--signal); }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker__track { animation: ticker 36s linear infinite; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+}
+
+/* ---- 悩み ---- */
+.section-head { max-width: 760px; margin-bottom: var(--space-s); }
+.worries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.worry { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; padding: 36px; border-radius: var(--radius-card); background: var(--bg-alt); }
+.worry__num { font-family: var(--font-latin); font-size: 14px; font-weight: 700; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; }
+.worry h3 { font-size: 19px; line-height: 1.6; }
+.worry p { margin-top: 8px; font-size: 15px; color: var(--text-muted); }
+
+/* ---- 解決すること（黒地の章） ---- */
+.solve__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: end; }
+.flow { list-style: none; margin: var(--space-s) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+.flow li { position: relative; padding: 28px 24px 32px; border-radius: var(--radius-card); background: #1b1b1b; counter-increment: step; }
+.flow li::before { content: "STEP " counter(step, decimal-leading-zero); font-family: var(--font-latin); font-size: 12px; letter-spacing: 0.16em; color: #a8a8a8; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -16px; width: 16px; height: 1px; background: #555; }
+.flow h3 { margin-top: 20px; font-size: 20px; }
+.flow p { margin-top: 8px; font-size: 14px; color: #bdbdbd; }
+.flow__who { display: inline-block; margin-top: 20px; padding: 3px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1px #555; }
+.flow__who--auto { background: var(--signal); color: #0e0e0e; box-shadow: none; }
+.flow li:last-child { background: #f2f2f2; color: #0e0e0e; }
+.flow li:last-child::before { color: #555; }
+.flow li:last-child p { color: #444; }
+
+/* ---- 特長 ---- */
+.features { display: grid; gap: var(--space-m); }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
+.feature:nth-child(even) .feature__ui { order: -1; }
+.feature__num { display: block; font-family: var(--font-latin); font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: transparent; -webkit-text-stroke: 1.5px var(--text); }
+.feature h3 { margin-top: 24px; font-size: var(--h2); line-height: 1.3; }
+.feature .prose p { margin-top: 20px; }
+.checks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
+.checks li { display: flex; gap: 10px; align-items: baseline; }
+.checks li::before { content: "✓"; font-weight: 700; }
+.feature__ui { border-radius: 28px; background: var(--bg-alt); padding: clamp(24px, 4vw, 48px); min-height: 380px; display: grid; place-items: center; }
+.panel { width: 100%; max-width: 420px; background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 20px 50px -24px rgba(0,0,0,.25); font-size: 13px; }
+.panel__title { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+.panel__title span { font-weight: 400; color: var(--text-muted); font-size: 12px; }
+.staff { list-style: none; margin: 16px 0 0; padding: 0; }
+.staff li { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #0e0e0e; color: #fff; font-size: 12px; font-weight: 700; }
+.staff small { display: block; color: var(--text-muted); font-family: var(--font-latin); }
+.status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; background: var(--bg-alt); font-size: 11px; font-weight: 600; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #bdbdbd; }
+.status--on::before { background: #3fae2a; }
+.status--rest::before { background: #e3a31a; }
+.calc { width: 100%; border-collapse: collapse; margin-top: 16px; font-variant-numeric: tabular-nums; }
+.calc td { padding: 9px 0; border-top: 1px solid var(--line); }
+.calc td:last-child { text-align: right; font-family: var(--font-latin); }
+.calc .minus td:last-child { color: var(--text-muted); }
+.calc tfoot td { border-top: 2px solid var(--text); padding-top: 14px; font-weight: 700; font-size: 15px; }
+.calc tfoot td:last-child { font-size: 22px; }
+.mini-phone { width: 240px; padding: 10px; border-radius: 36px; background: #0e0e0e; }
+.mini-phone__screen { border-radius: 28px; background: #fafaf8; padding: 18px 14px 22px; min-height: 300px; }
+.notice { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 12px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05); font-size: 12px; line-height: 1.5; }
+.notice + .notice { margin-top: 8px; }
+.notice i { width: 28px; height: 28px; border-radius: 8px; background: #0e0e0e; display: grid; place-items: center; }
+.notice small { color: var(--text-muted); }
+.read { margin-top: 18px; font-size: 12px; }
+.read .meter i { width: 92%; }
+
+/* ---- 利用者の声 ---- */
+.voices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.voice { display: flex; flex-direction: column; padding: 36px 32px 32px; border-radius: var(--radius-card); background: #fff; }
+.voice:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(0,0,0,.25); }
+.voice__mark { font-family: var(--font-latin); font-size: 56px; line-height: 0.6; font-weight: 800; }
+.voice blockquote { margin: 24px 0 0; font-size: 16px; line-height: 1.85; }
+.voice__who { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 28px; font-size: 13px; }
+.voice__who b { display: block; font-size: 14px; }
+.voice__who small { color: var(--text-muted); }
+
+/* ---- 料金 ---- */
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 960px; }
+.plan { position: relative; padding: 40px; border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--line); }
+.plan--main { background: #0e0e0e; color: #f2f2f2; box-shadow: none; --text-muted: #b0b0b0; }
+.plan__badge { position: absolute; top: 24px; right: 24px; padding: 4px 12px; border-radius: 99px; background: var(--signal); color: #0e0e0e; font-size: 12px; font-weight: 700; }
+.plan h3 { font-size: 20px; }
+.plan__for { margin-top: 6px; font-size: 14px; color: var(--text-muted); }
+.price { margin-top: 24px; display: flex; align-items: baseline; gap: 6px; }
+.price b { font-family: var(--font-latin); font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.price span { font-size: 15px; }
+.price small { font-size: 13px; color: var(--text-muted); margin-left: 6px; }
+.plan .checks { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.plan--main .checks { border-top-color: #2e2e2e; }
+.plan .button { margin-top: 32px; }
+.plan--main .button { background: #f2f2f2; color: #0e0e0e; }
+
+.calculator { margin-top: 20px; max-width: 960px; padding: 32px 40px; border-radius: var(--radius-card); background: var(--bg-alt); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; }
+.calculator label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+.calculator label output { font-family: var(--font-latin); font-size: 28px; }
+.calculator input[type="range"] { width: 100%; margin-top: 16px; accent-color: #0e0e0e; height: 28px; }
+.calculator__scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); font-family: var(--font-latin); }
+.result { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.result div { padding: 16px 20px; border-radius: 14px; background: #fff; }
+.result small { display: block; font-size: 12px; color: var(--text-muted); }
+.result b { font-family: var(--font-latin); font-size: 26px; font-variant-numeric: tabular-nums; }
+.result span { font-size: 13px; }
+.tax-note { margin-top: 16px; font-size: 13px; color: var(--text-muted); }
+
+/* ---- よくある質問 ---- */
+.faq { max-width: 880px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 32px 1fr 32px; gap: 12px; align-items: center; padding: 26px 0; font-weight: 700; font-size: 17px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; font-family: var(--font-latin); font-weight: 800; font-size: 20px; }
+.faq summary::after { content: "+"; justify-self: end; font-family: var(--font-latin); font-size: 26px; font-weight: 300; transition: transform 0.4s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { opacity: 0.7; }
+.faq .answer { padding: 0 44px 28px; color: var(--text-muted); }
+
+/* ---- 最後の行動ボタン ---- */
+.cta__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.cta h2 { line-height: 1.25; }
+.cta__side p { color: #c8c8c8; }
+.cta .button { margin-top: 32px; font-size: 17px; padding: 1.1em 2.4em; }
+
+/* ---- フッター ---- */
+.site-footer { padding-block: 48px; background: #0e0e0e; color: #a8a8a8; font-size: 13px; border-top: 1px solid #262626; }
+.site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+.site-footer .logo { color: #f2f2f2; font-size: 16px; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 12px 24px; list-style: none; margin: 0; padding: 0; }
+.site-footer a { text-decoration: none; }
+
+/* ---- スマホ・タブレット ---- */
+@media (max-width: 1000px) {
+  .gnav { display: none; }
+  .menu { display: block; margin-left: auto; }
+  .site-header__inner { gap: 10px; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .visual { max-width: 460px; width: 100%; margin-inline: auto; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow li:not(:last-child)::after { display: none; }
+  .voices { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .site-header__inner { height: 64px; }
+  .site-header .button { padding: 0.6em 1.1em; font-size: 13px; }
+  .site-header .button::after { display: none; }
+  .hero { padding-block: 40px 56px; }
+  .hero__lead { font-size: 15px; margin-top: 24px; }
+  .hero__actions { margin-top: 28px; }
+  .visual { height: 540px; margin-top: 16px; }
+  .device { width: 260px; height: 530px; right: 0; border-radius: 42px; }
+  .screen { border-radius: 32px; padding: 18px; }
+  .screen__clock { font-size: 44px; }
+  .punch { width: 124px; height: 124px; margin-top: 20px; }
+  .slip { width: 220px; bottom: 24px; padding: 16px; }
+  .slip__total b { font-size: 23px; }
+  .toast { top: -16px; right: auto; left: 0; }
+  .slip { left: 0; bottom: -12px; }
+  .sub { font-size: 15px; }
+  .worries { grid-template-columns: 1fr; gap: 12px; }
+  .worry { padding: 24px; gap: 16px; }
+  .worry h3 { font-size: 17px; }
+  .solve__grid { grid-template-columns: 1fr; gap: 24px; }
+  .flow { grid-template-columns: 1fr; gap: 10px; }
+  .feature { grid-template-columns: 1fr; gap: 32px; }
+  .feature:nth-child(even) .feature__ui { order: 0; }
+  .feature__num { font-size: 56px; }
+  .feature__ui { min-height: 0; border-radius: 22px; }
+  .plans { grid-template-columns: 1fr; }
+  .plan { padding: 28px 24px; }
+  .price b { font-size: 52px; }
+  .calculator { grid-template-columns: 1fr; padding: 24px; }
+  .faq summary { font-size: 15px; padding: 20px 0; grid-template-columns: 24px 1fr 24px; }
+  .faq .answer { padding: 0 0 24px 36px; }
+  .cta__grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* ヘッダー：ナビを畳んだら、行動ボタンをメニューボタンの隣（右端）へ */
+@media (max-width: 1000px) { .site-header__inner > .button { margin-left: auto; } .site-header__inner > .menu { margin-left: 0; } }
+/* スマホ：h2 の倍率をスマホ向けに戻す（テイストの h2 倍率がスマホでもそのまま効いて大きすぎるため） */
+@media (max-width: 767px) { [data-taste="bold-mono"] { --h2-ratio: 1.8; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="#top" aria-label="クモ労務 トップへ">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2v24M2 14h24M5.5 5.5l17 17M22.5 5.5l-17 17"/><path d="M14 7.5l4.6 1.9 1.9 4.6-1.9 4.6-4.6 1.9-4.6-1.9L7.5 14l1.9-4.6z" stroke-width="1.3"/><circle cx="14" cy="14" r="2.4" fill="currentColor" stroke="none"/></svg>
+      クモ労務
+    </a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#problem">よくある悩み</a></li>
+        <li><a href="#features">特長</a></li>
+        <li><a href="#voice">利用者の声</a></li>
+        <li><a href="#price">料金</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+    </nav>
+    <a class="button" href="#start">無料で試す</a>
+    <details class="menu">
+      <summary aria-label="メニューを開く"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <nav class="menu__panel" aria-label="メインメニュー（スマホ）">
+        <ul>
+          <li><a href="#problem">よくある悩み</a></li>
+          <li><a href="#features">特長</a></li>
+          <li><a href="#voice">利用者の声</a></li>
+          <li><a href="#price">料金</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ファーストビュー：B 分割 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">従業員30人までの会社のための勤怠・給与クラウド</span>
+        <h1 id="hero-title">給与計算の<br>月末を、<br>軽くする。</h1>
+        <p class="hero__lead">スマホで打刻するだけで、勤務時間の集計から給与の計算、明細の配布まで自動で進みます。担当者がするのは、確かめて承認することだけです。</p>
+        <div class="hero__actions">
+          <a class="button" href="#start">30日間無料で試す</a>
+          <a class="button button--plain" href="#price">料金を見る</a>
+        </div>
+        <p class="hero__note">無料期間が終わっても、自動で料金はかかりません。</p>
+      </div>
+
+      <div class="visual" role="img" aria-label="クモ労務のスマホ打刻画面と、自動で作られた給与明細のイメージ">
+        <div class="device" aria-hidden="true">
+          <div class="screen">
+            <div class="screen__bar"><span id="phone-time">9:41</span><span>●●● ▮</span></div>
+            <p class="screen__hello">お疲れさまです、比嘉さん</p>
+            <p class="screen__clock" id="phone-clock">08:58</p>
+            <p class="screen__date" id="phone-date">12月21日（月）</p>
+            <div class="punch"><span>出勤する<small>CLOCK IN</small></span></div>
+            <div class="month">
+              <div class="month__row"><span>今月の勤務</span><b>128<small style="font-size:12px"> 時間</small></b></div>
+              <div class="meter"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="slip" aria-hidden="true">
+          <div class="slip__head"><b>12月分 給与明細</b><span class="chip">自動計算</span></div>
+          <p class="slip__total">差引支給額<b>¥246,800</b></p>
+          <dl>
+            <dt>基本給</dt><dd>230,000</dd>
+            <dt>残業手当（6.5h）</dt><dd>12,400</dd>
+            <dt>通勤手当</dt><dd>8,000</dd>
+            <dt>社会保険料ほか</dt><dd>−3,600</dd>
+          </dl>
+        </div>
+        <div class="toast" aria-hidden="true">12名に明細を配布しました</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流れる文字：業務の流れ -->
+  <section class="section section--tight ticker" aria-label="クモ労務でできること">
+    <div class="ticker__track" aria-hidden="true">
+      <span>スマホで打刻</span><span>勤務時間を自動で集計</span><span>給与を自動で計算</span><span>明細をオンラインで配布</span>
+      <span>スマホで打刻</span><span>勤務時間を自動で集計</span><span>給与を自動で計算</span><span>明細をオンラインで配布</span>
+    </div>
+  </section>
+
+  <!-- よくある悩み -->
+  <section class="section section--lead" id="problem" aria-labelledby="problem-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Problem</span>
+        <h2 id="problem-title">月末、こんな作業に<br>追われていませんか。</h2>
+      </div>
+      <div class="worries">
+        <div class="worry reveal"><span class="worry__num">01</span><div><h3>紙やExcelのタイムカードを、月末にまとめて手で打ち直している</h3><p>人数が増えるほど、締め日の前後は他の仕事が止まります。</p></div></div>
+        <div class="worry reveal"><span class="worry__num">02</span><div><h3>残業代や保険料の計算が合っているか、毎回不安になる</h3><p>料率が変わるたびに、計算式を直すのも一苦労です。</p></div></div>
+        <div class="worry reveal"><span class="worry__num">03</span><div><h3>明細を印刷して、封筒に入れて手渡ししている</h3><p>シフト勤務の人には、渡しそびれることもあります。</p></div></div>
+        <div class="worry reveal"><span class="worry__num">04</span><div><h3>分かる人が一人だけで、休むと給与の作業が止まる</h3><p>やり方がその人の頭の中にしかない状態です。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 解決すること -->
+  <section class="section section--chapter section--dark" id="solution" aria-labelledby="solution-title">
+    <div class="container">
+      <div class="solve__grid">
+        <div class="reveal">
+          <span class="eyebrow">Solution</span>
+          <h2 id="solution-title">打刻した瞬間から、<br>給与の準備が<br>始まる。</h2>
+        </div>
+        <div class="prose reveal">
+          <p>クモ労務では、勤怠と給与が一つにつながっています。従業員がスマホで打刻した記録は、そのまま集計され、給与の計算に使われます。</p>
+          <p>打ち直しも、転記も、封筒もいりません。月末に担当者がするのは、計算結果を確かめて承認するだけです。</p>
+        </div>
+      </div>
+      <ol class="flow">
+        <li class="reveal"><h3>打刻</h3><p>従業員が自分のスマホで出勤・退勤を記録</p><span class="flow__who">従業員</span></li>
+        <li class="reveal"><h3>集計</h3><p>残業・深夜・休日の時間を分けて自動で集計</p><span class="flow__who flow__who--auto">自動</span></li>
+        <li class="reveal"><h3>計算</h3><p>手当や保険料を含めて給与を自動で計算</p><span class="flow__who flow__who--auto">自動</span></li>
+        <li class="reveal"><h3>確認・配布</h3><p>内容を確かめて承認すると、明細が全員に届く</p><span class="flow__who" style="box-shadow:inset 0 0 0 1px #999">担当者</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 特長 -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2 id="features-title">小さな会社に、<br>ちょうどいい3つの機能</h2>
+      </div>
+      <div class="features">
+
+        <article class="feature">
+          <div class="prose reveal">
+            <span class="feature__num" aria-hidden="true">01</span>
+            <h3>スマホで打刻</h3>
+            <p>専用の機械はいりません。従業員は自分のスマホから、ボタンを一つ押すだけ。誰がいま勤務中かも、管理画面ですぐに分かります。</p>
+            <ul class="checks"><li>直行・直帰や外回りでも打刻できる</li><li>共用のタブレットでの打刻にも対応</li><li>打刻忘れはその日のうちにお知らせ</li></ul>
+          </div>
+          <div class="feature__ui reveal" role="img" aria-label="スタッフの勤務状況の一覧画面のイメージ">
+            <div class="panel" aria-hidden="true">
+              <div class="panel__title">本日の勤務状況<span>12月21日 10:30</span></div>
+              <ul class="staff">
+                <li><span class="avatar">比</span><span>比嘉 さくら<small>08:58〜</small></span><span class="status status--on">勤務中</span></li>
+                <li><span class="avatar">宮</span><span>宮城 大地<small>09:02〜</small></span><span class="status status--on">勤務中</span></li>
+                <li><span class="avatar">金</span><span>金城 由美<small>07:00〜</small></span><span class="status status--rest">休憩中</span></li>
+                <li><span class="avatar">大</span><span>大城 健<small>シフト 13:00〜</small></span><span class="status">出勤前</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="prose reveal">
+            <span class="feature__num" aria-hidden="true">02</span>
+            <h3>給与の自動計算</h3>
+            <p>打刻の記録から、残業代や深夜手当、社会保険料まで自動で計算します。保険料率が変わったときも、こちらで更新するので計算式を直す必要はありません。</p>
+            <ul class="checks"><li>時給・日給・月給の混在にも対応</li><li>手当の種類は自由に追加できる</li><li>計算の内訳をいつでも確かめられる</li></ul>
+          </div>
+          <div class="feature__ui reveal" role="img" aria-label="給与の計算結果の画面のイメージ">
+            <div class="panel" aria-hidden="true">
+              <div class="panel__title">比嘉 さくら・12月分<span class="chip">自動計算</span></div>
+              <table class="calc">
+                <tbody>
+                  <tr><td>基本給</td><td>230,000</td></tr>
+                  <tr><td>残業手当（6.5時間）</td><td>12,400</td></tr>
+                  <tr><td>深夜手当（0時間）</td><td>0</td></tr>
+                  <tr><td>通勤手当</td><td>8,000</td></tr>
+                  <tr class="minus"><td>社会保険料・税</td><td>−3,600</td></tr>
+                </tbody>
+                <tfoot><tr><td>差引支給額</td><td>¥246,800</td></tr></tfoot>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="prose reveal">
+            <span class="feature__num" aria-hidden="true">03</span>
+            <h3>明細のオンライン配布</h3>
+            <p>承認すると、給与明細が従業員のスマホに届きます。印刷も封入も手渡しもいりません。誰がもう明細を見たかも分かります。</p>
+            <ul class="checks"><li>過去の明細もいつでも見返せる</li><li>源泉徴収票もオンラインで配布</li><li>紙での発行が必要な人だけ印刷できる</li></ul>
+          </div>
+          <div class="feature__ui reveal" role="img" aria-label="従業員のスマホに給与明細の通知が届いた画面のイメージ">
+            <div class="mini-phone" aria-hidden="true">
+              <div class="mini-phone__screen">
+                <div class="notice"><i><svg width="14" height="14" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.4"><path d="M14 2v24M2 14h24M5.5 5.5l17 17M22.5 5.5l-17 17"/></svg></i><span><b>12月分の給与明細が届きました</b><br><small>クモ労務・たった今</small></span></div>
+                <div class="notice"><i><svg width="14" height="14" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.4"><path d="M14 2v24M2 14h24M5.5 5.5l17 17M22.5 5.5l-17 17"/></svg></i><span><b>明日の出勤は 9:00 からです</b><br><small>クモ労務・2時間前</small></span></div>
+                <div class="read">
+                  <div class="month__row"><span>明細の確認</span><b class="latin" style="font-size:16px">11 / 12名</b></div>
+                  <div class="meter"><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 利用者の声 -->
+  <section class="section section--alt section--chapter" id="voice" aria-labelledby="voice-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Voice</span>
+        <h2 id="voice-title">使っている会社の声</h2>
+      </div>
+      <div class="voices">
+        <figure class="voice card reveal">
+          <span class="voice__mark latin" aria-hidden="true">“</span>
+          <blockquote>締め日の前は丸二日かかっていた作業が、確認だけで終わるようになりました。月末に残業しなくてよくなったのが一番うれしいです。</blockquote>
+          <figcaption class="voice__who"><span class="avatar">飲</span><span><b>飲食店の店長</b><small>従業員 18人・シフト制</small></span></figcaption>
+        </figure>
+        <figure class="voice card reveal">
+          <span class="voice__mark latin" aria-hidden="true">“</span>
+          <blockquote>現場に直行するスタッフが多いので、スマホで打刻できるのが決め手でした。紙のタイムカードを集めに回る必要がなくなりました。</blockquote>
+          <figcaption class="voice__who"><span class="avatar">工</span><span><b>工務店の事務担当</b><small>従業員 9人・現場直行あり</small></span></figcaption>
+        </figure>
+        <figure class="voice card reveal">
+          <span class="voice__mark latin" aria-hidden="true">“</span>
+          <blockquote>給与のことは私しか分からず、休めませんでした。いまは計算の内訳が画面で見えるので、ほかの人にも任せられます。</blockquote>
+          <figcaption class="voice__who"><span class="avatar">歯</span><span><b>歯科医院の受付・総務</b><small>従業員 12人</small></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 料金 -->
+  <section class="section" id="price" aria-labelledby="price-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Price</span>
+        <h2 id="price-title">使う人数分だけの、<br>分かりやすい料金</h2>
+        <p class="sub">どちらのプランも、最初の30日間は無料です。</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>勤怠プラン</h3>
+          <p class="plan__for">まずは打刻と集計から始めたい会社に</p>
+          <p class="price"><b>300</b><span>円</span><small>／1人・月（税別）</small></p>
+          <ul class="checks"><li>スマホ打刻</li><li>勤務時間の自動集計</li><li>有給休暇の管理</li><li>集計データの書き出し</li></ul>
+          <a class="button button--plain" href="#start" style="--x:0">このプランで試す</a>
+        </div>
+        <div class="plan plan--main reveal">
+          <span class="plan__badge">おすすめ</span>
+          <h3>勤怠＋給与プラン</h3>
+          <p class="plan__for">給与の計算と明細の配布まで任せたい会社に</p>
+          <p class="price"><b>600</b><span>円</span><small>／1人・月（税別）</small></p>
+          <ul class="checks"><li>勤怠プランのすべての機能</li><li>給与・賞与の自動計算</li><li>明細のオンライン配布</li><li>源泉徴収票の作成と配布</li></ul>
+          <a class="button" href="#start">このプランで試す</a>
+        </div>
+      </div>
+
+      <div class="calculator reveal">
+        <div>
+          <label for="people">従業員の人数<output id="people-out" for="people">10人</output></label>
+          <input id="people" type="range" min="1" max="30" value="10" aria-describedby="calc-note">
+          <div class="calculator__scale"><span>1人</span><span>30人</span></div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div><small>勤怠プラン</small><b id="price-a">3,000</b><span> 円／月</span></div>
+          <div><small>勤怠＋給与プラン</small><b id="price-b">6,000</b><span> 円／月</span></div>
+        </div>
+      </div>
+      <p class="tax-note" id="calc-note">人数を動かすと、1か月の料金の目安が分かります（税別）。</p>
+    </div>
+  </section>
+
+  <!-- よくある質問 -->
+  <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">よくある質問</h2>
+      </div>
+      <div class="faq">
+        <details><summary>無料期間が終わると、自動で料金がかかりますか？</summary><p class="answer">いいえ、かかりません。30日間が過ぎても、お申し込みの手続きをするまで料金は発生しません。試した記録は、そのまま本番に引き継げます。</p></details>
+        <details><summary>スマホを持っていない従業員はどうすればいいですか？</summary><p class="answer">事務所に共用のタブレットやパソコンを置いて、そこから打刻できます。一人ずつの暗証番号で本人を確かめます。</p></details>
+        <details><summary>今使っているExcelのデータは移せますか？</summary><p class="answer">従業員の名簿や、これまでの有給休暇の残りの日数は、決まった形式のファイルで読み込めます。移し方はサポートがご案内します。</p></details>
+        <details><summary>従業員が30人を超えたらどうなりますか？</summary><p class="answer">クモ労務は30人までの会社に向けて作っています。超えそうなときは、早めにご相談ください。移行先のご案内も含めてお手伝いします。</p></details>
+        <details><summary>途中でプランを変えられますか？</summary><p class="answer">はい、いつでも変えられます。変更は翌月分の料金から反映されます。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行動ボタン -->
+  <section class="section section--chapter section--dark cta" id="start" aria-labelledby="cta-title">
+    <div class="container cta__grid">
+      <h2 id="cta-title" class="reveal">まずは30日間、<br>無料で。</h2>
+      <div class="cta__side reveal">
+        <p>メールアドレスだけで、すぐに使い始められます。来月の締め日を、いつもより軽くしてみませんか。</p>
+        <a class="button" href="#start">30日間無料で試す</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <a class="logo" href="#top">
+      <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2v24M2 14h24M5.5 5.5l17 17M22.5 5.5l-17 17"/><circle cx="14" cy="14" r="2.4" fill="currentColor" stroke="none"/></svg>
+      クモ労務
+    </a>
+    <ul>
+      <li><a href="#features">特長</a></li>
+      <li><a href="#price">料金</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#start">無料で試す</a></li>
+    </ul>
+    <p class="no-measure">※「クモ労務」はデザイン制作のための架空のサービスです。　<span class="latin">© 2026 Kumo Roumu</span></p>
+  </div>
+</footer>
+
+<script>
+  // 料金の目安：人数 × 単価
+  (function () {
+    var range = document.getElementById('people');
+    var out = document.getElementById('people-out');
+    var a = document.getElementById('price-a');
+    var b = document.getElementById('price-b');
+    function update() {
+      var n = Number(range.value);
+      out.textContent = n + '人';
+      a.textContent = (n * 300).toLocaleString('ja-JP');
+      b.textContent = (n * 600).toLocaleString('ja-JP');
+    }
+    range.addEventListener('input', update);
+    update();
+  })();
+
+  // 打刻画面の時計を今の時刻に合わせる
+  (function () {
+    var clock = document.getElementById('phone-clock');
+    var bar = document.getElementById('phone-time');
+    var date = document.getElementById('phone-date');
+    var week = ['日', '月', '火', '水', '木', '金', '土'];
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function tick() {
+      var d = new Date();
+      clock.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+      bar.textContent = d.getHours() + ':' + pad(d.getMinutes());
+      date.textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日（' + week[d.getDay()] + '）';
+    }
+    tick();
+    setInterval(tick, 15000);
+  })();
+</script>
+</body>
+</html>
