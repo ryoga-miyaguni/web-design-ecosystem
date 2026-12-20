@@ -324,6 +324,32 @@
   for (const r of radii) radiusCounts.set(r, (radiusCounts.get(r) || 0) + 1);
   const radiusMode = radii.length ? [...radiusCounts.entries()].sort((a, b) => b[1] - a[1])[0][0] : 0;
 
+  // ---------- 制作時期の手がかり（特徴量ではなく、分析で「最近のサイトどうし」に絞るために使う） ----------
+  // 著作権表記の年：「© 2019-2025」「Copyright (C) 2024」などの最大の年。JSで毎年自動更新しているサイトもあるので目安
+  const thisYear = new Date().getFullYear();
+  const text = document.body ? document.body.innerText : '';
+  let copyrightYear = null;
+  for (const m of text.matchAll(/(?:©|ⓒ|copyright|\(c\)|コピーライト)[^\n]{0,40}?((?:19|20)\d{2})(?:\s*[-–—〜~]\s*((?:19|20)\d{2}))?/gi)) {
+    for (const y of [m[1], m[2]]) {
+      const n = y ? parseInt(y, 10) : NaN;
+      if (n >= 1995 && n <= thisYear + 1 && (copyrightYear === null || n > copyrightYear)) copyrightYear = n;
+    }
+  }
+  // 新しめの技術を使っているか（CSSグリッド、画像の遅延読み込み、WebP/AVIF）と、古いライブラリ（jQuery）
+  let usesGrid = false;
+  for (const el of all) {
+    const d = style(el).display;
+    if (d === 'grid' || d === 'inline-grid') { usesGrid = true; break; }
+  }
+  const imgs = [...document.images];
+  const tech = {
+    css_grid: usesGrid,
+    lazy_images: imgs.some((i) => i.loading === 'lazy'),
+    modern_images: imgs.some((i) => /\.(webp|avif)(\?|$)/i.test(i.currentSrc || i.src || '')) ||
+      [...document.querySelectorAll('picture source[type]')].some((s) => /webp|avif/.test(s.type)),
+    jquery: typeof window.jQuery === 'function',
+  };
+
   return {
     // 文字
     body_font_size_px: round(bodyFs, 1),
@@ -358,6 +384,9 @@
       media_element_count: mediaRects.length,
       title: document.title,
       lang: document.documentElement.lang || null,
+      copyright_year: copyrightYear,
+      tech,
+      modern_tech_score: [tech.css_grid, tech.lazy_images, tech.modern_images, !tech.jquery].filter(Boolean).length,
     },
   };
 }

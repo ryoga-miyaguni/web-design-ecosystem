@@ -175,3 +175,22 @@ def test_uploader_retries_and_keeps_numbers_when_screenshot_fails(tmp_path):
                          "features": {"x": 1}, "screenshot": str(shot), "measured_at": "2026-12-20T00:00:00+00:00"})
     assert attempts["upload"] == 3  # 3回試した
     assert inserted and inserted[0]["screenshot_path"] is None and inserted[0]["features"] == {"x": 1}
+
+
+def test_inner_scroll_page_is_unrolled_and_era_hints(tmp_path):
+    """内側の箱がスクロールする作りでも、ページ全体を測れる（MVPで56件が1画面分しか測れなかった問題）。"""
+    url = (FIXTURES / "inner_scroll.html").resolve().as_uri()
+    assert main(["--allow-local", "--out", str(tmp_path), "--delay", "0", "--viewports", "desktop", "--url", url]) == 0
+    f = json.loads((tmp_path / "json" / "inner-scroll_desktop.json").read_text(encoding="utf-8"))["features"]
+    meta = f["_meta"]
+    assert meta["scroll_unrolled"] is True and meta["scroll_container"].startswith("div#app")
+    assert meta["page_height"] > 2800  # 700px × 4セクション
+    assert f["section_count"] == 4  # フッターは高さ80px未満なのでセクションに数えない
+    assert f["body_font_size_px"] == 16
+    assert meta["copyright_year"] == 2025  # 「© 2019–2025」の大きいほう
+    assert meta["tech"]["css_grid"] is True and meta["tech"]["jquery"] is False
+
+
+def test_normal_page_is_not_unrolled(results):
+    meta = results[("tidy", "desktop")]["_meta"]
+    assert meta["scroll_unrolled"] is False and meta["copyright_year"] is None

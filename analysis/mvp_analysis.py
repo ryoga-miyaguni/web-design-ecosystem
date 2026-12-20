@@ -101,7 +101,7 @@ def load_from_supabase() -> pd.DataFrame:
 # 正しく測れていない計測を分析から外す（2026-12-20 の MVP 計測で見つかったもの）
 ERROR_TITLE = re.compile(
     r"^(403|404|500|502|503)\b|forbidden|not found|^sorry$|リニューアルのお知らせ|ページが見つかりません|"
-    r"お探しのページ|サイト移転|閉鎖|公開を終了|終了しました",
+    r"お探しのページ|サイト移転|閉鎖|公開を終了|終了しました|request could not be satisfied",
     re.I,
 )
 
@@ -207,8 +207,8 @@ def fmt(v, d=3):
     return "" if pd.isna(v) else f"{v:.{d}g}" if isinstance(v, float) else str(v)
 
 
-def write_report(out_dir: Path, by_vp: dict, dropped: pd.DataFrame | None = None) -> str:
-    lines = ["# MVP分析レポート", ""]
+def write_report(out_dir: Path, by_vp: dict, dropped: pd.DataFrame | None = None, era: list[str] | None = None) -> str:
+    lines = ["# MVP分析レポート", ""] + (era or [])
     if dropped is not None and not dropped.empty:
         lines += ["## 分析から外した計測", "", "| 画面幅 | ラベル | 理由 | 件数 |", "| --- | --- | --- | --- |"]
         for (vp, lab, why), n in dropped.groupby(["viewport", "label", "reason"]).size().items():
@@ -242,9 +242,33 @@ def write_report(out_dir: Path, by_vp: dict, dropped: pd.DataFrame | None = None
     return text
 
 
-def run(df: pd.DataFrame, out_dir: Path) -> dict:
+def era_table(df: pd.DataFrame) -> list[str]:
+    """制作時期の手がかりを、ラベル別に比べる表（desktop の計測を使う）。"""
+    if "meta_copyright_year" not in df.columns:
+        return []
+    d = df[df["viewport"] == "desktop"] if "viewport" in df.columns else df
+    lines = ["## 制作時期の手がかり（desktop）", "",
+             "| ラベル | 著作権表記の年（中央値） | 2023年以降の割合 | 表記なし | 新しめの技術スコア（0〜4、平均） |",
+             "| --- | --- | --- | --- | --- |"]
+    for lab, g in d.groupby("label"):
+        y = pd.to_numeric(g["meta_copyright_year"], errors="coerce")
+        tech = pd.to_numeric(g.get("meta_modern_tech_score"), errors="coerce") if "meta_modern_tech_score" in g else pd.Series(dtype=float)
+        lines.append(
+            f"| {lab} | {fmt(y.median())} | {fmt((y >= 2023).sum() / max(1, y.notna().sum()), 2)} | {int(y.isna().sum())} 件 "
+            f"| {fmt(tech.mean(), 2) if len(tech) else ''} |"
+        )
+    return lines + [""]
+
+
+def run(df: pd.DataFrame, out_dir: Path, recent_since: int | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     df, dropped = quality_filter(df)
+    era = era_table(df)
+    if recent_since is not None:
+        # 制作時期の違いで差が出ていないかを確かめるため、両方の群を「最近のサイト」に絞る
+        y = pd.to_numeric(df.get("meta_copyright_year"), errors="coerce")
+        df = df[y >= recent_since]
+        era += [f"**著作権表記が {recent_since} 年以降のサイトだけで分析している。**（表記の無いサイトは除外）", ""]
     if not dropped.empty:
         cols_keep = [c for c in ["viewport", "label", "url", "meta_title", "reason"] if c in dropped.columns]
         dropped[cols_keep].to_csv(out_dir / "excluded.csv", index=False)
@@ -256,7 +280,7 @@ def run(df: pd.DataFrame, out_dir: Path) -> dict:
         tests.to_csv(out_dir / f"feature_tests_{vp}.csv", index=False)
         coef.to_csv(out_dir / f"logistic_coefficients_{vp}.csv", index=False)
         results[vp] = (tests, auc, sd, coef, int((part.label == "excellent").sum()), int((part.label == "ordinary").sum()))
-    write_report(out_dir, results, dropped)
+    write_report(out_dir, results, dropped, era)
     return results
 
 
@@ -268,6 +292,7 @@ def main(argv=None) -> int:
     src.add_argument("--export", type=Path, help="Supabase から書き出した計測結果の JSON")
     ap.add_argument("--labels", type=Path, help="--json-dir のときに使う url,label のCSV")
     ap.add_argument("--out", type=Path, default=Path("out/analysis"))
+    ap.add_argument("--recent-since", type=int, help="著作権表記がこの年以降のサイトだけで分析する（制作時期の影響の確認用）")
     args = ap.parse_args(argv)
 
     if args.from_supabase:
@@ -278,7 +303,7 @@ def main(argv=None) -> int:
         if not args.labels:
             ap.error("--json-dir には --labels も指定してください")
         df = load_from_json(args.json_dir, args.labels)
-    run(df, args.out)
+    run(df, args.out, recent_since=args.recent_since)
     print((args.out / "report.md").read_text(encoding="utf-8"))
     return 0
 

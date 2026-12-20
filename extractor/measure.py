@@ -28,8 +28,9 @@ from playwright.sync_api import Page, sync_playwright
 from extractor.image_features import color_features
 from extractor.urls import normalize_url, slug_for
 
-EXTRACTOR_VERSION = "0.2.1"
+EXTRACTOR_VERSION = "0.3.0"
 PAGE_JS = (Path(__file__).parent / "page_features.js").read_text(encoding="utf-8")
+UNROLL_JS = (Path(__file__).parent / "unroll_scroll.js").read_text(encoding="utf-8")
 
 VIEWPORTS = {
     "desktop": {"width": 1440, "height": 900, "is_mobile": False},
@@ -134,9 +135,15 @@ def measure_one(browser, url: str, viewport: str, out_dir: Path) -> Result:
             if is_challenge(page):
                 raise BotChallengeError(f"ボット確認ページが表示されたため計測できません（title: {page.title()[:60]}）")
         dismiss_overlays(page)
+        # 内側の箱がスクロールする作りなら、ページ全体がスクロールする状態に戻してから測る
+        unroll = page.evaluate(UNROLL_JS)
+        if unroll["unrolled"]:
+            page.wait_for_timeout(500)
         scroll_through(page)
 
         dom = page.evaluate(PAGE_JS)
+        dom["_meta"]["scroll_unrolled"] = unroll["unrolled"]
+        dom["_meta"]["scroll_container"] = unroll["selector"] if unroll["unrolled"] else None
 
         shot_dir = out_dir / "screenshots"
         shot_dir.mkdir(parents=True, exist_ok=True)
