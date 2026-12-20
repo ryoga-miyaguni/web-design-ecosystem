@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="quiet-color">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>珈琲と焼き菓子 そらまめ｜那覇・栄町</title>
+<link rel="stylesheet" href="../../skill/web-design-jp/assets/tokens.css">
+<style>
+  :root { --accent: #d9622b; --bg-alt: #fdf1e4; --text: #2b211c; --text-muted: #6d5d53; --line: #ecdccb; }
+  body { background: #fffaf4; }
+  h1, h2 { font-family: var(--font-serif); }
+  .header .container { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  .logo { font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .hero-photo { aspect-ratio: 4 / 5; border-radius: var(--radius-card); background: linear-gradient(160deg, #e9a46d, #b5542a); }
+  .hero .lead { margin-top: 28px; }
+  .hero .actions { margin-top: 40px; }
+  .band { background: var(--accent); color: #fff; }
+  .band .container { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; font-weight: 700; letter-spacing: .1em; }
+  .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .item-photo { aspect-ratio: 1; border-radius: var(--radius-card); margin-bottom: 16px; }
+  .item h3 { display: flex; justify-content: space-between; }
+  .item .price { font-family: var(--font-latin); color: var(--accent); }
+  .item p { color: var(--text-muted); margin-top: 8px; font-size: 15px; }
+  .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+  .gallery div { aspect-ratio: 1; border-radius: var(--radius-card); }
+  .gallery div:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .info table { border-collapse: collapse; width: 100%; }
+  .info th, .info td { text-align: left; padding: 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .info th { width: 7em; color: var(--text-muted); font-weight: 400; }
+  .map { aspect-ratio: 4 / 3; background: #e7ddd0; border-radius: var(--radius-card); }
+  .footer { padding-block: var(--space-s); font-size: 13px; color: var(--text-muted); }
+  @media (max-width: 767px) {
+    .hero, .info { grid-template-columns: 1fr; gap: 32px; }
+    .menu { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .gallery div:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
+    .band .container { gap: 16px 28px; }
+  }
+</style>
+</head>
+<body>
+<header class="header"><div class="container"><span class="logo">そらまめ</span><a class="button" href="#access" style="padding:.6em 1.4em">アクセス</a></div></header>
+<main>
+  <section class="section section--lead">
+    <div class="container hero">
+      <div>
+        <p class="eyebrow">Coffee &amp; Baked sweets</p>
+        <h1>栄町の路地で、<br>焼きたてと一杯を。</h1>
+        <p class="lead">朝は焼きたてのスコーン、午後は自家焙煎のコーヒーと季節のタルト。那覇・栄町市場の路地にある、10席だけの小さな店です。</p>
+        <p class="actions"><a class="button" href="#menu">メニューを見る</a></p>
+      </div>
+      <div class="hero-photo" role="img" aria-label="カウンターに並ぶ焼きたてのスコーンとコーヒー"></div>
+    </div>
+  </section>
+
+  <section class="section--tight band"><div class="container"><span>自家焙煎</span><span>毎朝焼く焼き菓子</span><span>テイクアウトできます</span></div></section>
+
+  <section class="section">
+    <div class="container prose stack">
+      <h2>こだわり</h2>
+      <p>豆は店の奥の小さな焙煎機で、週に二回焼いています。焼き菓子に使うバターと小麦は国産、黒糖は多良間島のもの。素朴だけれど、また食べたくなる味を目指しています。</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="menu">
+    <div class="container stack">
+      <h2>メニュー</h2>
+      <div class="menu">
+        <article class="item"><div class="item-photo" style="background:#c98a55" role="img" aria-label="黒糖スコーン"></div><h3>黒糖スコーン<span class="price">¥380</span></h3><p>多良間島の黒糖を練り込んだ、店の看板。</p></article>
+        <article class="item"><div class="item-photo" style="background:#e3b77d" role="img" aria-label="季節のタルト"></div><h3>季節のタルト<span class="price">¥520</span></h3><p>冬はたんかんとクリームチーズ。</p></article>
+        <article class="item"><div class="item-photo" style="background:#7b4a2f" role="img" aria-label="ハンドドリップコーヒー"></div><h3>本日のコーヒー<span class="price">¥550</span></h3><p>浅煎りと深煎りから選べます。</p></article>
+        <article class="item"><div class="item-photo" style="background:#d7a06a" role="img" aria-label="バナナケーキ"></div><h3>島バナナのケーキ<span class="price">¥450</span></h3><p>しっとり重めの焼き上がり。</p></article>
+        <article class="item"><div class="item-photo" style="background:#f0d3a8" role="img" aria-label="カフェラテ"></div><h3>カフェラテ<span class="price">¥600</span></h3><p>ミルクは県産の牛乳で。</p></article>
+        <article class="item"><div class="item-photo" style="background:#b6683b" role="img" aria-label="焼き菓子の詰め合わせ"></div><h3>焼き菓子の箱<span class="price">¥1,800</span></h3><p>手土産に。前日までの予約で。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack">
+      <h2>店内</h2>
+      <div class="gallery">
+        <div style="background:#d9a57a" role="img" aria-label="窓際のカウンター席"></div>
+        <div style="background:#efcfaa" role="img" aria-label="焙煎機"></div>
+        <div style="background:#c47c4c" role="img" aria-label="ショーケースの焼き菓子"></div>
+        <div style="background:#e6bb8c" role="img" aria-label="路地に面した入口"></div>
+        <div style="background:#a95e36" role="img" aria-label="店主がコーヒーをいれる手元"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--chapter section--alt" id="access">
+    <div class="container info">
+      <div class="stack">
+        <h2>アクセス</h2>
+        <table>
+          <tr><th>住所</th><td>沖縄県那覇市安里（架空の店です）</td></tr>
+          <tr><th>営業時間</th><td>8:00〜17:00（焼き菓子がなくなり次第終了）</td></tr>
+          <tr><th>定休日</th><td>水曜・第2木曜</td></tr>
+          <tr><th>最寄り駅</th><td>ゆいレール 安里駅から徒歩3分</td></tr>
+        </table>
+      </div>
+      <div class="map" role="img" aria-label="店の周辺の地図"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container">珈琲と焼き菓子 そらまめ　© 2026 Soramame</div></footer>
+</body>
+</html>

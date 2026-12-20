@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="quiet-mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株式会社ミナト設計｜沖縄の暮らしに合う住まいを</title>
+<link rel="stylesheet" href="../../skill/web-design-jp/assets/tokens.css">
+<style>
+  .header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); }
+  .header .container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .logo { font-weight: 700; letter-spacing: .12em; }
+  .nav { display: flex; gap: 32px; font-size: 14px; }
+  .nav a { text-decoration: none; }
+  .hero-photo { aspect-ratio: 16 / 7; background: linear-gradient(135deg, #d9d6cf, #b9b4aa); margin-top: var(--space-s); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .card-photo { aspect-ratio: 4 / 3; background: var(--bg-alt); border-radius: var(--radius-card); margin-bottom: 20px; }
+  .card h3 { margin-bottom: 12px; }
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 1px solid var(--line); padding-top: 32px; }
+  .num { font-family: var(--font-latin); font-size: 48px; font-weight: 600; line-height: 1.1; }
+  .news li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); list-style: none; }
+  .news ul { padding: 0; margin: 0; }
+  .news time { color: var(--text-muted); font-family: var(--font-latin); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .footer { padding-block: var(--space-s); font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--line); }
+  @media (max-width: 767px) {
+    .nav { display: none; }
+    .grid, .numbers, .two { grid-template-columns: 1fr; gap: 32px; }
+    .news li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<header class="header"><div class="container"><span class="logo">MINATO SEKKEI</span>
+  <nav class="nav"><a href="#about">私たちについて</a><a href="#works">事業</a><a href="#news">お知らせ</a><a href="#recruit">採用</a><a href="#contact">お問い合わせ</a></nav></div></header>
+<main>
+  <section class="section section--lead">
+    <div class="container">
+      <p class="eyebrow">Architecture for Okinawa</p>
+      <h1>風と光を、<br>暮らしの真ん中に。</h1>
+      <div class="hero-photo" role="img" aria-label="海の見える高台に建つ、白い平屋の外観写真"></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container two">
+      <h2>沖縄の気候に、<br>ちゃんと合う家を。</h2>
+      <div class="prose">
+        <p>ミナト設計は、浦添を拠点に住宅と小さな店舗の設計をしている建築事務所です。強い日差し、湿気、台風。沖縄で長く心地よく暮らすには、この土地ならではの工夫が欠かせません。</p>
+        <p>私たちは、深い軒と風の通り道を基本に、住む人の毎日の動きから間取りを考えます。完成してからの手入れのしやすさまで、一緒に決めていきます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="works">
+    <div class="container stack">
+      <h2>事業内容</h2>
+      <div class="grid">
+        <article class="card"><div class="card-photo" role="img" aria-label="木の天井が見える住宅の居間"></div><h3>注文住宅の設計</h3><p>土地探しの相談から、設計、工事の監理まで。家族の暮らし方をうかがいながら、ひとつずつ形にします。</p></article>
+        <article class="card"><div class="card-photo" role="img" aria-label="古い住宅を改装したカフェの店内"></div><h3>改修・リノベーション</h3><p>築年数の経った住まいや店舗を、構造を確かめたうえで今の暮らしに合わせて改修します。</p></article>
+        <article class="card"><div class="card-photo" role="img" aria-label="坂道に面した小さな雑貨店の外観"></div><h3>店舗の設計</h3><p>小さな飲食店や物販店の設計。限られた広さでも、お客さまが入りやすく働きやすい店をつくります。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack">
+      <h2>これまでの歩み</h2>
+      <div class="numbers">
+        <div><div class="num">18</div><p>創業からの年数</p></div>
+        <div><div class="num">240+</div><p>設計した住まいと店舗</p></div>
+        <div><div class="num">92%</div><p>ご紹介でのご相談の割合</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section news" id="news">
+    <div class="container prose stack">
+      <h2>お知らせ</h2>
+      <ul>
+        <li><time>2026.12.10</time><span>年末年始の休業日のお知らせ</span></li>
+        <li><time>2026.11.28</time><span>宜野湾市の平屋住宅が完成しました。見学会を開きます</span></li>
+        <li><time>2026.10.05</time><span>設計スタッフの募集を始めました</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="recruit">
+    <div class="container two">
+      <h2>一緒に設計する<br>仲間を募集しています。</h2>
+      <div class="prose"><p>経験は問いません。沖縄の暮らしと建築に関心があり、住む人の話をじっくり聞ける方を待っています。まずは事務所へ見学にいらしてください。</p><p style="margin-top:32px"><a class="button" href="#contact">採用情報を見る</a></p></div>
+    </div>
+  </section>
+
+  <section class="section section--chapter" id="contact">
+    <div class="container center">
+      <h2>家づくりのご相談</h2>
+      <p style="margin:24px auto 40px">初回のご相談は無料です。</p>
+      <a class="button" href="#">お問い合わせ</a>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container">株式会社ミナト設計　沖縄県浦添市（架空の会社です）　© 2026 Minato Sekkei</div></footer>
+</body>
+</html>

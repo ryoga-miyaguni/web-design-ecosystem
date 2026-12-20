@@ -194,3 +194,12 @@ def test_inner_scroll_page_is_unrolled_and_era_hints(tmp_path):
 def test_normal_page_is_not_unrolled(results):
     meta = results[("tidy", "desktop")]["_meta"]
     assert meta["scroll_unrolled"] is False and meta["copyright_year"] is None
+
+
+def test_sections_inside_main_are_counted(tmp_path):
+    """header / main / footer の作りでも、main の中のセクションを1つずつ数える（v0.4.0）。"""
+    url = (FIXTURES / "page_shell.html").resolve().as_uri()
+    assert main(["--allow-local", "--out", str(tmp_path), "--delay", "0", "--viewports", "desktop", "--url", url]) == 0
+    f = json.loads((tmp_path / "json" / "page-shell_desktop.json").read_text(encoding="utf-8"))["features"]
+    assert f["section_count"] == 4
+    assert 95 <= f["section_space_mean_px"] <= 115  # 上下 100px の padding（行の上下の余り分を含む）

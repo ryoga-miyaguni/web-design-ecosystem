@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="bold-mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クモ労務｜勤怠と給与を、ひとつの画面で</title>
+<link rel="stylesheet" href="../../skill/web-design-jp/assets/tokens.css">
+<style>
+  .header { position: fixed; inset: 0 0 auto; z-index: 10; mix-blend-mode: difference; color: #fff; }
+  .header .container { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  .logo { font-family: var(--font-latin); font-weight: 700; letter-spacing: .08em; }
+  .hero { min-height: 100svh; display: flex; align-items: flex-end; }
+  .hero h1 { letter-spacing: -0.01em; }
+  .hero .lead { margin-top: 40px; color: var(--text-muted); }
+  .hero .actions { margin-top: 48px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .button--ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .dark { background: #111; color: #f2f2f2; --text-muted: #a8a8a8; --line: #2e2e2e; }
+  .pain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); }
+  .pain > div { background: #111; padding: 40px 32px; }
+  .pain p { color: var(--text-muted); margin-top: 12px; }
+  .feature { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 48px; padding-block: var(--space-s); border-top: 1px solid var(--line); }
+  .feature .no { font-family: var(--font-latin); font-size: 56px; font-weight: 700; line-height: 1; }
+  .screen { aspect-ratio: 16 / 10; background: linear-gradient(160deg, #ececec, #cfcfcf); border-radius: var(--radius-card); }
+  .voice blockquote { margin: 0; font-size: 24px; line-height: 1.6; max-width: 26em; }
+  .voice cite { display: block; margin-top: 24px; font-style: normal; color: var(--text-muted); font-size: 14px; }
+  .price { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .plan { border: 1px solid var(--line); border-radius: var(--radius-card); padding: 40px; }
+  .plan .amount { font-family: var(--font-latin); font-size: 48px; font-weight: 700; margin: 12px 0 16px; }
+  .faq details { border-top: 1px solid var(--line); padding: 24px 0; }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq details p { margin-top: 12px; color: var(--text-muted); }
+  .cta h2 { font-size: var(--h1); }
+  .footer { padding-block: var(--space-s); font-size: 13px; color: var(--text-muted); }
+  @media (max-width: 767px) {
+    .pain, .price { grid-template-columns: 1fr; }
+    .feature { grid-template-columns: 1fr; gap: 20px; }
+    .voice blockquote { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<header class="header"><div class="container"><span class="logo">KUMO ROUMU</span><a class="button" href="#cta" style="padding:.6em 1.4em">無料で試す</a></div></header>
+<main>
+  <section class="section section--lead hero">
+    <div class="container">
+      <p class="eyebrow">For small teams in Japan</p>
+      <h1>勤怠も給与も、<br>月末に慌てない。</h1>
+      <p class="lead">従業員30人までの会社のための労務ソフト。打刻から給与明細の配布まで、ひとつの画面で終わります。</p>
+      <div class="actions"><a class="button" href="#cta">30日間無料で試す</a><a class="button button--ghost" href="#features">機能を見る</a></div>
+    </div>
+  </section>
+
+  <section class="section section--chapter dark">
+    <div class="container stack">
+      <h2 class="reveal">こんなことに、<br>時間を取られていませんか。</h2>
+      <div class="pain">
+        <div><h3>打刻の集計</h3><p>紙やエクセルの勤怠を、毎月手で集めて直している。</p></div>
+        <div><h3>給与計算の確認</h3><p>残業や手当の計算が合っているか、何度も見直している。</p></div>
+        <div><h3>明細の配布</h3><p>印刷して封筒に入れて、一人ずつ手渡ししている。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--chapter" id="features">
+    <div class="container">
+      <h2 class="reveal" style="margin-bottom:var(--space-s)">クモ労務なら、<br>3つの手間がなくなります。</h2>
+      <div class="feature"><div class="no">01</div><div><h3>スマホで打刻</h3><p style="margin-top:12px">出勤も退勤も、スマホのボタンひとつ。位置情報で、直行直帰も記録できます。</p></div><div class="screen" role="img" aria-label="スマホの打刻画面"></div></div>
+      <div class="feature"><div class="no">02</div><div><h3>給与を自動で計算</h3><p style="margin-top:12px">勤怠の記録から、残業代や深夜手当まで自動で計算。法改正にも自動で対応します。</p></div><div class="screen" role="img" aria-label="給与計算の一覧画面"></div></div>
+      <div class="feature"><div class="no">03</div><div><h3>明細をオンラインで配布</h3><p style="margin-top:12px">給与明細は従業員のスマホに届きます。印刷も封筒も、もういりません。</p></div><div class="screen" role="img" aria-label="スマホで見る給与明細"></div></div>
+    </div>
+  </section>
+
+  <section class="section section--alt dark voice">
+    <div class="container">
+      <blockquote>月末の三日間が、半日で終わるようになりました。空いた時間で、やっと採用のことを考えられています。</blockquote>
+      <cite>那覇市・飲食店（従業員18名）の店長（架空の声です）</cite>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack">
+      <h2>料金</h2>
+      <div class="price">
+        <div class="plan"><h3>ベーシック</h3><div class="amount">¥300</div><p>1人あたり月額。勤怠管理とスマホ打刻。</p></div>
+        <div class="plan"><h3>スタンダード</h3><div class="amount">¥600</div><p>1人あたり月額。勤怠・給与計算・明細配布のすべて。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <div class="container prose stack">
+      <h2>よくある質問</h2>
+      <div>
+        <details><summary>無料期間が終わると、自動で料金がかかりますか。</summary><p>かかりません。続ける場合だけ、お申し込みの手続きをしてください。</p></details>
+        <details><summary>今使っているエクセルのデータは移せますか。</summary><p>従業員の一覧と過去の勤怠は、ファイルを読み込んで移せます。</p></details>
+        <details><summary>パソコンが苦手でも使えますか。</summary><p>導入の最初の1か月は、担当者が画面を見ながら一緒に設定します。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--chapter cta" id="cta">
+    <div class="container center">
+      <h2 class="reveal">まずは30日、<br>無料で。</h2>
+      <p style="margin:32px auto 48px">クレジットカードの登録は不要です。</p>
+      <a class="button" href="#">無料で試してみる</a>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container">クモ労務（架空のサービスです）　© 2026 Kumo Roumu</div></footer>
+</body>
+</html>

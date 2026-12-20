@@ -1,0 +1,157 @@
+/*
+ * web-design-jp の土台トークン。
+ * 数値は優れた日本語サイト（MVP 161件）の分布から決めた（references/numbers.md）。
+ * <html data-taste="quiet-mono | bold-mono | quiet-color | bold-color"> でテイストを切り替える。
+ * 色（--accent など）はブランドに合わせて上書きしてよい。余白と文字の比率は下限を割らないこと。
+ */
+
+:root {
+  /* ---- 本文：差が出なかった「最低線」。どのテイストでも共通 ---- */
+  --font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-latin: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body-size: 16px;          /* 優れたサイトの中央値 15px、範囲 14〜16px */
+  --body-leading: 1.8;        /* 範囲 1.6〜1.9 */
+  --body-tracking: 0.04em;    /* 範囲 0〜0.05em */
+  --measure: 35em;            /* 本文1行は最大35字（中央値28字） */
+
+  /* ---- 色：テイストで上書き ---- */
+  --bg: #ffffff;
+  --bg-alt: #f5f5f3;
+  --text: #1a1a1a;            /* 本文コントラストは 4.5:1 以上（中央値 14:1） */
+  --text-muted: #5c5c5c;
+  --line: #e2e2e0;
+  --accent: #1a1a1a;
+  --on-accent: #ffffff;
+
+  /* ---- 見出し：ジャンプ率（本文の何倍か） ---- */
+  --h1-ratio: 4;              /* 主見出し。優れたサイトの中央値 4.3、下限 2.5 */
+  --h2-ratio: 2;
+  --h3-ratio: 1.25;
+  --h1: clamp(calc(var(--body-size) * 2.75), 7vw, calc(var(--body-size) * var(--h1-ratio)));
+  --h2: clamp(calc(var(--body-size) * 1.6), 3.6vw, calc(var(--body-size) * var(--h2-ratio)));
+  --h3: calc(var(--body-size) * var(--h3-ratio));
+  --heading-leading: 1.3;
+  --heading-weight: 700;
+
+  /* ---- 余白：近接とリズム。3段階を使い分ける ---- */
+  --space-s: 48px;            /* 同じ話題の中の区切り */
+  --space-m: 80px;            /* 通常のセクションの上下（範囲 40〜111px、中央値 66px） */
+  --space-l: 144px;           /* 章の切り替わり・最初と最後 */
+  --gutter: 24px;             /* スマホの左右余白（優れたサイトは約21px、普通は15px） */
+  --content: 720px;           /* 本文段の最大幅（中央値 700px、普通 898px） */
+  --wide: 1120px;             /* 写真・カード並びの最大幅 */
+
+  --radius: 999px;            /* ボタンは丸ボタン型が最多（43%） */
+  --radius-card: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --body-size: 15px;
+    --h1-ratio: 3;            /* スマホの中央値 2.9、範囲 2.1〜4.4 */
+    --h2-ratio: 1.7;
+    --space-s: 32px;
+    --space-m: 56px;          /* 範囲 33〜81px、中央値 49px */
+    --space-l: 96px;
+  }
+}
+
+/* ---- テイスト ---- */
+/* 静かなモノトーン：色を抑え、見出し・余白は控えめ。落ち着き・誠実 */
+[data-taste="quiet-mono"] {
+  --h1-ratio: 3;
+  --space-m: 64px;
+  --space-l: 112px;
+  --heading-weight: 600;
+  --bg-alt: #f6f5f2;
+}
+
+/* 大胆なモノトーン：色を抑え、大きな見出し・広い余白・動き。洗練・先進的 */
+[data-taste="bold-mono"] {
+  --h1-ratio: 7;
+  --h2-ratio: 2.6;
+  --h1: clamp(calc(var(--body-size) * 3), 9vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 112px;
+  --space-l: 192px;
+  --heading-leading: 1.15;
+  --bg-alt: #111111;
+}
+
+/* 色で見せる標準型：色・写真を効かせ、見出し・余白は標準。親しみ・にぎわい */
+[data-taste="quiet-color"] {
+  --h1-ratio: 3.25;
+  --space-m: 72px;
+  --space-l: 120px;
+  --accent: #e8452c;
+  --bg-alt: #fff4e8;
+  --radius-card: 16px;
+}
+
+/* 色も表現も大胆：色・大きな見出し・余白・動きを全部効かせる。華やか・遊び心 */
+[data-taste="bold-color"] {
+  --h1-ratio: 6;
+  --h2-ratio: 2.4;
+  --h1: clamp(calc(var(--body-size) * 3), 8.5vw, calc(var(--body-size) * var(--h1-ratio)));
+  --space-m: 96px;
+  --space-l: 168px;
+  --heading-leading: 1.2;
+  --accent: #2f5bea;
+  --bg-alt: #eef2ff;
+  --radius-card: 24px;
+}
+
+@media (max-width: 767px) {
+  [data-taste="quiet-mono"] { --h1-ratio: 2.6; --space-m: 48px; --space-l: 80px; }
+  [data-taste="bold-mono"] { --h1-ratio: 4; --space-m: 72px; --space-l: 120px; }
+  [data-taste="quiet-color"] { --h1-ratio: 2.75; --space-m: 52px; --space-l: 88px; }
+  [data-taste="bold-color"] { --h1-ratio: 3.75; --space-m: 64px; --space-l: 112px; }
+}
+
+/* ---- 土台のスタイル ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  letter-spacing: var(--body-tracking);
+  font-feature-settings: "palt" 0;
+  text-align: left;               /* 本文は左揃え。中央揃えは .center を付けた見出し・キャッチ・ボタンだけ */
+}
+h1, h2, h3 { line-height: var(--heading-leading); font-weight: var(--heading-weight); letter-spacing: 0.02em; margin: 0; }
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+p { margin: 0; max-width: var(--measure); }
+p + p { margin-top: 1em; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+.section { padding-block: var(--space-m); }
+.section--lead, .section--chapter { padding-block: var(--space-l); }
+.section--tight { padding-block: var(--space-s); }
+.section--alt { background: var(--bg-alt); }
+.container { width: min(100% - var(--gutter) * 2, var(--wide)); margin-inline: auto; }
+.prose { max-width: var(--content); }
+.stack > * + * { margin-top: var(--space-s); }
+.center { text-align: center; }
+.eyebrow { font-family: var(--font-latin); font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+
+.button {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 0.9em 2em; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent);
+  text-decoration: none; font-weight: 700; letter-spacing: 0.06em;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-taste^="bold"] .reveal { animation: reveal 0.9s var(--ease) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}

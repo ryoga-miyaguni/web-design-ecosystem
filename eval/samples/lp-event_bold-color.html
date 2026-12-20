@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="bold-color">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>うらそえ夜市 2027｜3月20日・21日</title>
+<link rel="stylesheet" href="../../skill/web-design-jp/assets/tokens.css">
+<style>
+  :root { --accent: #ff4f7b; --bg-alt: #fff0f4; --text: #1d1430; --text-muted: #5d5470; --line: #eadff0; }
+  .hero { background: radial-gradient(circle at 80% 20%, #ffd25e 0 18%, transparent 19%), linear-gradient(140deg, #3b1fd6, #ff4f7b); color: #fff; min-height: 92svh; display: flex; align-items: center; --text-muted: #ffe3ec; }
+  .hero h1 { font-family: var(--font-latin), var(--font-sans); font-weight: 800; letter-spacing: -0.01em; }
+  .hero .date { margin-top: 32px; font-size: 22px; font-weight: 700; letter-spacing: .06em; }
+  .hero .lead { margin-top: 16px; color: var(--text-muted); }
+  .hero .actions { margin-top: 48px; }
+  .hero .button { background: #ffd25e; color: #1d1430; }
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-photo { aspect-ratio: 5 / 4; border-radius: var(--radius-card); background: linear-gradient(160deg, #ffb36b, #ff4f7b); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #fff; border-radius: var(--radius-card); padding: 32px; box-shadow: 0 12px 32px rgba(59,31,214,.08); transition: transform .4s var(--ease); }
+  .card:hover { transform: translateY(-6px) rotate(-1deg); }
+  .card .icon { width: 56px; height: 56px; border-radius: 50%; margin-bottom: 20px; }
+  .card p { color: var(--text-muted); margin-top: 8px; }
+  .timetable { width: 100%; border-collapse: collapse; }
+  .timetable th, .timetable td { padding: 20px 0; border-bottom: 1px solid var(--line); text-align: left; }
+  .timetable th { width: 8em; font-family: var(--font-latin); color: var(--accent); }
+  .ticket { background: #3b1fd6; color: #fff; --text-muted: #d6d0ff; }
+  .ticket .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .ticket .plan { background: rgba(255,255,255,.08); border-radius: var(--radius-card); padding: 40px; }
+  .ticket .amount { font-family: var(--font-latin); font-size: 56px; font-weight: 800; color: #ffd25e; }
+  .ticket p { color: var(--text-muted); }
+  .footer { padding-block: var(--space-s); font-size: 13px; color: var(--text-muted); }
+  @media (max-width: 767px) {
+    .about, .cards, .ticket .plans { grid-template-columns: 1fr; gap: 24px; }
+    .hero .date { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="section section--lead hero">
+    <div class="container">
+      <p class="eyebrow" style="color:#ffe3ec">Urasoe Night Market 2027</p>
+      <h1 class="reveal">うらそえ<br>夜市</h1>
+      <p class="date">2027.3.20 SAT – 21 SUN　17:00–22:00</p>
+      <p class="lead">浦添市・てだこ広場に、県内の屋台とクラフトの店が60店。音楽と灯りの、ふた晩だけの市場です。</p>
+      <p class="actions"><a class="button" href="#ticket">入場券を見る</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about">
+      <div class="stack">
+        <h2 class="reveal">夜の広場が、<br>まちの台所になる。</h2>
+        <p>昼は家族連れでにぎわう広場が、日が落ちると提灯の灯る夜市に変わります。県内各地の人気の屋台、焼き物や布の作り手のお店、そして生演奏。歩いて、食べて、話して、まちを楽しむふた晩です。</p>
+      </div>
+      <div class="about-photo" role="img" aria-label="提灯の下に屋台が並ぶ夜の広場"></div>
+    </div>
+  </section>
+
+  <section class="section section--chapter section--alt">
+    <div class="container stack">
+      <h2 class="reveal">見どころ</h2>
+      <div class="cards">
+        <article class="card"><div class="icon" style="background:#ffd25e"></div><h3>屋台が60店</h3><p>沖縄そば、タコス、てびち、地ビール。県内の人気店がこの夜だけ集まります。</p></article>
+        <article class="card"><div class="icon" style="background:#ff4f7b"></div><h3>作り手の市</h3><p>やちむん、紅型、琉球ガラス。作り手と話しながら選べます。</p></article>
+        <article class="card"><div class="icon" style="background:#3b1fd6"></div><h3>夜のステージ</h3><p>三線からジャズまで、地元のバンドが毎晩6組登場します。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose stack">
+      <h2>タイムテーブル</h2>
+      <table class="timetable">
+        <tr><th>17:00</th><td>開場・屋台の営業開始</td></tr>
+        <tr><th>18:00</th><td>ステージ1　子ども三線クラブ</td></tr>
+        <tr><th>19:30</th><td>ステージ2　島ジャズの夕べ</td></tr>
+        <tr><th>21:00</th><td>ステージ3　エイサーとカチャーシー</td></tr>
+        <tr><th>22:00</th><td>閉場</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--chapter ticket" id="ticket">
+    <div class="container stack">
+      <h2 class="reveal">入場券</h2>
+      <div class="plans">
+        <div class="plan"><h3>一般</h3><div class="amount">¥500</div><p>中学生以上。飲食券200円分つき。</p></div>
+        <div class="plan"><h3>小学生以下</h3><div class="amount">無料</div><p>保護者の方と一緒にご来場ください。</p></div>
+      </div>
+      <p class="center" style="margin-inline:auto"><a class="button" href="#" style="background:#ffd25e;color:#1d1430">入場券を買う</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose stack">
+      <h2>アクセス</h2>
+      <p>浦添市・てだこ広場（架空のイベントです）。ゆいレール てだこ浦西駅から徒歩5分。会場には駐車場がありません。公共交通機関でお越しください。</p>
+      <p>主催：うらそえ夜市実行委員会</p>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container">© 2027 Urasoe Night Market</div></footer>
+</body>
+</html>

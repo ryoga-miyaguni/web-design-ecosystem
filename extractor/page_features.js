@@ -256,8 +256,13 @@
       const cs = getComputedStyle(c);
       return isVisible(c, cs) && cs.position !== 'fixed' && cs.position !== 'absolute';
     });
-    const big = kids.filter((c) => c.getBoundingClientRect().height >= root.getBoundingClientRect().height * 0.9);
+    const rootH = root.getBoundingClientRect().height;
+    const big = kids.filter((c) => c.getBoundingClientRect().height >= rootH * 0.9);
+    // header / main / footer のように、1つの子がページの大半（6割以上）を占め、その中が複数に分かれているなら、
+    // その子の中をセクションとみなす（v0.4.0 で追加。以前は main 全体を1セクションと数えていた）
+    const dominant = kids.filter((c) => c.getBoundingClientRect().height >= rootH * 0.6 && c.children.length >= 2);
     if (kids.length === 1 || (big.length === 1 && kids.length <= 2)) root = big[0] || kids[0];
+    else if (dominant.length === 1) root = dominant[0];
     else break;
   }
   const sections = root
